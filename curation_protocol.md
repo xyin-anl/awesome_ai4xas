@@ -185,7 +185,7 @@ Each ruling below was made while reading and applies to every entry it covers.
      such a copy still rest on the abstract, with a supplement, dissertation or repository named where one was read.
    - VASP's and NWChem's venues, a title's lost subscript, one entry's edge notation and the remaining curation history
      in reader-facing text were corrected.
-   - The metadata script was run again on the final catalog (305 entries, 635 links); the only new flags are the
+   - The metadata script was run again on the final catalog (305 entries, 637 links); the only new flags are the
      software titles of VASP and NWChem, which differ from their method papers' titles.
    The list then holds 305 entries: 202 on the full text, 72 on the abstract, 31 on a repository with no paper; 64
    works are deferred, 210 ruled out and 6 folded into another entry. 111 measured tests in 76 entries are scored; of
