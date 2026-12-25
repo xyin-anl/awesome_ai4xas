@@ -47,8 +47,11 @@ class CatalogTests(unittest.TestCase):
         item["name"] = "Fe and Ni model"
         item["absorber_edges"] = [{"element": "Fe", "edge": "K"}, {"element": "Ni", "edge": "K"}]
         simulated_fe = ("simulated", "Fe K", "XAS")
-        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K)")
+        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K-edge)")
         self.assertEqual(c.measured_on(item), [("Ni", "K")])
+        # Synthetic mixtures of measured spectra are not a test on measured spectra.
+        self.assertEqual(tested(simulated_fe, ("mixed", "Fe K", "XAS")), "mixed (Fe K-edge)")
+        self.assertEqual(c.measured_on(item), [])
         # A measured test that names no absorber must not borrow the entry's own list.
         self.assertEqual(tested(simulated_fe, ("measured", "several K", "XAS")), "measured (several K)")
         self.assertEqual(c.measured_on(item), [])

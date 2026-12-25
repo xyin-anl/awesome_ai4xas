@@ -25,7 +25,7 @@ README_PATH = REPO_ROOT / "README.md"
 
 CATEGORIES = {
     "predict": "Predict spectra",
-    "read": "Read spectra",
+    "read": "Interpret spectra",
     "analyze": "Analyze data",
     "plan": "Plan experiments",
     "dataset": "Datasets",
@@ -57,7 +57,8 @@ def load_json(path: Path) -> Any:
 
 # What was tested on what. A website built from this catalog must use the same functions.
 
-MEASURED = ("measured", "mixed")
+MEASURED = ("measured",)
+MIXED = ("mixed",)  # a test set combining measured spectra with synthetic ones: shown as such, never as measured
 SIMULATED = ("simulated", "perturbed_simulation")
 
 _SYMBOL = r"[A-Z][a-z]?"
@@ -103,16 +104,22 @@ def _xas_evaluations(resource: dict[str, Any], origins: tuple[str, ...]) -> list
 
 
 def tested_on(resource: dict[str, Any]) -> str:
-    """Counts X-ray absorption tests only: a measured energy-loss spectrum is not a test on measured XAS."""
+    """Counts X-ray absorption tests only: a measured energy-loss spectrum is not a test on measured XAS.
+
+    "mixed" is an entry whose closest test to measured data mixes measured and synthetic spectra (synthetic mixtures of
+    measured references, say): it is not shown as measured.
+    """
     if _xas_evaluations(resource, MEASURED):
         return "measured"
+    if _xas_evaluations(resource, MIXED):
+        return "mixed"
     if _xas_evaluations(resource, SIMULATED):
         return "simulated only"
     return "not stated"
 
 
 def measured_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
-    """Absorber-edge pairs of the measured or mixed X-ray absorption tests, and of nothing else.
+    """Absorber-edge pairs of the measured X-ray absorption tests, and of nothing else (not of mixed tests).
 
     Never filled in from the entry's own `absorber_edges`: a model trained on Fe and Ni but measured on Ni only is
     measured on Ni only. The edge is None where the source names the element but not the edge.
@@ -123,19 +130,53 @@ def measured_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
     return [pair for pair in pairs if pair[1] or pair[0] not in with_edge]
 
 
+def format_edges(pairs: list[tuple[str, str | None]]) -> str:
+    """Absorber-edge pairs grouped by edge, in the field's wording: "Ti, Fe K-edges; Pt L3-edge; Sm M4,5-edge".
+
+    An element with both L2 and L3 (or M4 and M5) is shown once at L2,3 (M4,5). Pairs without an edge come last.
+    """
+    edges: dict[str, list[str | None]] = {}
+    for symbol, edge in pairs:
+        edges.setdefault(symbol, [])
+        if edge not in edges[symbol]:
+            edges[symbol].append(edge)
+    for symbol, found in edges.items():
+        for a, b, both in (("L2", "L3", "L2,3"), ("M4", "M5", "M4,5")):
+            if a in found and b in found:
+                found[found.index(a)] = both
+                found.remove(b)
+        if len(found) > 1 and None in found:
+            found.remove(None)
+    by_edge: dict[str | None, list[str]] = {}
+    for symbol, found in edges.items():
+        for edge in found:
+            by_edge.setdefault(edge, []).append(symbol)
+    parts = [
+        f"{', '.join(symbols)} {edge}-edge{'s' if len(symbols) > 1 else ''}"
+        for edge, symbols in by_edge.items() if edge
+    ]
+    if None in by_edge:
+        parts.append(f"{', '.join(by_edge[None])} (edge not stated)")
+    return "; ".join(parts)
+
+
 def tested_on_label(resource: dict[str, Any]) -> str:
-    """The "Tested on" text: `measured (Fe K, Ni K)`, `simulated only` or `not stated`."""
-    if tested_on(resource) != "measured":
-        return tested_on(resource)
-    pairs = ", ".join(f"{symbol} {edge}" for symbol, edge in measured_on(resource) if edge)
-    parts = [pairs] if pairs else []
-    # A measured test whose absorber is not given as full pairs is shown in the catalog's own words.
-    for test in _xas_evaluations(resource, MEASURED):
+    """The "Tested on" text: `measured (Fe, Ni K-edges)`, `mixed (Cu K-edge)`, `simulated only` or `not stated`."""
+    kind = tested_on(resource)
+    if kind not in ("measured", "mixed"):
+        return kind
+    tests = _xas_evaluations(resource, MEASURED if kind == "measured" else MIXED)
+    pairs = measured_on(resource) if kind == "measured" else list(
+        dict.fromkeys(pair for test in tests for pair in parse_absorber_edge(test["absorber_edge"])))
+    named = format_edges([pair for pair in pairs if pair[1]])
+    parts = [named] if named else []
+    # A test whose absorber is not given as full pairs is shown in the catalog's own words.
+    for test in tests:
         text = test["absorber_edge"]
-        named = parse_absorber_edge(text)
-        if text and text != "not_stated" and (not named or any(edge is None for _, edge in named)):
+        found = parse_absorber_edge(text)
+        if text and text != "not_stated" and (not found or any(edge is None for _, edge in found)):
             parts.append(text)
-    return f"measured ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
+    return f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
 
 
 def has_code(resource: dict[str, Any]) -> bool:
@@ -422,14 +463,9 @@ def _start_here_line(item: dict[str, Any]) -> str:
 
 
 def _absorbers(item: dict[str, Any]) -> str:
-    """The entry's coverage, grouped by edge: "Ti, Fe K; Pt L3"."""
-    by_edge: dict[str | None, list[str]] = {}
-    for pair in item["absorber_edges"]:
-        by_edge.setdefault(pair["edge"], []).append(pair["element"])
-    parts = [
-        f"{', '.join(symbols)} {edge}" if edge else f"{', '.join(symbols)} (edge not stated)"
-        for edge, symbols in by_edge.items()
-    ]
+    """The entry's coverage, grouped by edge: "Ti, Fe K-edges; Pt L3-edge"."""
+    named = format_edges([(pair["element"], pair["edge"]) for pair in item["absorber_edges"]])
+    parts = [named] if named else []
     if item.get("absorber_note"):
         parts.append(item["absorber_note"])
     return _text("; ".join(parts))
@@ -458,10 +494,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         catalog = load_json(CATALOG_PATH)
         errors = check_catalog(catalog)
-        if command == "render":
+        if command == "render" and not errors:  # a failing catalog must not reach the README
             README_PATH.write_text(render_readme(catalog, README_PATH.read_text(encoding="utf-8")), encoding="utf-8")
             print("Rendered README.md")
-        else:
+        elif command == "check":
             errors += check_readme(catalog)
     except CatalogError as exc:
         print(f"Catalog error: {exc}", file=sys.stderr)
