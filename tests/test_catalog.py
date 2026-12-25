@@ -38,23 +38,23 @@ class CatalogTests(unittest.TestCase):
 
         def tested(*tests: tuple[str, str, str]) -> str:
             item["evaluations"] = [
-                {**template, "origin": origin, "absorber_edge": edge, "test_set": name} for origin, edge, name in tests
+                {**template, "origin": origin, "absorber_edge": edge, "technique": technique}
+                for origin, edge, technique in tests
             ]
             row = next(line for line in c.render_blocks(catalog)["read"].splitlines() if f"**{item['name']}**" in line)
             return row.split(" | ")[5]
 
         item["name"] = "Fe and Ni model"
         item["absorber_edges"] = [{"element": "Fe", "edge": "K"}, {"element": "Ni", "edge": "K"}]
-        simulated_fe = ("simulated", "Fe K", "held-out simulated spectra")
-        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "foil")), "measured (Ni K)")
+        simulated_fe = ("simulated", "Fe K", "XAS")
+        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K)")
         self.assertEqual(c.measured_on(item), [("Ni", "K")])
         # A measured test that names no absorber must not borrow the entry's own list.
-        self.assertEqual(tested(simulated_fe, ("measured", "several K", "references")), "measured (several K)")
+        self.assertEqual(tested(simulated_fe, ("measured", "several K", "XAS")), "measured (several K)")
         self.assertEqual(c.measured_on(item), [])
-        self.assertEqual(tested(simulated_fe, ("perturbed_simulation", "Fe K", "noise added")), "simulated only")
+        self.assertEqual(tested(simulated_fe, ("perturbed_simulation", "Fe K", "XAS")), "simulated only")
         # Nor does a measured test on another technique count as measured X-ray absorption.
-        eels = ("measured", "Fe K", "energy-loss spectra (not X-ray absorption)")
-        self.assertEqual(tested(simulated_fe, eels), "measured (Fe K (not X-ray absorption))")
+        self.assertEqual(tested(simulated_fe, ("measured", "Fe K", "EELS")), "simulated only")
         self.assertEqual(c.measured_on(item), [])
 
     def test_element_search_matches_whole_symbols(self) -> None:

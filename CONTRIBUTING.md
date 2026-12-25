@@ -24,12 +24,16 @@ best primary source you know.
      broadening), `mixed` or `not_stated`. Never write `measured` for a test on simulated spectra.
    - `absorber_edge` says which absorber and edge that test set had, not what the method covers. Write pairs such as
      `Fe K`, `Mn, Co, Ni K` or `Pd K; Au L3`. Text in any other form is shown as written and matches no element search.
-   - If the measured spectra are not X-ray absorption, say so there, as in `Cu L2,3 (EELS, not X-ray absorption)`.
+   - `technique` is `XAS` unless the test spectra are something else (`EELS`, `XES`, `PDF`, `other`). Only `XAS` tests
+     count toward "tested on": a measured energy-loss spectrum is not a test on measured X-ray absorption.
    - `where` is required: the table, figure or section you read the result from.
    - A method without an evaluation needs `notes` saying why there is no evaluation.
 6. Quote results as the source gives them, with the test set and metric. If a method was tested on simulated spectra
    only, say so in `limitations`.
-7. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
+7. For a dataset, `data_origin` says whether its spectra are measured, simulated or mixed. For software, `related` lists
+   the ids of the listed works that use it. A licence is an SPDX id, `none stated`, or `custom` with the terms quoted in
+   `artifact_note`.
+8. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
    links, and the catalog's `last_updated`.
 
 ## Check before a pull request

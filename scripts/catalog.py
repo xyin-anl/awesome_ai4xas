@@ -33,6 +33,14 @@ CATEGORIES = {
     "review": "Reviews",
 }
 METHOD_CATEGORIES = ("predict", "read", "analyze", "plan")
+# Words of the curation workflow that must not reach a reader. "The scan" of a beamline, a "brief review" and a
+# "wave packet" are ordinary uses, so those words count only where they refer to the workflow.
+WORKFLOW_RE = re.compile(
+    r"(?<!wave )(?<!wave-)\bpackets?\b|\b(?:first|second) reader\b|\bdeputy\b"
+    r"|\b(?:the|this|our|my) brief\b(?! \w)|\bbrief (?:says|asks|names)\b"
+    r"|\b(?:our|first|quick|literature) scan\b|\bscan(?:'s)? (?:records?|recorded|listed|says|said|gave|named|missed)\b",
+    re.IGNORECASE,
+)
 LAST_UPDATE_RE = re.compile(r"^(\*\*Last update:\*\* )\d{4}-\d{2}-\d{2}(\.)", re.MULTILINE)
 
 
@@ -90,40 +98,29 @@ def parse_absorber_edge(text: str | None) -> list[tuple[str, str | None]]:
     return list(dict.fromkeys(pairs))
 
 
-def is_other_technique(evaluation: dict[str, Any]) -> bool:
-    """True when the evaluation says its spectra are not X-ray absorption.
-
-    That is "not X-ray absorption" in `test_set` or `absorber_edge`, or an `absorber_edge` such as "Cu L2,3 (EELS)".
-    """
-    edge = evaluation["absorber_edge"] or ""
-    if "not X-ray absorption" in f"{evaluation['test_set']} {edge}":
-        return True
-    return mentions_symbol(edge, "EELS") and not mentions_symbol(edge, "XAS")
+def _xas_evaluations(resource: dict[str, Any], origins: tuple[str, ...]) -> list[dict[str, Any]]:
+    return [test for test in resource["evaluations"] if test["technique"] == "XAS" and test["origin"] in origins]
 
 
 def tested_on(resource: dict[str, Any]) -> str:
-    origins = {evaluation["origin"] for evaluation in resource["evaluations"]}
-    if origins.intersection(MEASURED):
+    """Counts X-ray absorption tests only: a measured energy-loss spectrum is not a test on measured XAS."""
+    if _xas_evaluations(resource, MEASURED):
         return "measured"
-    if origins.intersection(SIMULATED):
+    if _xas_evaluations(resource, SIMULATED):
         return "simulated only"
     return "not stated"
 
 
 def measured_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
-    """Absorber-edge pairs of the measured or mixed evaluations on X-ray absorption spectra, and of nothing else.
+    """Absorber-edge pairs of the measured or mixed X-ray absorption tests, and of nothing else.
 
     Never filled in from the entry's own `absorber_edges`: a model trained on Fe and Ni but measured on Ni only is
     measured on Ni only. The edge is None where the source names the element but not the edge.
     """
-    pairs = [
-        pair
-        for evaluation in resource["evaluations"]
-        if evaluation["origin"] in MEASURED and not is_other_technique(evaluation)
-        for pair in parse_absorber_edge(evaluation["absorber_edge"])
-    ]
+    tests = _xas_evaluations(resource, MEASURED)
+    pairs = dict.fromkeys(pair for test in tests for pair in parse_absorber_edge(test["absorber_edge"]))
     with_edge = {symbol for symbol, edge in pairs if edge}
-    return [pair for pair in dict.fromkeys(pairs) if pair[1] or pair[0] not in with_edge]
+    return [pair for pair in pairs if pair[1] or pair[0] not in with_edge]
 
 
 def tested_on_label(resource: dict[str, Any]) -> str:
@@ -132,15 +129,11 @@ def tested_on_label(resource: dict[str, Any]) -> str:
         return tested_on(resource)
     pairs = ", ".join(f"{symbol} {edge}" for symbol, edge in measured_on(resource) if edge)
     parts = [pairs] if pairs else []
-    # A measured test not on X-ray absorption, or not given as full pairs, is shown in the catalog's own words.
-    for evaluation in resource["evaluations"]:
-        text = evaluation["absorber_edge"]
-        if evaluation["origin"] not in MEASURED or not text or text == "not_stated":
-            continue
+    # A measured test whose absorber is not given as full pairs is shown in the catalog's own words.
+    for test in _xas_evaluations(resource, MEASURED):
+        text = test["absorber_edge"]
         named = parse_absorber_edge(text)
-        if is_other_technique(evaluation):
-            parts.append(text if "EELS" in text else f"{text} (not X-ray absorption)")
-        elif not named or any(edge is None for _, edge in named):
+        if text and text != "not_stated" and (not named or any(edge is None for _, edge in named)):
             parts.append(text)
     return f"measured ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
 
@@ -280,7 +273,23 @@ def _rule_errors(item: dict[str, Any], updated: date | None, ids: set[str]) -> l
     for other in item.get("related") or []:
         if other == item.get("id") or other not in ids:
             errors.append(f"related names {other!r}, which is not another entry")
+    if "custom" in (item.get("licenses") or {}).values() and not item.get("artifact_note"):
+        errors.append("a `custom` licence needs its terms quoted in artifact_note")
+    for path, text in _strings(item):
+        if match := WORKFLOW_RE.search(text):
+            around = text[max(0, match.start() - 40) : match.end() + 40]
+            errors.append(f"{path} uses the curation workflow's own words ({match[0]!r}): ...{around}...")
     return errors
+
+
+def _strings(value: Any, path: str = "") -> list[tuple[str, str]]:
+    if isinstance(value, str):
+        return [(path, value)]
+    if isinstance(value, dict):
+        return [pair for key, item in value.items() for pair in _strings(item, f"{path}.{key}" if path else key)]
+    if isinstance(value, list):
+        return [pair for index, item in enumerate(value) for pair in _strings(item, f"{path}[{index}]")]
+    return []
 
 
 def _urls(item: dict[str, Any], field: str) -> list[str]:
@@ -377,7 +386,7 @@ def _dataset_row(item: dict[str, Any]) -> list[str]:
         _absorbers(item),
         _text(item["task"]),
         _text(item["size"]),
-        _text(((item["training_data"] or {}).get("origin") or "not stated").replace("_", " ")),
+        _text(item["data_origin"].replace("_", " ") if item["data_origin"] else None),
         _text(item["licenses"].get("data")),
         _links(item["paper_links"] + item["artifact_links"]),
     ]
@@ -388,7 +397,7 @@ def _software_row(item: dict[str, Any], names: dict[str, str]) -> list[str]:
         f"**{_text(item['name'])}**",
         _text(item["year"]),
         _text(item["task"]),
-        _text(", ".join(names[other] for other in item["related"]) or "not recorded"),
+        _text(", ".join(names[other] for other in item["related"]) or "—"),
         _text(item["licenses"].get("code")),
         _links(item["paper_links"] + item["artifact_links"]),
     ]
