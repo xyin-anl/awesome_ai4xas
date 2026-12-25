@@ -1,0 +1,44 @@
+# Contributing
+
+Corrections are as valuable as new entries. If you cannot verify a claim, open an issue with the text in doubt and the
+best primary source you know.
+
+## Add or update an entry
+
+1. Edit `data/resources.json`; `data/resources.schema.json` lists every field and its allowed values. Never edit between
+   the `GENERATED` markers in the README.
+2. Check the scope: machine learning or AI that predicts, reads, analyzes or plans the measurement of X-ray absorption
+   spectra and has been evaluated, or a dataset, tool or review for such work. Work on XES, RIXS, EELS or XPS counts
+   only if it is also evaluated on X-ray absorption spectra (`multimodal_xas`). A repository without any evaluation goes
+   to `data/deferred.json` with the reason.
+3. Choose one `category`:
+   - `predict`: structure to spectrum;
+   - `read`: spectrum to structure, oxidation state, coordination or other properties;
+   - `analyze`: denoising, unmixing, clustering, imaging, series;
+   - `plan`: choosing what to measure, closed loops, quality control during the measurement;
+   - `dataset`, `software`, `review`.
+4. Link the paper or preprint, and the official code, data and models. If no paper exists, set `source_access` to
+   `repository_only` and say "No paper found." in `notes`.
+5. Give one record in `evaluations` for each test set. This is the part readers rely on most:
+   - `origin` says what was tested: `measured`, `simulated`, `perturbed_simulation` (simulated with added noise or
+     broadening), `mixed` or `not_stated`. Never write `measured` for a test on simulated spectra.
+   - `absorber_edge` says which absorber and edge that test set had, not what the method covers. Write pairs such as
+     `Fe K`, `Mn, Co, Ni K` or `Pd K; Au L3`. Text in any other form is shown as written and matches no element search.
+   - If the measured spectra are not X-ray absorption, say so there, as in `Cu L2,3 (EELS, not X-ray absorption)`.
+   - `where` is required: the table, figure or section you read the result from.
+   - A method without an evaluation needs `notes` saying why there is no evaluation.
+6. Quote results as the source gives them, with the test set and metric. If a method was tested on simulated spectra
+   only, say so in `limitations`.
+7. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
+   links, and the catalog's `last_updated`.
+
+## Check before a pull request
+
+```bash
+python3 scripts/catalog.py render
+python3 scripts/catalog.py check
+python3 -m unittest discover -s tests -v
+```
+
+`check` names each entry that breaks a rule, and fails if the README is not what `render` writes. In the pull request,
+say why the entry is in scope and which source you read.
