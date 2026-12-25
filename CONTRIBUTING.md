@@ -34,8 +34,8 @@ best primary source you know.
    - A method needs at least one evaluation; one without goes to `data/deferred.json`.
    - `scored` is `true` or `false` for a measured `XAS` test and `null` for every other test: `true` only when the
      source reports a number or right and wrong answers that set the method's output on measured spectra against a
-     named reference; a fit residual, self-consistency or time saved alone is not a score (see "How to read tested
-     on" in the README). Quote the number in `result`.
+     named reference; a fit residual, self-consistency or time saved alone is not a score (see **Scored** in
+     [`curation_protocol.md`](curation_protocol.md#rules-a-reader-can-rely-on)). Quote the number in `result`.
 6. Quote results as the source gives them, with the test set and metric. If a method was tested on simulated spectra
    only, say so in `limitations`.
 7. For a dataset, `data_origin` says whether its spectra are measured, simulated or mixed. For software, `related` lists

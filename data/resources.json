@@ -14493,7 +14493,7 @@
           "size": "6,854 sites in 5,005 materials",
           "split": "by_structure",
           "metric": "mean error against a graph network trained from scratch",
-          "result": "with the radial distribution, 10 to 15% lower on XANES; with scattering paths added, 19 to 22% lower on EXAFS (the radial distribution alone: 3 to 8%)",
+          "result": "frozen pretrained features with the radial distribution: 10 to 15% lower on XANES and 3 to 8% lower on EXAFS; with scattering paths added, 19 to 22% lower on EXAFS",
           "where": "Sec. 2.2, Table 1",
           "technique": "XAS",
           "scored": null
@@ -14506,13 +14506,13 @@
           "size": "63 standards",
           "split": "external",
           "metric": "error against the element's average measured spectrum",
-          "result": "SevenNet-Omni with the radial distribution: XANES error 19% below that average (Fig. 6a); \"measured EXAFS remains limited on chemistries absent from training\"",
+          "result": "SevenNet-Omni with the radial distribution: XANES error 19% below that average; on EXAFS no learned model improves measurably on it, while FEFF on each structure lowers it by 33% (Fig. 6a)",
           "where": "Sec. 2.6, Fig. 6",
           "technique": "XAS",
           "scored": true
         }
       ],
-      "reported_result": "On held-out FEFF spectra, frozen potential features with the absorber's radial distribution lower the error of a graph network trained from scratch by 10 to 15% on XANES; with multiple-scattering paths added they lower it by 19 to 22% on EXAFS. On 63 measured standards absent from training, the calibrated SevenNet-Omni model with the radial distribution has 19% lower XANES error than the element's average measured spectrum; on measured EXAFS none of the models beats that average, while FEFF on each structure does (33% lower).",
+      "reported_result": "On held-out FEFF spectra, frozen potential features with the absorber's radial distribution lower the error of a graph network trained from scratch by 10 to 15% on XANES; with multiple-scattering paths added they lower it by 19 to 22% on EXAFS. On 63 measured standards absent from training, the calibrated SevenNet-Omni model with the radial distribution has 19% lower XANES error than the element's average measured spectrum; on measured EXAFS no learned model improves measurably on that average, while FEFF on each structure lowers the error by 33%.",
       "limitations": "Preprint; trained on simulated spectra without thermal disorder; measured comparison uses a few calibration parameters fitted on other standards and covers five metals.",
       "size": null,
       "format": null,

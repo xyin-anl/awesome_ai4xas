@@ -29,7 +29,9 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
 - **Tested on** is computed from the X-ray absorption test sets alone and never typed by hand: *measured* needs a
   test set of measured X-ray absorption spectra; a test set mixing measured and synthetic spectra is *mixed*, not
   measured; a measured test on electron energy-loss or another technique is recorded but does not count. The measured
-  elements and edges are those of the measured test sets, never the entry's own coverage.
+  elements and edges are those of the measured test sets, never the entry's own coverage. The label is the closest
+  to measured data among the test sets: *measured*, else *mixed*, else *simulated only* (simulated spectra with added
+  noise or broadening included), else *not stated*.
 - **Scored** marks a measured X-ray absorption test whose source reports, for the method's output on measured
   spectra, a numerical error or agreement statistic, paired values of the method and a named reference, or right and
   wrong answers against a named reference. The reference can be a known property, another measurement or technique, a
@@ -167,7 +169,7 @@ Each ruling below was made while reading and applies to every entry it covers.
      technique of its measured spectrum; both now show no measured X-ray absorption test.
    - Eleven measured entries named only a simulated score in their reported result. Each now says what the measured
      test showed, and XANESNET's limitations no longer deny its measured errors.
-   - The *scored* mark was added to every measured X-ray absorption test (rule under Fields above).
+   - The *scored* mark was added to every measured X-ray absorption test (rule under [Rules a reader can rely on](#rules-a-reader-can-rely-on)).
    - Three methods with no result of their own that could be read were deferred (Dipole-direction message-passing
      network, XANES_AI, Analytical relations between XANES descriptors and structure). BO-XAS
      was folded into Bayesian tuning of FEFF and FDMNES, its paper, which moved to *Interpret spectra*. XANES to
