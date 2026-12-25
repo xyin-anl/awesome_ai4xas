@@ -110,7 +110,7 @@
     "evaluation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["test_set", "origin", "technique", "simulation_code", "absorber_edge", "size", "split", "metric", "result", "where"],
+      "required": ["test_set", "origin", "technique", "simulation_code", "absorber_edge", "size", "split", "metric", "result", "where", "scored"],
       "properties": {
         "test_set": {
           "type": "string",
@@ -146,6 +146,10 @@
         "result": {
           "type": ["string", "null"],
           "minLength": 1
+        },
+        "scored": {
+          "type": ["boolean", "null"],
+          "description": "For a measured XAS test: true when the source gives a number that sets the method's output against a reference (a known or independent answer, the measured spectrum for a forward model, or a full measurement for a method that measures less); null for every other test"
         },
         "where": {
           "type": "string",

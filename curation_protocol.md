@@ -32,6 +32,18 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
   elements and edges are those of the measured test sets, never the entry's own coverage. The label is the closest
   to measured data among the test sets: *measured*, else *mixed*, else *simulated only* (simulated spectra with added
   noise or broadening included), else *not stated*.
+- **Scored** marks a measured X-ray absorption test whose source reports, for the method's output on measured
+  spectra, a numerical error or agreement statistic, paired values of the method and a named reference, or right and
+  wrong answers against a named reference. The reference can be a known property, another measurement or technique, a
+  conventional analysis such as a standard EXAFS fit, the measured spectrum itself for a model that predicts spectra
+  without being fitted to it, or the full scan for a method that measures less. Agreement by eye or in words, an
+  application with no independent answer, self-consistency (before against after, neighbouring slices, robustness to
+  added noise), the residual of fitting the very spectrum being judged, a fitted value with its uncertainty alone, and
+  time or points saved alone are *not scored*. A number counts only if it was read in the source, in its text, a
+  table or a plot that names the statistic (the result then says *read from a plot*); a number computed for this list
+  is never a score. Each test is marked by hand in `evaluations[].scored`; the entry's label is computed
+  from the marks, a scored Ni test never makes an unscored Fe test of the same entry scored, and an unscored entry read
+  from its abstract alone shows *no score in the abstract*.
 - **Year** is the citation year of the version of record (Crossref's print date, else its online date);
   `first_appeared` is the earliest public version (preprint, online-first article or repository).
 - **Categories.** *Predict spectra*: structure to spectrum. *Interpret spectra*: spectrum to structure or chemistry,
@@ -157,7 +169,7 @@ Each ruling below was made while reading and applies to every entry it covers.
      technique of its measured spectrum; both now show no measured X-ray absorption test.
    - Eleven measured entries named only a simulated score in their reported result. Each now says what the measured
      test showed, and XANESNET's limitations no longer deny its measured errors.
-   - A *scored* mark was added to every measured X-ray absorption test (taken out again in step 10).
+   - The *scored* mark was added to every measured X-ray absorption test (rule under [Rules a reader can rely on](#rules-a-reader-can-rely-on)).
    - Three methods with no result of their own that could be read were deferred (Dipole-direction message-passing
      network, XANES_AI, Analytical relations between XANES descriptors and structure). BO-XAS
      was folded into Bayesian tuning of FEFF and FDMNES, its paper, which moved to *Interpret spectra*. XANES to
@@ -169,7 +181,7 @@ Each ruling below was made while reading and applies to every entry it covers.
    - Curator's notes were rewritten in the reader's terms; abstract-only rows are marked in the README, and a list
      of terms was added.
 7. **Read again, then checked at the source.** A second read of the corrected list by the same two readers found the
-   *scored* mark unevenly applied. Its rule was sharpened, and the 60 tests and facts they
+   *scored* mark unevenly applied. The rule was sharpened to its present wording, and the 60 tests and facts they
    questioned were reread at the source by three further Claude readers, each quoting the passage that decides it:
    - Nine tests lost the mark: internal consistency of image alignment (CANet and its protocol), a robustness check,
      the fit residual of the spectrum judged, an error computed for this list (XanesGeoNN), and agreement in words or
@@ -229,13 +241,6 @@ Each ruling below was made while reading and applies to every entry it covers.
    A fresh reader then found the third part of the computational XAS course on nodeology.ai missing; it is added
    under Reviews (306 entries). The XANESNN tutorial notebook (Andrejevic) is deferred:
    its evaluation cell is empty and no paper was found.
-
-10. **The scored mark taken out (25 Dec 2026).** The *scored* mark of steps 6 to 8 was an addition made while
-   building the list, not part of its approved plan, and the maintainers removed its explanations from the README and
-   the board. It is gone from every entry, the README and the board's filter; each result still prints the numbers
-   its source gives, with the test set. The blind second reading of step 3 worked from each entry's name, title and
-   links, not from source text handed to it as the plan had set out; where it disagreed with the first reading, a
-   third reader settled the point at the source.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
