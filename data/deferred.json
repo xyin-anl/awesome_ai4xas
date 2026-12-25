@@ -798,6 +798,19 @@
       "deferred_at": "2026-12-25"
     },
     {
+      "id": "oxidation-threshold-xafs-2019",
+      "name": "Oxide-state recognition from XAFS",
+      "links": [
+        {
+          "label": "Molecular Systems Design & Engineering",
+          "url": "https://doi.org/10.1039/c9me00043g",
+          "role": "paper"
+        }
+      ],
+      "reason": "No result of its own could be read: the abstract gives none, and the only account of its tests is a later review by other authors (OSTI 1595081).",
+      "deferred_at": "2026-12-25"
+    },
+    {
       "id": "descriptor-analytical-relations-2021",
       "name": "Analytical relations between XANES descriptors and structure",
       "links": [

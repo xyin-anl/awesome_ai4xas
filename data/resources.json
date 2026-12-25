@@ -132,7 +132,7 @@
         }
       ],
       "reported_result": "Demonstrated on a measured series of aqueous uranyl solutions; the abstract gives no score.",
-      "limitations": "No quantitative score in the abstract; the entry rests on the abstract.",
+      "limitations": "The abstract gives no score.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -1346,42 +1346,42 @@
       "task": "Check which chemical classes spectra can support before training a classifier.",
       "method": "UMAP clustering, then Gaussian process classifiers.",
       "training_data": {
-        "origin": "not_stated",
-        "code": null,
-        "size": "more than 1000 compounds",
+        "origin": "simulated",
+        "code": "NWChem",
+        "size": "756 compounds (of 1196 downloaded)",
         "source": "organophosphorus compounds"
       },
       "data_origin": null,
       "evaluations": [
         {
-          "test_set": "organophosphorus compounds, near-edge absorption spectra; clustering and classification",
+          "test_set": "organophosphorus compounds, near-edge absorption spectra; Gaussian process classification into five class schemes",
           "origin": "simulated",
           "simulation_code": "NWChem",
           "absorber_edge": "P K",
-          "size": "over 1000 compounds",
-          "split": "not_stated",
-          "metric": "classes separated",
-          "result": "sensitive to coordination, oxidation, aromaticity, intramolecular hydrogen bonding and ligand identity",
-          "where": "abstract; repository README; SI Fig. S5",
+          "size": "756 compounds; 15% of each class held out",
+          "split": "random",
+          "metric": "classification accuracy",
+          "result": "coordination 100%, number of oxygen ligands 96%, phosphate subcluster 100%, number of sulfur ligands 97%, number of hydroxyl ligands 78% (read from a plot)",
+          "where": "Fig. 7; Section II",
           "technique": "XAS",
           "scored": null
         },
         {
-          "test_set": "organophosphorus compounds, valence-to-core emission spectra; clustering and classification",
+          "test_set": "organophosphorus compounds, valence-to-core emission spectra; Gaussian process classification into five class schemes",
           "origin": "simulated",
           "simulation_code": "NWChem",
           "absorber_edge": "P K (valence-to-core emission)",
-          "size": "over 1000 compounds",
-          "split": "not_stated",
-          "metric": "classes separated",
-          "result": "as above",
-          "where": "abstract; repository README; SI Fig. S4",
+          "size": "756 compounds; 15% of each class held out",
+          "split": "random",
+          "metric": "classification accuracy",
+          "result": "coordination 98%, number of oxygen ligands 96%, phosphate subcluster 62%, number of sulfur ligands 100%, number of hydroxyl ligands 89% (read from a plot)",
+          "where": "Fig. 7; Section II",
           "technique": "XES",
           "scored": null
         }
       ],
-      "reported_result": "Clusters separate coordination, oxidation, aromaticity, hydrogen bonding and ligand identity; the abstract gives no accuracy.",
-      "limitations": "The machine learning is tested on calculated spectra only; four measured absorption and four measured emission spectra check the calculation, not the machine learning. No score is given.",
+      "reported_result": "On calculated P K-edge spectra, classifiers trained on the clustered representation reach 78 to 100% accuracy from absorption and 62 to 100% from valence-to-core emission over five class schemes, on a random 15% of compounds held out (read from a plot).",
+      "limitations": "The machine learning is tested on calculated spectra only; four measured absorption and four measured emission spectra are compared by eye with the calculation, not used to test the classifiers. The phosphate subclusters were defined by clustering the absorption spectra, so the 100% for absorption on that scheme is partly built in.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -1411,7 +1411,7 @@
         "pushed_at": "2023-02-13",
         "latest_release": null
       },
-      "source_access": "abstract_only",
+      "source_access": "full_text",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
       "notes": null,
@@ -1734,21 +1734,47 @@
       "data_origin": null,
       "evaluations": [
         {
-          "test_set": "nano-XANES images from NSLS-II beamline 3-ID, 150 nm pixels",
+          "test_set": "nano-XANES image of mixed lithium iron phosphate, pyrite, hematite and stainless steel particles, NSLS-II beamline 3-ID, 150 nm pixels",
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Fe K",
-          "size": "about 25 000 spectra",
+          "size": "one image, 155 × 160 pixels; 11 reference spectra",
           "split": "none",
-          "metric": "accuracy, computation time and noise sensitivity against the standard analysis",
-          "result": "\"maintains accuracy while reducing computation time and sensitivity to noise\"",
-          "where": "abstract; size from the README",
+          "metric": "average R² of the phase fractions against a pixel-by-pixel least-squares fit restricted to the four phases known to be present",
+          "result": "R² about 0.81 (read from a plot), against 0.79 for the standard pixel-by-pixel fit with all 11 references and 0.74 for pixel-by-pixel LASSO; about 30 seconds against 4 minutes",
+          "where": "first author's dissertation (University of Washington, 2023), Section 8.3 and Fig. 8.5c; repository figure XRF_vs_spatial_encoding.png",
           "technique": "XAS",
-          "scored": false
+          "scored": true
+        },
+        {
+          "test_set": "synthetic mixtures of measured Fe reference spectra with added noise",
+          "origin": "mixed",
+          "simulation_code": null,
+          "absorber_edge": "Fe K",
+          "size": null,
+          "split": "none",
+          "metric": "mean squared error of the phase fractions against the known mixture",
+          "result": "about 0.003 against 0.010 for the standard fit at noise 0.1; about 0.06 against 0.05 at noise 0.5 (read from a plot)",
+          "where": "first author's dissertation, Fig. 8.S8",
+          "technique": "XAS",
+          "scored": null
+        },
+        {
+          "test_set": "the same measured image with added Gaussian noise",
+          "origin": "mixed",
+          "simulation_code": null,
+          "absorber_edge": "Fe K",
+          "size": "one image",
+          "split": "none",
+          "metric": "appearance of the phase maps",
+          "result": "maps stay free of the single-pixel errors of the standard fit; at 10% noise one cluster is lost unless fluorescence and position are added (judged by eye)",
+          "where": "first author's dissertation, Figs. 8.6 and 8.S7",
+          "technique": "XAS",
+          "scored": null
         }
       ],
-      "reported_result": "On measured Fe K-edge nano-XANES images the abstract reports accuracy equal to the standard analysis with less computation and lower noise sensitivity; no number is given there.",
-      "limitations": "only the abstract and README were read; how accuracy was judged is not known",
+      "reported_result": "On a measured Fe K-edge nano-XANES image of four known phases, the phase fractions agree with a fit restricted to those phases with R² of about 0.81 (read from a plot), against 0.79 for the standard pixel-by-pixel fit, in about 30 seconds instead of 4 minutes (first author's dissertation, the earlier version of the paper).",
+      "limitations": "One sample of four known phases. The reference fractions come from fitting the same spectra with the known phases, not from an independent measurement. The score depends on the clustering settings: it drops to about 0.66 when pixel position is weighted strongly.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -2378,14 +2404,14 @@
           "size": "5 edges",
           "split": "none",
           "metric": "demonstration",
-          "result": "shown as an example, no score",
-          "where": "preprint abstract; tutorials/example_configs/paper_config.yml; tutorials/autoXAS_exampleNotebook.ipynb",
+          "result": "worked example of linear-combination, principal-component and matrix-factorisation analysis against temperature; no comparison with an independent answer",
+          "where": "abstract; repository example configuration and notebook",
           "technique": "XAS",
           "scored": false
         }
       ],
-      "reported_result": "Applied to the in situ formation of high-entropy alloy nanoparticles as an example, with no score (abstract).",
-      "limitations": "Standard decomposition methods; no scores.",
+      "reported_result": "Applied to the in situ formation of IrOsPtRhRu alloy nanoparticles at five absorption edges as a worked example; the abstract and example notebook report no accuracy.",
+      "limitations": "Standard decomposition methods. The abstract and example notebook give no comparison with an independent answer.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -3206,7 +3232,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": null,
-          "size": "more than 300,000 shots in all; test share not checked",
+          "size": "more than 300,000 shots in all",
           "split": "random",
           "metric": "mean cosine similarity of predicted and measured beam spectra",
           "result": "0.9427",
@@ -5036,21 +5062,34 @@
       "data_origin": "simulated",
       "evaluations": [
         {
-          "test_set": "EELS Data Base references",
+          "test_set": "reference K-edge spectra of 13 materials from the EELS Data Base, which the paper calls X-ray absorption spectra",
           "origin": "measured",
-          "simulation_code": null,
-          "absorber_edge": "several K",
-          "size": "13 compounds plus 6 more shown",
+          "simulation_code": "FEFF",
+          "absorber_edge": "Al K (Al, Al₂O₃, AlN, AlPO₄); B K (B₂O₃); C K (C); Na K (Na₂O, NaCl); Si K (Si, two Si₃N₄, SiC, SiO₂)",
+          "size": "13 materials, one spectrum each",
           "split": "none",
-          "metric": "Pearson correlation of simulated with measured spectra",
-          "result": "\"above 0.85 in general\"; C and B₂O₃ \"not in good agreement\"",
-          "where": "technical validation, Fig. 3",
-          "technique": "EELS",
-          "scored": null
+          "metric": "Pearson correlation of computed with measured spectra",
+          "result": "\"above 0.85 in general\"; C and B₂O₃ \"not in good agreement\", and the Fig. 3 colour map also puts AlPO₄, SiO₂, Al₂O₃ and NaCl below 0.85 (read from a plot)",
+          "where": "Technical Validation; Fig. 3",
+          "technique": "XAS",
+          "scored": true
+        },
+        {
+          "test_set": "V₂O₅, V₂O₃, VO₂, LiNiO₂, LiCoO₂ and NiO, measured XANES from earlier studies",
+          "origin": "measured",
+          "simulation_code": "FEFF",
+          "absorber_edge": "V K (V₂O₅, V₂O₃, VO₂); Ni K (LiNiO₂, NiO); Co K (LiCoO₂)",
+          "size": "6 compounds",
+          "split": "none",
+          "metric": "comparison by eye after a constant energy shift",
+          "result": "\"reasonably good agreement\"; no number given",
+          "where": "Technical Validation; Fig. 4",
+          "technique": "XAS",
+          "scored": false
         }
       ],
-      "reported_result": "FEFF spectra correlate above 0.85 in general with measured references, with C and B₂O₃ as stated exceptions.",
-      "limitations": "Computed spectra. The deposit holds XANES only: the paper calls the EXAFS set \"underway\".",
+      "reported_result": "FEFF spectra correlate above 0.85 \"in general\" (Pearson) with measured K-edge absorption spectra of 13 materials; C and B₂O₃ are the stated exceptions, and Fig. 3 puts AlPO₄, SiO₂, Al₂O₃ and NaCl below 0.85 too (read from a plot).",
+      "limitations": "Computed spectra. The deposit holds XANES only: the paper calls the EXAFS set \"underway\". The scored benchmark covers Al, B, C, Na and Si K edges; V, Co and Ni K edges are compared by eye. Computed and measured spectra match only after a constant energy shift.",
       "size": "more than 500,000 K-edge XANES spectra; more than 40,000 materials",
       "format": "JSON (tgz)",
       "paper_links": [
@@ -7249,7 +7288,7 @@
           "test_set": "simulated Co²⁺, Mn²⁺, Ni²⁺ spectra",
           "origin": "simulated",
           "simulation_code": null,
-          "absorber_edge": "Co, Mn, Ni L",
+          "absorber_edge": "Co, Mn, Ni L2,3",
           "size": "3 spectra in the repository",
           "split": "none",
           "metric": null,
@@ -7262,7 +7301,7 @@
           "test_set": "measured Co, MnO₂ and Ni spectra, three each, replayed",
           "origin": "measured",
           "simulation_code": null,
-          "absorber_edge": "Co, Mn, Ni L",
+          "absorber_edge": "Co, Mn, Ni L2,3",
           "size": "9 spectra of 2000 points; 900 selectable, 1100 held out",
           "split": "not_stated",
           "metric": "squared error on held-out points at the stop",
@@ -7273,7 +7312,7 @@
         }
       ],
       "reported_result": "On nine measured Co, Mn and Ni L-edge spectra, the criterion stopped after 44-86 of 900 candidate points with a squared error of about 0.001-0.010 on 1100 held-out points (the authors' repository plots).",
-      "limitations": "The code replays stored spectra, so the tests are retrospective; the entry rests on the repository and the abstract, as the article could not be opened.",
+      "limitations": "The code replays stored spectra, so the tests are retrospective.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -7347,12 +7386,12 @@
           "test_set": "random 20% of the labelled spectra (\"uniform validation\")",
           "origin": "measured",
           "simulation_code": null,
-          "absorber_edge": "Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Ga, Ge, Se, Y, Zr, Nb, Mo K; La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Yb, Lu, Hf, Ta, W, Au, Pb, Bi, Th, U L3 (from the scan energies; mostly Ti K and Ce L3)",
+          "absorber_edge": "elements not named",
           "size": "20% of 711",
           "split": "random",
           "metric": "F1",
           "result": "raw spectra: MLP 1.00, RF 0.986; engineered features: RF 0.990, MLP 0.986, GP 0.986",
-          "where": "Table II; released HDF5 files",
+          "where": "Table II",
           "technique": "XAS",
           "scored": true
         },
@@ -7360,12 +7399,12 @@
           "test_set": "\"unique validation\": an unseen, very good experiment plus 10% of the rest",
           "origin": "measured",
           "simulation_code": null,
-          "absorber_edge": "Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Ga, Ge, Se, Y, Zr, Nb, Mo K; La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Yb, Lu, Hf, Ta, W, Au, Pb, Bi, Th, U L3 (from the scan energies)",
+          "absorber_edge": "elements not named",
           "size": "156 spectra",
           "split": "external",
           "metric": "F1",
           "result": "raw spectra: MLP 1.00, RF 0.829, GP 0.803; engineered features: GP 0.988, SVM 0.982, MLP 0.957, RF 0.874",
-          "where": "Table II; released HDF5 files",
+          "where": "Table II",
           "technique": "XAS",
           "scored": true
         }
@@ -7909,31 +7948,57 @@
       "venue": "Digital Discovery",
       "inputs_target": "reference library → energies to measure in a nano-XANES map",
       "task": "Fewer energies in nanoscale XANES maps.",
-      "method": "Feature selection (recursive elimination, random forest, decision tree) trained on linear-combination fits to a reference library.",
+      "method": "Feature selection by recursive feature elimination (recommended), compared with random forest, decision tree and linear regression, trained on linear-combination fits to a reference library.",
       "training_data": {
-        "origin": "not_stated",
+        "origin": "mixed",
         "code": null,
-        "size": null,
+        "size": "1000 synthetic mixtures per run (50,000 for the final ranking) of 11 measured references",
         "source": "linear-combination fits onto a reference library"
       },
       "data_origin": null,
       "evaluations": [
         {
-          "test_set": "nano-XANES study of Fe-bearing minerals",
+          "test_set": "nano-XANES image of mixed lithium iron phosphate, pyrite, hematite and stainless steel particles; energies removed afterwards from the full scan",
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Fe K",
-          "size": null,
-          "split": "not_stated",
-          "metric": "experimental time",
-          "result": "reduced by about 80%",
-          "where": "abstract",
+          "size": "one image, about 25,000 spectra; 7 to 26 of 54 energies kept",
+          "split": "none",
+          "metric": "root-mean-square error of the phase fractions against a full-scan fit restricted to the four phases known to be present",
+          "result": "0.142 with 10 energies chosen by recursive feature elimination, against about 0.16 to 0.18 for the other selection methods and about 0.27 for random energies (read from a plot); 0.175 with the 16 energies recommended",
+          "where": "first author's dissertation (University of Washington, 2023), Section 9.3.1 and Fig. 9.3; repository RFE Characterization/Exp_LCF_scores.csv",
+          "technique": "XAS",
+          "scored": true
+        },
+        {
+          "test_set": "synthetic mixtures of the 11 measured reference spectra",
+          "origin": "mixed",
+          "simulation_code": null,
+          "absorber_edge": "Fe K",
+          "size": "1000 mixtures per run, 10 runs per method",
+          "split": "random",
+          "metric": "root-mean-square error of the phase fractions against the known mixture",
+          "result": "about 0.09 with 10 energies chosen by recursive feature elimination, against 0.11 to 0.13 for the other methods and 0.14 for random energies (read from a plot)",
+          "where": "first author's dissertation, Fig. 9.3b; repository RFE Characterization/Sim_LCF_by_model.csv",
+          "technique": "XAS",
+          "scored": null
+        },
+        {
+          "test_set": "the same measured image, phase maps from 16 energies against the full scan",
+          "origin": "measured",
+          "simulation_code": null,
+          "absorber_edge": "Fe K",
+          "size": "one image; 16 of 54 energies",
+          "split": "none",
+          "metric": "appearance of the phase maps; scan time",
+          "result": "maps \"almost identical\" to the full-scan maps, judged by eye; scan time falls by about 80% (abstract)",
+          "where": "first author's dissertation, Fig. 9.5; abstract",
           "technique": "XAS",
           "scored": false
         }
       ],
-      "reported_result": "Total time for a map of Fe-bearing minerals can fall by about 80% (abstract).",
-      "limitations": "The entry rests on the abstract; whether the shorter scan was run or computed afterwards from the full map is not known.",
+      "reported_result": "On a measured Fe K-edge map of four known phases, 10 energies chosen by recursive feature elimination give phase fractions within a root-mean-square error of 0.142 of a full-scan fit restricted to those phases, against about 0.27 for random energies (read from a plot; first author's dissertation and the authors' score files); the authors put the saving in scan time at about 80%.",
+      "limitations": "The shorter scan was not run: energies were removed afterwards from one full map, so the time saving is an estimate. The reference fractions come from fitting the full scan with the four known phases, not from an independent measurement. The error does not fall steadily with more energies: 0.142 with 10, 0.175 with 16.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -7948,9 +8013,17 @@
           "role": "preprint"
         }
       ],
-      "artifact_links": [],
+      "artifact_links": [
+        {
+          "label": "stetef/nano-XANES-microscopy-of-Fe",
+          "url": "https://github.com/stetef/nano-XANES-microscopy-of-Fe",
+          "role": "code"
+        }
+      ],
       "artifact_note": null,
-      "licenses": {},
+      "licenses": {
+        "code": "MIT"
+      },
       "repo_status": null,
       "source_access": "abstract_only",
       "verified_at": "2026-12-25",
@@ -8229,7 +8302,7 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": false
     },
     {
       "id": "corrao-human-ai-multibeamline-2025",
@@ -11636,7 +11709,7 @@
         }
       ],
       "reported_result": "Neural-network molecular dynamics was checked against measured Zr XAS of the melt and supports fewer Zr neighbours at higher temperature; the abstract gives no score.",
-      "limitations": "One salt system; the network learns the potential, not the spectrum; numbers not visible.",
+      "limitations": "One salt system; the network learns the potential, not the spectrum; the abstract gives no numbers.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -13528,7 +13601,7 @@
         }
       ],
       "reported_result": "Trained on 295 simulated–measured pairs of organic molecules, it also corrects spectra of inorganic solids (abstract; no error value).",
-      "limitations": "The measured references pool X-ray absorption with electron energy-loss spectra, and no error value could be read; the abstract does not say whether the solids are compared with experiment number by number.",
+      "limitations": "The measured references pool X-ray absorption with electron energy-loss spectra, and the abstract gives no error value; the abstract does not say whether the solids are compared with experiment number by number.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -14907,7 +14980,7 @@
         }
       ],
       "reported_result": "Described as computationally more efficient than reverse Monte Carlo and shown on measured ReO₃ and HxReO₃ spectra; the abstract gives no figure.",
-      "limitations": "One material family; numbers not visible.",
+      "limitations": "One material family; the abstract gives no numbers.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -14988,7 +15061,7 @@
         }
       ],
       "reported_result": "On measured amphibole spectra, the multivariate models give Fe³⁺/total Fe with an accuracy of ±5.5–6.2% absolute and improve on the single-variable calibrations.",
-      "limitations": "One mineral group; the abstract does not say how test spectra were kept apart from calibration spectra; the entry rests on the abstract.",
+      "limitations": "One mineral group; the abstract does not say how test spectra were kept apart from calibration spectra.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -15304,7 +15377,7 @@
           "size": null,
           "split": "not_stated",
           "metric": null,
-          "result": "shown in Suppl. Figs S1–S2, which could not be opened",
+          "result": "shown in Suppl. Figs S1–S2",
           "where": "Supplement",
           "technique": "XAS",
           "scored": null
@@ -16150,74 +16223,6 @@
       "licenses": {},
       "repo_status": null,
       "source_access": "full_text",
-      "verified_at": "2026-12-25",
-      "links_checked_at": "2026-12-25",
-      "notes": null,
-      "related": [],
-      "start_here": false
-    },
-    {
-      "id": "oxidation-threshold-xafs-2019",
-      "name": "Oxide-state recognition from XAFS",
-      "title": "Automatic oxidation threshold recognition of XAFS data using supervised machine learning",
-      "authors": [
-        "I. Miyazato",
-        "L. Takahashi",
-        "K. Takahashi"
-      ],
-      "category": "read",
-      "scope_relation": "direct_xas",
-      "tags": [],
-      "modality": [
-        "XANES"
-      ],
-      "region": "XANES",
-      "absorber_edges": [],
-      "absorber_note": null,
-      "year": "2019",
-      "first_appeared": "2019-06",
-      "venue": "Molecular Systems Design & Engineering",
-      "inputs_target": "measured X-ray absorption spectrum → oxide state",
-      "task": "Label the oxide state of spectra without reference spectra.",
-      "method": "Supervised classification on spectral features (the abstract does not name the algorithm).",
-      "training_data": {
-        "origin": "measured",
-        "code": null,
-        "size": null,
-        "source": "collected measured spectra"
-      },
-      "data_origin": null,
-      "evaluations": [
-        {
-          "test_set": "experimental near-edge spectra, oxide or not oxide",
-          "origin": "measured",
-          "simulation_code": null,
-          "absorber_edge": "K edges, elements not named",
-          "size": "23 training spectra; test size not stated",
-          "split": "not_stated",
-          "metric": "oxide or not",
-          "result": "not given in what could be read",
-          "where": "described in a later paper by other authors, OSTI 1595081 (its ref. 91)",
-          "technique": "XAS",
-          "scored": false
-        }
-      ],
-      "reported_result": "Models trained on 23 measured K-edge spectra decide whether a material is an oxide, as a later review describes the work; no score could be found.",
-      "limitations": "Read from the title, the registry record and an abstract excerpt only.",
-      "size": null,
-      "format": null,
-      "paper_links": [
-        {
-          "label": "Molecular Systems Design & Engineering",
-          "url": "https://doi.org/10.1039/c9me00043g",
-          "role": "paper"
-        }
-      ],
-      "artifact_links": [],
-      "artifact_note": null,
-      "licenses": {},
-      "repo_status": null,
-      "source_access": "abstract_only",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
       "notes": null,
@@ -22980,7 +22985,7 @@
       "training_data": {
         "origin": "measured",
         "code": null,
-        "size": null,
+        "size": "27 V and 33 Cr K-edge references",
         "source": "measured Cr K and V K reference compounds"
       },
       "data_origin": null,
@@ -22990,30 +22995,30 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cr K, V K",
-          "size": null,
+          "size": "27 V and 33 Cr references",
           "split": "not_stated",
-          "metric": "cross-validation",
-          "result": "no number in the abstract",
-          "where": "Abstract",
+          "metric": "leave-one-out cross-validation for metal charge and coordination number",
+          "result": "the supplement describes the cross-validation but prints no score",
+          "where": "supporting information, Sections 1-3 and Table S4",
           "technique": "XAS",
           "scored": false
         },
         {
-          "test_set": "supported vanadium oxide during oxidative dehydrogenation",
+          "test_set": "vanadium oxide on titania and silica (5% V₂O₅/15% TiO₂/SiO₂) during reduction by ethanol, 100 to 400 °C",
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "V K",
           "size": null,
           "split": "external",
           "metric": "oxidation state and coordination",
-          "result": "applied; no independent score in the abstract",
-          "where": "Abstract",
+          "result": "predictions on separated components and, blind, on each spectrum; the supplement gives no numerical comparison with an independent answer",
+          "where": "supporting information, Sections 6-7",
           "technique": "XAS",
           "scored": false
         }
       ],
-      "reported_result": "A measured Cr K and V K library with cross-validated models is applied to a working vanadium catalyst; the abstract gives no accuracy.",
-      "limitations": "No accuracy is given in the abstract or the repository. The library is small.",
+      "reported_result": "A measured library of 27 vanadium and 33 chromium K-edge references is used to predict metal charge and coordination number, and is applied to a supported vanadium catalyst during reduction; the abstract and supplement print no accuracy.",
+      "limitations": "The library is small, and the authors warn that leave-one-out scores can mislead for small, uneven sets. The vanadium and chromium spectra are merged with an energy shift of 522.3 eV, chosen because it gave the best classification.",
       "size": null,
       "format": "xlsx and text files",
       "paper_links": [
@@ -24236,7 +24241,7 @@
       "method": "Equivariant network that predicts spectra, used in a differentiable fit together with a quantum-chemical energy term.",
       "training_data": {
         "origin": "simulated",
-        "code": null,
+        "code": "FEFF 9.0",
         "size": "67,000 K-edge spectra",
         "source": "3d and 4d transition-metal complexes"
       },
@@ -24247,23 +24252,23 @@
           "origin": "simulated",
           "simulation_code": "FEFF",
           "absorber_edge": "3d and 4d transition-metal K",
-          "size": null,
+          "size": "about 67,000 spectra in all; test size not stated",
           "split": "not_stated",
-          "metric": "mean loss D",
-          "result": null,
+          "metric": "mean test loss against FEFF",
+          "result": "0.009 for Cr and 0.020 for Zr; highest for Ag, about 0.031 (read from a plot)",
           "where": "SI Fig. S6",
           "technique": "XAS",
           "scored": null
         },
         {
-          "test_set": "hold-out Rh complexes",
+          "test_set": "hold-out Rh complexes, structures from a separate calculation",
           "origin": "simulated",
           "simulation_code": "FEFF",
           "absorber_edge": "Rh K",
           "size": null,
-          "split": "not_stated",
-          "metric": "deviation vs FEFF",
-          "result": null,
+          "split": "external",
+          "metric": "prediction error against FEFF",
+          "result": "median about 0.065, range about 0.02 to 0.18 (read from a plot)",
           "where": "SI Fig. S7",
           "technique": "XAS",
           "scored": null
@@ -24288,8 +24293,8 @@
           "absorber_edge": "Rh K",
           "size": null,
           "split": "external",
-          "metric": "structural assignment",
-          "result": "best fits converge to Rh[TEOA]2",
+          "metric": "which structure fits best",
+          "result": "the two best-fitting structures are both Rh[TEOA]₂; a separate EXAFS fit is shown (2.16 and 2.11 Å), without a numerical comparison with the refined structure",
           "where": "SI Figs. S9–S11",
           "technique": "XAS",
           "scored": false
@@ -24334,8 +24339,8 @@
           "scored": true
         }
       ],
-      "reported_result": "Bond lengths refined from measured XANES of 12 complexes lie on average 0.062 Å from X-ray diffraction, against 0.019 Å for conventional EXAFS fits; the true structure is ranked above alternatives with ROC-AUC 0.73 (supplement).",
-      "limitations": "The main article could not be opened; the numbers come from the supplement. Telling local motifs apart is moderate (ROC-AUC 0.73; 0.98 for Co, 0.64 to 0.67 for Cu, Zn and Ni).",
+      "reported_result": "Bond lengths refined from measured near-edge spectra of 12 complexes lie on average 0.062 Å from X-ray diffraction, against 0.019 Å for conventional EXAFS fits; the known structure is ranked above random alternatives with ROC-AUC 0.73 (supplement).",
+      "limitations": "Bond lengths are less accurate than conventional EXAFS fits on the same complexes. The refinement needs a suitable starting structure, and several structures can fit one spectrum: telling them apart is moderate (ROC-AUC 0.98 for Co, 0.64 to 0.67 for Cu, Zn and Ni). The network learned from FEFF calculations and inherits their differences from experiment, as the authors note.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -24350,14 +24355,20 @@
           "role": "preprint"
         }
       ],
-      "artifact_links": [],
+      "artifact_links": [
+        {
+          "label": "KirillKulaev/DeepFit",
+          "url": "https://github.com/KirillKulaev/DeepFit",
+          "role": "code"
+        }
+      ],
       "artifact_note": null,
       "licenses": {},
       "repo_status": null,
       "source_access": "abstract_only",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
-      "notes": "Scope as stated: K edges of 3d and 4d transition metals; no list of elements in the abstract.",
+      "notes": "The code's README lists the supported K edges: Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Zr, Nb, Mo, Ru, Rh, Pd, Ag.",
       "related": [],
       "start_here": false
     },
@@ -24912,7 +24923,7 @@
       "name": "Multi-objective XAS structure fitting",
       "title": "Multi-objective XAS 3D structure fitting incorporating accounting for structural reasonableness",
       "authors": [
-        "F. Zhan"
+        "Fei Zhan"
       ],
       "category": "read",
       "scope_relation": "direct_xas",
@@ -24935,7 +24946,7 @@
       "venue": "ChemRxiv",
       "inputs_target": "measured spectrum of a metal complex → 3D structures that fit and are stable",
       "task": "Avoid false solutions in XAS structure fitting.",
-      "method": "Genetic algorithm (NSGA-II) that weighs spectral misfit against semi-empirical energy; FDMNES spectra; no trained model.",
+      "method": "Genetic algorithm (NSGA-II) that weighs spectral misfit against a PM6 semi-empirical energy, with ligands moved as rigid bodies; FDMNES spectra; no trained model.",
       "training_data": null,
       "data_origin": null,
       "evaluations": [
@@ -24953,15 +24964,15 @@
           "scored": false
         }
       ],
-      "reported_result": "On one iron complex the search returns structures that are both stable and in good agreement with the measured spectrum; no number in the abstract.",
-      "limitations": "One complex, no accuracy score. An evolutionary search, not a learned model.",
+      "reported_result": "On one iron complex the search returns structures that are both relatively stable and in good agreement with the measured spectrum; the abstract gives no number.",
+      "limitations": "One complex, and the abstract gives no comparison with a known structure. An evolutionary search, not a learned model.",
       "size": null,
       "format": null,
       "paper_links": [
         {
           "label": "ChemRxiv",
           "url": "https://doi.org/10.26434/chemrxiv.15013870/v1",
-          "role": "paper"
+          "role": "preprint"
         }
       ],
       "artifact_links": [],
@@ -25058,7 +25069,7 @@
         }
       ],
       "reported_result": "On measured Zr K EXAFS of a NaF–ZrF₄ melt at 550 to 700 °C the fine-tuned network gives a Zr–F distance of 2.04 ± 0.02 Å against 2.04 Å from X-ray scattering, and coordination numbers of 6.37 to 6.50 against 6.52 to 6.74 from molecular dynamics; sampled training data match molecular-dynamics training at 99.37% lower computing cost.",
-      "limitations": "One melt at three temperatures; the supporting information was not read.",
+      "limitations": "One melt at three temperatures.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -29050,7 +29061,7 @@
     {
       "id": "wang-cssc-2026",
       "name": "Multimodal ML for electrocatalytic CO₂ reduction",
-      "title": "Multimodal Machine Learning and AI‐Accelerated Electrocatalytic CO 2 Reduction Towards Self‐Interpretable Discovery Loops",
+      "title": "Multimodal Machine Learning and AI‐Accelerated Electrocatalytic CO₂ Reduction Towards Self‐Interpretable Discovery Loops",
       "authors": [
         "Shuhao Wang",
         "Dazhi Yao",
@@ -29232,7 +29243,7 @@
       "absorber_note": null,
       "year": "1996",
       "first_appeared": null,
-      "venue": "Web database",
+      "venue": "Physical Review B",
       "inputs_target": null,
       "task": "Plane-wave DFT code whose core-hole method computes K-edge XANES.",
       "method": null,
@@ -30026,7 +30037,7 @@
       "absorber_note": null,
       "year": "2010",
       "first_appeared": null,
-      "venue": "GitHub",
+      "venue": "Computer Physics Communications",
       "inputs_target": null,
       "task": "Quantum chemistry code used for TDDFT XANES and emission spectra.",
       "method": null,
@@ -30920,6 +30931,10 @@
         {
           "element": "Ar",
           "edge": "L2,3"
+        },
+        {
+          "element": "F",
+          "edge": "K"
         }
       ],
       "absorber_note": null,
@@ -30939,9 +30954,9 @@
           "absorber_edge": "C, N, O K",
           "size": "9 of the 12 rows",
           "split": "none",
-          "metric": "mean absolute deviation, eV",
-          "result": "0.9 eV over all 12 rows of the table, 3 of which have energy-loss references",
-          "where": "arXiv 2105.12426, Table I",
+          "metric": "computed minus measured first excitation energy, eV, per molecule",
+          "result": "CH₄ C +0.9 (288.0 measured); CO C +2.5 (287.4); CH₂O C +1.7 (286.0); NH₃ N +0.9 (400.8); N₂O terminal N +0.2 (401.0); N₂O central N +0.4 (404.6); CO O −0.7 (534.2); H₂O O −0.1 (534.0); CH₂O O −1.1 (530.8)",
+          "where": "arXiv 2105.12426, Table I, refs. 36 and 38-40",
           "technique": "XAS",
           "scored": true
         },
@@ -30952,8 +30967,8 @@
           "absorber_edge": "C, F K",
           "size": "3 of the 12 rows",
           "split": "none",
-          "metric": "mean absolute deviation, eV",
-          "result": "0.9 over all 12 rows",
+          "metric": "computed minus measured first excitation energy, eV, per molecule",
+          "result": "C₂H₄ C +1.2 (284.7 measured); HF F −0.8 (687.4); F₂ F −0.7 (682.2)",
           "where": "arXiv 2105.12426, Table I, refs. 37 and 41",
           "technique": "EELS",
           "scored": null
@@ -31761,7 +31776,7 @@
       "data_origin": null,
       "evaluations": [],
       "reported_result": null,
-      "limitations": "The entry rests on the abstract; it says its use is demonstrated on X-ray absorption, without numbers.",
+      "limitations": "The abstract and repository demonstrate the framework on X-ray absorption without a score; the released configuration files compare a graph network (SchNet) with a descriptor-based network over nine metals (Ti to Zn) but hold no results.",
       "size": null,
       "format": null,
       "paper_links": [

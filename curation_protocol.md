@@ -52,6 +52,8 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
 - **Licences** are SPDX identifiers where the source gives one; otherwise "none stated", or "custom" with the terms
   quoted in the entry.
 - **Results are the authors' own**, quoted with their locator, and not comparable across entries.
+- **Start here** holds the works picked when the list was planned, for the questions a newcomer asks first; the
+  maintainers' group's own work is never among them.
 
 ## Scope rulings
 
@@ -165,6 +167,30 @@ Each ruling below was made while reading and applies to every entry it covers.
    works are deferred, 210 ruled out and 6 folded into another entry. 108 measured tests in 73 entries are scored; of
    the 148 methods tested on measured spectra, 62 report a score against a reference, 55 report none, and for 31 only
    the abstract could be read.
+8. **Read by a fresh reader, then corrected.** A Claude reader that had made none of the list checked it against its
+   sources and the board in use, and found nothing that changes what the list claims. Its corrections:
+   - The README names every entry with members of the maintainers' group among its authors. The knowledge-injected
+     Bayesian optimization paper, added to Start here in step 7, was taken back out: Start here keeps the picks made
+     when the list was planned.
+   - The NSLS-II scan classifier no longer lists absorbers: the paper names none, and the 36 elements had been
+     inferred from scan energies, some of which sit near two possible edges.
+   - Oxide-state recognition from XAFS is deferred: the only account of its tests is a later review by other authors.
+   - Sources that scripts had not reached were read where an open copy allowed: the organophosphorus classification
+     paper in full (accuracies of 78 to 100% on calculated spectra); the two nano-XANES imaging papers in the first
+     author's dissertation and the authors' score files, now scored against a fit restricted to the phases known to be
+     present; the supplements of DeepFit and of the V and Cr fingerprint library; the Materials Project validation,
+     whose 13 references the paper calls X-ray absorption spectra, now scored by its Pearson correlation; and CP2K's
+     Table I, whose X-ray absorption rows are now scored by their own differences rather than by a mean that pools
+     energy-loss rows. ChemRxiv and the Nature journals refused automated access, so thirteen of the fourteen entries with
+     such a copy still rest on the abstract, with a supplement, dissertation or repository named where one was read.
+   - VASP's and NWChem's venues, a title's lost subscript, one entry's edge notation and the remaining curation history
+     in reader-facing text were corrected.
+   - The metadata script was run again on the final catalog (305 entries, 635 links); the only new flags are the
+     software titles of VASP and NWChem, which differ from their method papers' titles.
+   The list then holds 305 entries: 202 on the full text, 72 on the abstract, 31 on a repository with no paper; 64
+   works are deferred, 210 ruled out and 6 folded into another entry. 111 measured tests in 76 entries are scored; of
+   the 147 methods tested on measured spectra, 64 report a score against a reference, 55 report none, and for 28 only
+   the abstract could be read.
 
-Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
+Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (305 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
