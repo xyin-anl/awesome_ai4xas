@@ -1,0 +1,531 @@
+{
+  "deferred": [
+    {
+      "id": "ai-vs-human-exafs-2025",
+      "name": "AI versus manual EXAFS analysis",
+      "links": [
+        {
+          "label": "Current Applied Physics",
+          "url": "https://doi.org/10.1016/j.cap.2025.11.015",
+          "role": "paper"
+        }
+      ],
+      "reason": "on topic by its title (AI against manual EXAFS fitting), but no abstract or text could be read, so nothing about its evaluation is confirmed; include once someone with access reads it",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "trigger-sites-microscopic-bigdata-2024",
+      "name": "Trigger sites from X-ray microscopic big data",
+      "links": [
+        {
+          "label": "The Minerals, Metals & Materials Series",
+          "url": "https://doi.org/10.1007/978-3-031-50349-8_67",
+          "role": "paper"
+        }
+      ],
+      "reason": "only the title is readable; the earlier paper of the same group applies the method to tomography, not XAS, so inclusion needs evidence of XAS use",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "spectromicroscopy-feature-extraction-2018",
+      "name": "Feature extraction for STXM spectra",
+      "links": [
+        {
+          "label": "Microscopy and Microanalysis",
+          "url": "https://doi.org/10.1017/s1431927618014629",
+          "role": "paper"
+        }
+      ],
+      "reason": "two-page meeting abstract that proposes a method without a result",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xascribe-2025",
+      "name": "XAScribe",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2605.03205",
+          "role": "preprint"
+        },
+        {
+          "label": "Oscuro-Phoenix/xascribe",
+          "url": "https://github.com/Oscuro-Phoenix/xascribe",
+          "role": "code"
+        }
+      ],
+      "reason": "hackathon demonstration with no stated evaluation; hold until one is published",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "spectralbench-2026",
+      "name": "SpectralBench",
+      "links": [
+        {
+          "label": "yuxi120407/SpectralBench",
+          "url": "https://github.com/yuxi120407/SpectralBench",
+          "role": "code"
+        }
+      ],
+      "reason": "benchmark with no published scores and model-written answers",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xafsmith-2026",
+      "name": "XAFSmith",
+      "links": [
+        {
+          "label": "Wiolic/XAFSmith",
+          "url": "https://github.com/Wiolic/XAFSmith",
+          "role": "code"
+        }
+      ],
+      "reason": "repository with no paper; its documented tests check the software, and no evaluation of the AI-assisted analysis is given",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bl801-xas-agent-2026",
+      "name": "BL801 XAS AI Agent",
+      "links": [
+        {
+          "label": "tianyingliustanford/BL801_XAS-AI-agent",
+          "url": "https://github.com/tianyingliustanford/BL801_XAS-AI-agent",
+          "role": "code"
+        }
+      ],
+      "reason": "repository with no paper and no evaluation; hold until one is published",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bl731-xas-agent-2026",
+      "name": "BL 7.3.1 XAS AI Agent",
+      "links": [
+        {
+          "label": "yangha7/BL731_XAS_Agent",
+          "url": "https://github.com/yangha7/BL731_XAS_Agent",
+          "role": "code"
+        }
+      ],
+      "reason": "repository with no paper and no evaluation; hold until one is published",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "herfd-15-2-agent-2026",
+      "name": "HERFD Agent (SSRL BL 15-2)",
+      "links": [
+        {
+          "label": "yangha7/HERFD_15-2_Agent",
+          "url": "https://github.com/yangha7/HERFD_15-2_Agent",
+          "role": "code"
+        }
+      ],
+      "reason": "repository with no paper and no evaluation; hold until one is published",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xraylarch-mcp-2026",
+      "name": "xraylarch-mcp",
+      "links": [
+        {
+          "label": "Joint-Photon-Sciences-Institute/xraylarch-mcp",
+          "url": "https://github.com/Joint-Photon-Sciences-Institute/xraylarch-mcp",
+          "role": "code"
+        }
+      ],
+      "reason": "repository with no paper and no evaluation; hold until one is published",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "elnes-cal2exp-corrector",
+      "name": "ELNES-Cal2Exp-Corrector",
+      "links": [
+        {
+          "label": "Ultramicroscopy",
+          "url": "https://doi.org/10.1016/j.ultramic.2026.114336",
+          "role": "paper"
+        },
+        {
+          "label": "nmdl-mizo/ELNES-Cal2Exp-Corrector",
+          "url": "https://github.com/nmdl-mizo/ELNES-Cal2Exp-Corrector",
+          "role": "code"
+        }
+      ],
+      "reason": "electron energy-loss work that also claims XANES; include only if the full text shows a test on X-ray absorption spectra",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "stxm-denoising",
+      "name": "STXM Autoencoder Denoising",
+      "links": [
+        {
+          "label": "faidra-amargianou/denoising",
+          "url": "https://github.com/faidra-amargianou/denoising",
+          "role": "code"
+        }
+      ],
+      "reason": "repository without an evaluation; the paper it cites is an application whose abstract does not mention the denoiser",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "nslsii-midas-2021",
+      "name": "NSLS-II MIDAS nano-XANES",
+      "links": [
+        {
+          "label": "X-Ray Nanoimaging: Instruments and Methods V",
+          "url": "https://doi.org/10.1117/12.2599526",
+          "role": "paper"
+        },
+        {
+          "label": "NSLS2/xmidas",
+          "url": "https://github.com/NSLS2/xmidas",
+          "role": "code"
+        }
+      ],
+      "reason": "conference paper whose abstract gives no evaluation; the tested version is xmidas-2022",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "mcr-const",
+      "name": "mcr_const",
+      "links": [
+        {
+          "label": "AI-multimodal/mcr_const",
+          "url": "https://github.com/AI-multimodal/mcr_const",
+          "role": "code"
+        }
+      ],
+      "reason": "Constraints for the pyMCR curve-resolution package; no evaluation of its own and no listed work was confirmed to use it.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "transformation-matrix-xanes-2021",
+      "name": "Transformation-matrix unmixing of XANES",
+      "links": [
+        {
+          "label": "Springer Proceedings in Physics",
+          "url": "https://doi.org/10.1007/978-3-030-72005-6_6",
+          "role": "paper"
+        }
+      ],
+      "reason": "Method paper for unmixing XANES with a transformation matrix; no abstract or text could be opened (Springer returned 503 on every try), and the title suggests linear algebra without learning.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "dr-xas-2026",
+      "name": "Dr. XAS (worked example)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2609.36362",
+          "role": "preprint"
+        }
+      ],
+      "reason": "Its EXAFS agent is shown as one worked example (Sec. 3.3.4, Fig. 4) with no scored evaluation, and no public code was found.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xas-mind-2026",
+      "name": "XAS_mind",
+      "links": [
+        {
+          "label": "Ch9603/XAS_mind",
+          "url": "https://github.com/Ch9603/XAS_mind",
+          "role": "code"
+        }
+      ],
+      "reason": "Agent skill for XAS analysis with no evaluation: its tests are software tests on synthetic data.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "spring8-bl14b2-standards",
+      "name": "SPring-8 BL14B2 standard-sample XAFS data",
+      "links": [
+        {
+          "label": "SPring-8 BL14B2 standard-sample XAFS data",
+          "url": "https://support.spring8.or.jp/BL/bl14b2/xafs/standardDB/standardDB.html",
+          "role": "data"
+        }
+      ],
+      "reason": "Measured standard spectra, but the facility page did not answer, so size, format and terms could not be read at source.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "hokkaido-xafs-db",
+      "name": "Hokkaido University XAFS database",
+      "links": [
+        {
+          "label": "Hokkaido University XAFS database",
+          "url": "https://www.cat.hokudai.ac.jp/catdb/index.php?action=xafs_login_form",
+          "role": "data"
+        }
+      ],
+      "reason": "The database page returns HTTP 500 and could not be read at source.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "esrf-id21-reference",
+      "name": "ESRF ID21 reference spectra",
+      "links": [
+        {
+          "label": "ESRF ID21 reference spectra",
+          "url": "https://www.esrf.fr/home/UsersAndScience/Experiments/XNP/ID21/php.html",
+          "role": "data"
+        }
+      ],
+      "reason": "The page could not be opened (403, then a seasonal-closure notice); IXDB only names it as a member collection.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "wakabayashi-adaptive-peaks-2018",
+      "name": "Improved adaptive sampling for spectral peak structures",
+      "links": [
+        {
+          "label": "Applied Physics Express",
+          "url": "https://doi.org/10.7567/apex.11.112401",
+          "role": "paper"
+        }
+      ],
+      "reason": "Gaussian-process adaptive sampling for \"various spectroscopies\"; the abstract does not say whether XAS was among them and the full text could not be opened.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "rl-nanocatalyst-xas-2023",
+      "name": "Reinforcement learning environment for nanocatalyst XAS",
+      "links": [
+        {
+          "label": "Materials",
+          "url": "https://doi.org/10.3390/ma16155321",
+          "role": "paper"
+        }
+      ],
+      "reason": "Formulates a reinforcement-learning environment for planning operando XAS but implements and evaluates nothing.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bmm-agents-2023",
+      "name": "bmm-agents",
+      "links": [
+        {
+          "label": "NSLS2/bmm-agents",
+          "url": "https://github.com/NSLS2/bmm-agents",
+          "role": "code"
+        }
+      ],
+      "reason": "Placeholder repository for adaptive agents at the BMM beamline; the README is a to-do and there is no evaluation.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bamline-bayesian-talk-2024",
+      "name": "Bayesian optimization at the BAMline (talk)",
+      "links": [
+        {
+          "label": "Machine Learning Conference for X-Ray and Neutron-Based Experiments, Munich",
+          "url": "https://indico.frm2.tum.de/event/451/contributions/4794/contribution.pdf",
+          "role": "paper"
+        }
+      ],
+      "reason": "Talk abstract on Bayesian optimisation at the BAMline; its XANES part is published separately and should be the listed entry.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "rock-exafs-quality-2026",
+      "name": "EXAFS fit-quality prediction (talk)",
+      "links": [
+        {
+          "label": "DataXAS 2026 (talk)",
+          "url": "https://indico.psi.ch/event/17715/contributions/59739",
+          "role": "paper"
+        }
+      ],
+      "reason": "Talk abstract with no paper: a network that predicts EXAFS fit quality at about 4,000 spectra/s on CPU and 50,000 on GPU.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bsrf-heps-recommender",
+      "name": "LLM recommender for multi-beamline experiments",
+      "links": [
+        {
+          "label": "Journal of Synchrotron Radiation",
+          "url": "https://doi.org/10.1107/s1600577526011963",
+          "role": "paper"
+        }
+      ],
+      "reason": "Retrieval-augmented assistant that recommends beamlines and techniques; its benchmark is question answering on experiment planning, and whether XAS plans are scored could not be read (full text 403).",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "spectrapredict",
+      "name": "SpectraPredict",
+      "links": [
+        {
+          "label": "SmartMaterialsSFedU/SpectraPredict",
+          "url": "https://github.com/SmartMaterialsSFedU/SpectraPredict",
+          "role": "code"
+        }
+      ],
+      "reason": "XAS prediction code with no evaluation reported and no licence.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "md-exafs",
+      "name": "MD-EXAFS",
+      "links": [
+        {
+          "label": "Joint-Photon-Sciences-Institute/MD-EXAFS",
+          "url": "https://github.com/Joint-Photon-Sciences-Institute/MD-EXAFS",
+          "role": "code"
+        }
+      ],
+      "reason": "FEFF-from-molecular-dynamics workflow with no evaluation of its own (UO2 example) and no listed work found using it.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "fdmnes-mcp-2026",
+      "name": "fdmnes-mcp",
+      "links": [
+        {
+          "label": "Joint-Photon-Sciences-Institute/fdmnes-mcp",
+          "url": "https://github.com/Joint-Photon-Sciences-Institute/fdmnes-mcp",
+          "role": "code"
+        }
+      ],
+      "reason": "Repository with no evaluation anywhere.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "diamond-b18-2019",
+      "name": "Diamond Light Source XAS data repository",
+      "links": [
+        {
+          "label": "Radiat. Phys. Chem.",
+          "url": "https://doi.org/10.1016/j.radphyschem.2019.108479",
+          "role": "paper"
+        }
+      ],
+      "reason": "The data could not be located; hold until a working address is found.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "aimmdb",
+      "name": "AIMMDB",
+      "links": [
+        {
+          "label": "AI-multimodal/aimmdb",
+          "url": "https://github.com/AI-multimodal/aimmdb",
+          "role": "code"
+        },
+        {
+          "label": "AI-multimodal/aimmdb-examples",
+          "url": "https://github.com/AI-multimodal/aimmdb-examples",
+          "role": "code"
+        }
+      ],
+      "reason": "Repository with no paper and no evaluation.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xas-spectrum-structure-bench",
+      "name": "XAS Spectrum-Structure Benchmark",
+      "links": [
+        {
+          "label": "XUWEI1999-2090/xas-spectrum-structure-bench",
+          "url": "https://github.com/XUWEI1999-2090/xas-spectrum-structure-bench",
+          "role": "data"
+        }
+      ],
+      "reason": "Repository with no evaluation or baseline yet.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "ueno-intermag-2018",
+      "name": "GP modelling of noisy XAS for high-throughput magnetic characterization",
+      "links": [
+        {
+          "label": "IEEE INTERMAG 2018",
+          "url": "https://doi.org/10.1109/intmag.2018.8508814",
+          "role": "paper"
+        }
+      ],
+      "reason": "One-page conference abstract on simulated data; the same group's full papers are listed (ueno-xmcd-adaptive-2018, ueno-autostop-2021).",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "ueno-spectromicroscopy-doe-2018",
+      "name": "Optimal design of experiment for STXM spectromicroscopy",
+      "links": [
+        {
+          "label": "Microscopy and Microanalysis",
+          "url": "https://doi.org/10.1017/s1431927618013065",
+          "role": "paper"
+        }
+      ],
+      "reason": "Two-page meeting abstract; the full papers of the same group are listed.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "adaptive-xanes-software",
+      "name": "adaptive-xanes",
+      "links": [
+        {
+          "label": "AdvancedPhotonSource/adaptive-xanes",
+          "url": "https://github.com/AdvancedPhotonSource/adaptive-xanes",
+          "role": "code"
+        }
+      ],
+      "reason": "Repository with no evaluation. If its authors tie it to du-adaptive-xanes-2025, link it there.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "mlmd-exafs-software",
+      "name": "MLMD-EXAFS",
+      "links": [
+        {
+          "label": "HeteroFAM/MLMD-EXAFS",
+          "url": "https://github.com/HeteroFAM/MLMD-EXAFS",
+          "role": "code"
+        }
+      ],
+      "reason": "Working repository with no evaluation and no paper found; hold until it publishes one",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "reise-2026",
+      "name": "REISE",
+      "links": [
+        {
+          "label": "huangm29/REISE",
+          "url": "https://github.com/huangm29/REISE",
+          "role": "code"
+        }
+      ],
+      "reason": "No paper found and the authors state no performance claim; the only score is an archived validation file. Look again when the manuscript appears.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "harmonia-exafs-agent",
+      "name": "Harmonia",
+      "links": [
+        {
+          "label": "i-am-y/Harmonia",
+          "url": "https://github.com/i-am-y/Harmonia",
+          "role": "code"
+        }
+      ],
+      "reason": "No evaluation of fitting accuracy in the repository and no paper found; look again when the manuscript appears.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "li-synchrotron-ai-2024",
+      "name": "Synchrotron radiation data-driven AI in materials discovery",
+      "links": [
+        {
+          "label": "Artificial Intelligence Chemistry",
+          "url": "https://doi.org/10.1016/j.aichem.2024.100045",
+          "role": "paper"
+        }
+      ],
+      "reason": "The abstract never names XAS and the text could not be opened; decide after someone reads the article",
+      "deferred_at": "2026-12-25"
+    }
+  ]
+}
