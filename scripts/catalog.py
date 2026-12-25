@@ -175,7 +175,7 @@ def tested_on_label(resource: dict[str, Any]) -> str:
         text = test["absorber_edge"]
         found = parse_absorber_edge(text)
         if text and text != "not_stated" and (not found or any(edge is None for _, edge in found)):
-            parts.append(text)
+            parts.append(re.sub(r"\s*\(([^()]*)\)", r", \1", text))  # "Fe (edge not stated)" -> "Fe, edge not stated"
     return f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
 
 

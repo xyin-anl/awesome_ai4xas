@@ -689,6 +689,84 @@
       "deferred_at": "2026-12-25"
     },
     {
+      "id": "angle-cluster-spectromicroscopy-2005",
+      "name": "Angle-distance clustering for soft X-ray spectromicroscopy",
+      "links": [
+        {
+          "label": "Journal of Electron Spectroscopy and Related Phenomena",
+          "url": "https://doi.org/10.1016/j.elspec.2005.01.158",
+          "role": "paper"
+        }
+      ],
+      "reason": "The journal text and abstract page were closed to the reading; only a conference abstract was read, with no result. Held until the paper can be read.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "fitit-2007",
+      "name": "FitIt",
+      "links": [
+        {
+          "label": "Computational Materials Science",
+          "url": "https://doi.org/10.1016/j.commatsci.2006.08.007",
+          "role": "paper"
+        }
+      ],
+      "reason": "Neither the abstract nor the text could be read, and no evaluation is known; a later paper names it as the predecessor of PyFitIt (listed). Held until the paper can be read.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "newville-1999",
+      "name": "Web library of XAFS data on model compounds",
+      "links": [
+        {
+          "label": "Journal of Synchrotron Radiation",
+          "url": "https://doi.org/10.1107/s0909049599000795",
+          "role": "paper"
+        }
+      ],
+      "reason": "Describes a 1999 measured library whose own address could not be read; best folded into the xaslib entry as its forerunner once someone confirms the link.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "li-2021-b",
+      "name": "Machine-and-data intelligence for synchrotron science",
+      "links": [
+        {
+          "label": "Nature Reviews Physics",
+          "url": "https://doi.org/10.1038/s42254-021-00397-0",
+          "role": "paper"
+        }
+      ],
+      "reason": "Three-page comment on machine learning at light sources; nothing readable names XAS, so inclusion waits for the text (same handling as li-synchrotron-ai-2024).",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "x-ray-absorption-studies-of-local-struct-2025",
+      "name": "XAFS of dilute ions in molten salts: review",
+      "links": [
+        {
+          "label": "Chemistry–Methods",
+          "url": "https://doi.org/10.1002/cmtd.202400097",
+          "role": "paper"
+        }
+      ],
+      "reason": "XAFS review by authors of the listed molten-salt network papers; include only if the text gives machine learning a section of its own.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "probing-time-dependent-dynamics-in-elect-2025",
+      "name": "Rüscher thesis (2025)",
+      "links": [
+        {
+          "label": "record",
+          "url": "https://doi.org/10.17169/refubium-51810",
+          "role": "paper"
+        }
+      ],
+      "reason": "Doctoral thesis that uses supervised and unsupervised learning on operando Cu XAS; the file did not open, so whether it brings a method beyond its published papers is not known.",
+      "deferred_at": "2026-12-25"
+    },
+    {
       "id": "reise-2026",
       "name": "REISE",
       "links": [

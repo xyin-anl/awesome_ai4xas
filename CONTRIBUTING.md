@@ -7,13 +7,15 @@ best primary source you know.
 
 1. Edit `data/resources.json`; `data/resources.schema.json` lists every field and its allowed values. Never edit between
    the `GENERATED` markers in the README.
-2. Check the scope: machine learning or AI that predicts, reads, analyzes or plans the measurement of X-ray absorption
-   spectra and has been evaluated, or a dataset, tool or review for such work. Work on XES, RIXS, EELS or XPS counts
-   only if it is also evaluated on X-ray absorption spectra (`multimodal_xas`). A repository without any evaluation goes
-   to `data/deferred.json` with the reason.
+2. Check the scope (README, Scope and taxonomy, and the rulings in `curation_protocol.md`): machine learning or AI
+   that predicts, reads, analyzes or plans the measurement of X-ray absorption spectra and has been evaluated, or a
+   dataset, tool or review for such work. Work on XES, RIXS, EELS or XPS counts only if it is also evaluated on X-ray
+   absorption spectra (`multimodal_xas`). A repository without any evaluation goes to `data/deferred.json` with the
+   reason.
 3. Choose one `category`:
    - `predict`: structure to spectrum;
-   - `read`: spectrum to structure, oxidation state, coordination or other properties;
+   - `read` (shown as Interpret spectra): spectrum to structure, oxidation state, coordination or other properties,
+     including machine-learning-assisted and Bayesian fitting;
    - `analyze`: denoising, unmixing, clustering, imaging, series;
    - `plan`: choosing what to measure, closed loops, quality control during the measurement;
    - `dataset`, `software`, `review`.
@@ -21,7 +23,8 @@ best primary source you know.
    `repository_only` and say "No paper found." in `notes`.
 5. Give one record in `evaluations` for each test set. This is the part readers rely on most:
    - `origin` says what was tested: `measured`, `simulated`, `perturbed_simulation` (simulated with added noise or
-     broadening), `mixed` or `not_stated`. Never write `measured` for a test on simulated spectra.
+     broadening), `mixed` (measured spectra combined with synthetic ones, such as synthetic mixtures of measured
+     references; never counted as measured) or `not_stated`. Never write `measured` for a test on simulated spectra.
    - `absorber_edge` says which absorber and edge that test set had, not what the method covers. Write pairs such as
      `Fe K`, `Mn, Co, Ni K` or `Pd K; Au L3`. Text in any other form is shown as written and matches no element search.
    - `technique` is `XAS` unless the test spectra are something else (`EELS`, `XES`, `PDF`, `other`). Only `XAS` tests
@@ -33,7 +36,8 @@ best primary source you know.
 7. For a dataset, `data_origin` says whether its spectra are measured, simulated or mixed. For software, `related` lists
    the ids of the listed works that use it. A licence is an SPDX id, `none stated`, or `custom` with the terms quoted in
    `artifact_note`.
-8. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
+8. Write for the list's reader: no workflow words, and name other entries by their names, not their ids.
+9. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
    links, and the catalog's `last_updated`.
 
 ## Check before a pull request
