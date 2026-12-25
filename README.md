@@ -1,3 +1,5 @@
+<img src="assets/logo.png" width="300">
+
 # Awesome AI for X-ray absorption spectroscopy
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
