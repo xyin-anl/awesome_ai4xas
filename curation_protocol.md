@@ -228,19 +228,18 @@ Each ruling below was made while reading and applies to every entry it covers.
    the 147 methods tested on measured spectra, 64 report a score against a reference, 55 report none, and for 28 only
    the abstract could be read.
 9. **The group's work featured, Start here removed (25 Dec 2026).** At the maintainers' request the group's own work
-   is featured: five entries with group members among the authors are marked in `group_work` and shown under "From
-   our group" at the top of the README and the board (XASpector; knowledge-injected Bayesian optimization, run live
-   at the APS; FeffDB; and two earlier works by Nina Andrejevic, spectral indicators of topology and the 2021
-   scattering-and-spectroscopy review). ML4Oxi stays a plain entry: its section's authors are outside the group. The
-   Start here picks, the README's guide to reading "tested on" (its rules are above) and its scope section (now
-   "Scope" above) were removed as unnecessary; a one-line key to the labels stays at the top. Public code found while
+   is featured: three entries are marked in `group_work` and shown under "From our group" at the top of the README
+   and the board (XASpector; FeffDB; knowledge-injected Bayesian optimization, run live at the APS). The Start here
+   picks, the README's guide to reading "tested on" (its rules are above) and its scope section (now "Scope" above)
+   were removed as unnecessary. The maintainers then edited the README themselves: the counts line, the key to the
+   labels and the group-member lines went, and the two earlier works by Nina Andrejevic (spectral indicators of
+   topology, the 2021 scattering-and-spectroscopy review) stay in their categories only. Public code found while
    doing this is now linked: autobl's sampling and analysis examples covering the four materials of the Bayesian
    optimization paper and the later adaptive-xanes package (neither states a licence), and the topology paper's
    repository with its two saved classifiers (MIT), whose README cites the paper. XASpector's result now says that
-   its 19 to 22% EXAFS gain needs the scattering paths (Table 1), names the model behind the measured XANES result and
-   adds its finding that most of the gain comes from the potentials' architecture. A fresh reader then found the third
-   part of the computational XAS course on nodeology.ai missing; it is added under Reviews (306 entries). The featured
-   lines name each work's authors as well as its group members. The XANESNN tutorial notebook (Andrejevic) is deferred:
+   its 19 to 22% EXAFS gain needs the scattering paths (Table 1) and names the model behind the measured XANES result.
+   A fresh reader then found the third part of the computational XAS course on nodeology.ai missing; it is added
+   under Reviews (306 entries). The XANESNN tutorial notebook (Andrejevic) is deferred:
    its evaluation cell is empty and no paper was found.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);

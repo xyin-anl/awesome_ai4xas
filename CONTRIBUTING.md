@@ -42,8 +42,8 @@ best primary source you know.
    the ids of the listed works that use it. A licence is an SPDX id, `none stated`, or `custom` with the terms quoted in
    `artifact_note`.
 8. Write for the list's reader: no workflow words, and name other entries by their names, not their ids.
-9. `group_work` is `null` unless members of the maintainers' group are among the authors; then it lists them,
-   written exactly as in `authors`, and the entry is featured under "From our group". A hosted demo goes in
+9. `group_work` is set on an entry the maintainers feature under "From our group": it lists the group members among
+   the authors, written exactly as in `authors`. Otherwise it is `null`. A hosted demo goes in
    `artifact_links` with role `tool`, an inference example with role `inference`.
 10. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
    links, and the catalog's `last_updated`.
