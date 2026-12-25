@@ -42,7 +42,10 @@ best primary source you know.
    the ids of the listed works that use it. A licence is an SPDX id, `none stated`, or `custom` with the terms quoted in
    `artifact_note`.
 8. Write for the list's reader: no workflow words, and name other entries by their names, not their ids.
-9. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
+9. `group_work` is `null` unless members of the maintainers' group are among the authors; then it lists them,
+   written exactly as in `authors`, and the entry is featured under "From our group". `start_here` marks a pick for
+   the questions a newcomer asks first, the group's own work included.
+10. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
    links, and the catalog's `last_updated`.
 
 ## Check before a pull request

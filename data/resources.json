@@ -81,7 +81,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pca-exafs-1999",
@@ -151,7 +152,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pca-cluster-spectromicroscopy-2004",
@@ -240,7 +242,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The approach is carried by the open program MANTiS (listed as MANTiS).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mcr-xanes-cu-v2o5-2010",
@@ -314,7 +317,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Listed as an early paper that brought evolving factor analysis and curve resolution to an in situ XAS series; later curve-resolution studies of single systems are out by the same rule, and the reviews Spectral decomposition of XAS datasets and MCR best practices for XAS cover the method.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mantis-2014",
@@ -413,7 +417,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The non-negative matrix analysis of NNMA is available in this program.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "nnma-spectromicroscopy-2014",
@@ -502,7 +507,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Foundation for later matrix-factorisation work in spectromicroscopy",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "needle-haystack-licoo2-2017",
@@ -582,7 +588,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "aarva-part2-2019",
@@ -677,7 +684,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Part I of the pair (predictions from simulation) is 10.1021/acs.chemmater.9b02049.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pyxas",
@@ -787,7 +795,8 @@
       "related": [
         "physics-informed-2d-xanes-2024"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mixture-xanes-pyfitit-2021",
@@ -877,7 +886,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "onmf-2dxas-2020",
@@ -974,7 +984,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "strain-redox-decoupling-2021",
@@ -1089,7 +1100,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sulforganic-unsupervised-2021",
@@ -1196,7 +1208,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "v2o5-hyperspectral-workflows-2022",
@@ -1307,7 +1320,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "organophosphorus-uvc-2022",
@@ -1416,7 +1430,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "plot2spectra-2021",
@@ -1519,7 +1534,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The literature-mining work Literature-mined battery XAS set cites it.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xmidas-2022",
@@ -1621,7 +1637,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The 2021 conference paper on the same tool has its own entry, NSLS-II MIDAS nano-XANES.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ni-complexes-xanes-2023",
@@ -1695,7 +1712,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mpis-2023",
@@ -1817,7 +1835,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "robust-chemical-state-unmixing-2023",
@@ -1912,7 +1931,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "som-rpm-xmcd-peem-2023",
@@ -1986,7 +2006,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "subspace-txm-xanes-2022",
@@ -2083,7 +2104,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "arXiv title: Subspace Modeling for Fast and High-sensitivity X-ray Chemical Imaging",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cyclegan-registration-nano-xanes-2024",
@@ -2178,7 +2200,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fast-ctsi-unmixing-2024",
@@ -2258,7 +2281,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "physics-informed-2d-xanes-2024",
@@ -2342,7 +2366,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "autoxas-2025",
@@ -2443,7 +2468,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cbss-zinc-titanates-2025",
@@ -2553,7 +2579,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "co-l-edge-deconvolution-2025",
@@ -2655,7 +2682,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "tsne-xmcd-background-2025",
@@ -2739,7 +2767,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "tensor-completion-spectromicroscopy-2025",
@@ -2810,7 +2839,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The edge is not named in the paper; its datasets are those of the 2022 raster-scan paper, whose spectra lie near 7270 eV, above the Fe K edge.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "txm-xanes-selfsupervised-denoising-2024",
@@ -2888,7 +2918,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bn-umap-2025",
@@ -2984,7 +3015,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-to-exafs-deeponet-2024",
@@ -3112,7 +3144,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xpeem-toolkit-2025",
@@ -3183,7 +3216,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xfel-incident-spectrum-ann-2026",
@@ -3308,7 +3342,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ann-mcr-2026",
@@ -3402,7 +3437,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "canet-2026",
@@ -3547,7 +3583,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The step-by-step protocol for the same code has its own entry, CANet protocol.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "canet-protocol-2026",
@@ -3654,7 +3691,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Companion of CANet, same code.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bazant-operando-denoising-2025",
@@ -3771,7 +3809,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "deep-exafs-metalloenzymes-2026",
@@ -3902,7 +3941,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "gmvae-naion-stxm-2026",
@@ -4001,7 +4041,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "osteosarcoma-xanes-latent-2026",
@@ -4086,7 +4127,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sparse-spectro-tomography-2026",
@@ -4212,7 +4254,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The text read is the Research Square preprint; the abstract is from the published paper.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sparse-3d-xanes-stcunet-2026",
@@ -4287,7 +4330,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xasdenoise-2026",
@@ -4513,7 +4557,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ritsumeikan-soft-xafs",
@@ -4566,7 +4611,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. Also contributed to the MDR XAFS DB. No separate paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "farrel-lytle-db",
@@ -4614,7 +4660,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found. Page created 1995-07-31, last modified 2008-07-29.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xaslib",
@@ -4678,7 +4725,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. Year is the creation of the repository.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "eelsdb-2016",
@@ -4750,7 +4798,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Used as the measured reference by Materials Project K-edge XAS database.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "photon-factory-xafs-db",
@@ -4852,7 +4901,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "absorber_edges lists the 12 most frequent of 34 edges. No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sshade-fame",
@@ -4909,7 +4959,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "elsie-xasdb-2018",
@@ -5022,7 +5073,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Author correction exists: 10.1038/s41524-018-0080-0. The later data descriptor for XASdb (Sci. Data 8, 153, 2021) is a separate paper.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "mp-kedge-xas-2018",
@@ -5116,7 +5168,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "mp-ledge-xanes-2021",
@@ -5227,7 +5280,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "nbox-ok-ocean-2021",
@@ -5286,7 +5340,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas-preprocessing-ml-2021",
@@ -5353,7 +5408,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The edge is read from the energy window the paper keeps, 24,350-24,950 eV, which brackets the Pd K edge; the spectra were measured at ESRF BM01b, BM26A and BM31 from 2013 to 2021.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ck-edge-organic-2022",
@@ -5450,7 +5506,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Presented as electron energy-loss (core-loss) spectra; the C K near-edge structure is the same transition as NEXAFS.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesnet-s-kedge-set",
@@ -5553,7 +5610,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. README ties the sets to Rankine & Penfold, J. Chem. Phys. 156 (2022) 164102; David et al., Digital Discovery 2 (2023) 1461; Watson et al., Struct. Dyn. 10 (2023) 064101. Shared by several XANESNET papers, each of which keeps its own entry.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "lps-s-kedge-2023",
@@ -5659,7 +5717,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mdr-xafs-db",
@@ -5734,7 +5793,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Source of the spectra used by Optimal spectroscopic measurement design and of much of xas_valid_db. \"9809\" in the paper is a file format, not a count.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "lisa-xas-db",
@@ -5838,7 +5898,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "refxas-2024",
@@ -5913,7 +5974,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ti-o-multicode-2023",
@@ -6014,7 +6076,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xray-atlas",
@@ -6094,7 +6157,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. Year is the first software release.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xasref",
@@ -6233,7 +6297,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cls-xasdb-2025",
@@ -6299,7 +6364,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nist-bmm-standards-2025",
@@ -6365,7 +6431,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "oxidized-coronene-ck-2025",
@@ -6424,7 +6491,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Record keywords include \"Machine learning\"; no paper is linked from the record.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ihep-xasdb-2025",
@@ -6490,7 +6558,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xdip-2025",
@@ -6614,7 +6683,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The PDF footer names NeurIPS 2025; the arXiv record gives no published version.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ceric-reference-spectra",
@@ -6667,7 +6737,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found. File counts were made from the repository. Some edge labels look wrong at source (for example Er, Ta and Ir marked K).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-thermometry-dataset",
@@ -6734,7 +6805,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found (arXiv, Crossref and web searched). The same group published CHGNet against EXAFS for WS₂/MoS₂ (arXiv 2509.08498).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "feffdb-2026",
@@ -6799,7 +6871,13 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found. GitHub shows the licence as \"Other\"; the LICENSE file is the MIT text. Zenodo record 2026-12-15.",
       "related": [],
-      "start_here": false
+      "start_here": true,
+      "group_work": {
+        "members": [
+          "N. Andrejevic"
+        ],
+        "note": null
+      }
     },
     {
       "id": "nmc811-ok-2026",
@@ -6897,7 +6975,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ti-kedge-benchmark-2026",
@@ -6981,7 +7060,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ptco-np-xanes-2026",
@@ -7046,7 +7126,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas-valid-db-2026",
@@ -7119,7 +7200,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. No published paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ueno-xmcd-adaptive-2018",
@@ -7221,7 +7303,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Spectrum measured by scanning transmission X-ray microscopy at the KEK Photon Factory, BL-13A. The Japanese article was read in full.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "ueno-autostop-2021",
@@ -7344,7 +7427,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nsls2-onthefly-ml-2022",
@@ -7452,7 +7536,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "In use at the BMM beamline, where it reports to staff. AI/ML at NSLS-II report describes the same tool.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "townsend-undersampling-2022",
@@ -7546,7 +7631,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Sparse scans were run live at Diamond I14.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "abo-xas-2023",
@@ -7660,7 +7746,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "self-driving-multimodal-2023",
@@ -7760,7 +7847,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Run live at the PDF and BMM beamlines, NSLS-II.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ge-xanes-bo-2024",
@@ -7836,7 +7924,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Run live at the mySpot beamline, BESSY II.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "quinn-deim-energy-sampling-2024",
@@ -7914,7 +8003,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Run live at Diamond I14. The energy set is fixed before the scan, not adapted during it.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nano-xanes-feature-selection-2024",
@@ -8030,7 +8120,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-cs",
@@ -8167,7 +8258,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "du-adaptive-xanes-2025",
@@ -8293,16 +8385,41 @@
           "role": "preprint"
         }
       ],
-      "artifact_links": [],
-      "artifact_note": "Code and data promised once permission is given; none is linked in the paper.",
-      "licenses": {},
-      "repo_status": null,
+      "artifact_links": [
+        {
+          "label": "mdw771/auto_beamline_ops (autobl)",
+          "url": "https://github.com/mdw771/auto_beamline_ops",
+          "role": "code"
+        },
+        {
+          "label": "AdvancedPhotonSource/adaptive-xanes",
+          "url": "https://github.com/AdvancedPhotonSource/adaptive-xanes",
+          "role": "code"
+        }
+      ],
+      "artifact_note": "The paper promises code and data once permission is given. The authors' autobl package holds scripts for its four tests (YBCO, LTO, Pt, NMC111; data on request); adaptive-xanes is a later stand-alone package of the same acquisition function (2026). Neither repository states a licence.",
+      "licenses": {
+        "code": "none stated"
+      },
+      "repo_status": {
+        "url": "https://github.com/mdw771/auto_beamline_ops",
+        "archived": false,
+        "pushed_at": "2026-03-10",
+        "latest_release": null
+      },
       "source_access": "full_text",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": true,
+      "group_work": {
+        "members": [
+          "Ming Du",
+          "Mathew J. Cherukara"
+        ],
+        "note": null
+      }
     },
     {
       "id": "corrao-human-ai-multibeamline-2025",
@@ -8414,7 +8531,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Run live at the PDF and BMM beamlines, NSLS-II.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ito-optimal-design-2025",
@@ -8501,7 +8619,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "meier-subsampling-2026",
@@ -8602,7 +8721,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "als-531-osprey-2026",
@@ -8731,7 +8851,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "hanbit-knano-2026",
@@ -8842,7 +8963,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "elnes-tree-2018",
@@ -8932,7 +9054,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "excited-from-ground-2020",
@@ -9008,7 +9131,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mpnn-xanes-2020",
@@ -9094,7 +9218,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "xanesnet-fe-2020",
@@ -9201,7 +9326,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "xanesnet-representation-2020",
@@ -9287,7 +9413,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesnet-tjump-2021",
@@ -9394,7 +9521,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "core-level-ml-water-2021",
@@ -9489,7 +9617,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "amorphous-si-xanes-2022",
@@ -9565,7 +9694,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mtp-exafs-2021",
@@ -9657,7 +9787,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesnet-2022",
@@ -9793,7 +9924,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesnet-pt-l23-2022",
@@ -9919,7 +10051,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "amorphous-carbon-nn-2023",
@@ -10031,7 +10164,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nacl-water-xas-2023",
@@ -10113,7 +10247,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "onthefly-tr-xas-2023",
@@ -10209,7 +10344,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pt-nanoparticle-mlff-exafs-2023",
@@ -10312,7 +10448,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-dnn-uncertainty-2023",
@@ -10439,7 +10576,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas-nne-2022",
@@ -10585,7 +10723,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xasnet-xai-2023",
@@ -10684,7 +10823,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "delta-learning-xas-2023",
@@ -10800,7 +10940,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "smiles-to-xanes-2024",
@@ -10873,7 +11014,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pdos-descriptor-2024",
@@ -11012,7 +11154,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "compact-structure-descriptor-2024",
@@ -11089,7 +11232,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "surge-exafs",
@@ -11165,7 +11309,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mem-xanes-family-bucket-2025",
@@ -11351,7 +11496,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bn-xas-2025",
@@ -11442,7 +11588,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "chgnet-exafs-2025",
@@ -11541,7 +11688,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cuxasnet-2024",
@@ -11651,7 +11799,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "naf-zrf4-2025",
@@ -11728,7 +11877,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "A Research Square preprint (rs-7124538) says this work validated the simulations by EXAFS computed from the trajectories; that preprint appears to be the ONNE inversion listed as ML-EXAFS for NaF-ZrF₄ molten salt.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ann-l-edge-2021",
@@ -11856,7 +12006,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "omnixas-2024",
@@ -12013,7 +12164,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "FEFF spectra train the universal model; VASP spectra train and test the Ti and Cu second-fidelity models.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "exafs-refined-mlip-2025",
@@ -12106,7 +12258,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas3dabs-2022",
@@ -12331,7 +12484,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xastruct-2025",
@@ -12422,7 +12576,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "absorber-centric-encoding-2026",
@@ -12615,7 +12770,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ai-exafs-2026",
@@ -12731,7 +12887,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The preprint has one more author (O. V. Safonova) and another title.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "amorphgen-2026",
@@ -12846,7 +13003,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cgxas-2025",
@@ -12957,7 +13115,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Title differs between arXiv (Universal and Experiment-calibrated Prediction of XANES ...) and the journal.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "chemgraph-xanes-2026",
@@ -13061,7 +13220,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "deepscireasoner-2026",
@@ -13169,7 +13329,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "field-aware-mpnn-2026",
@@ -13293,7 +13454,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "zncl2-gnn-2026",
@@ -13411,7 +13573,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pt10-alumina-2026",
@@ -13506,7 +13669,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Read from the abstract and from the README and scripts of the data record.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "simulation-to-experiment-correction-2026",
@@ -13620,7 +13784,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "uni-xas-2026",
@@ -13912,7 +14077,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The paper says spectra were mined from the XASDataLibrary (a small library of measured spectra); the size and the dataset card point to FEFF9 spectra instead.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xane3-2026",
@@ -14042,7 +14208,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas3dlive-2026",
@@ -14187,7 +14354,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas3d-universal-2026",
@@ -14383,7 +14551,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "foundation-potentials-xas-2026",
@@ -14528,7 +14697,15 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": true,
+      "group_work": {
+        "members": [
+          "Xiangyu Yin",
+          "Nina Andrejevic",
+          "Mathew Cherukara"
+        ],
+        "note": null
+      }
     },
     {
       "id": "zncl2-mlip-exafs-2026",
@@ -14628,7 +14805,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-rf-bayreuth",
@@ -14747,7 +14925,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The random forest is a small part of an electrochemistry paper; the paper, its supporting information and the open data are linked.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cd-soil-pls-2012",
@@ -14835,7 +15014,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-garnet-pls-2012",
@@ -14918,7 +15098,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ea-exafs-2014",
@@ -14999,7 +15180,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-amphibole-redox-pls-2016",
@@ -15080,7 +15262,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Related entries: Ferric iron in garnet by partial least squares, Fe redox in silicate glass by lasso, V oxybarometer for basaltic glass.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-glass-redox-lasso-2016",
@@ -15156,7 +15339,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "difference-xas-fit-2017",
@@ -15232,7 +15416,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-xanes-nanoparticles-2017",
@@ -15319,7 +15504,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "nn-exafs-iron-2018",
@@ -15429,7 +15615,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "nn-xanes-cu-assemblies-2018",
@@ -15534,7 +15721,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sparse-modeling-exafs-2018",
@@ -15606,7 +15794,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "v-oxybarometry-2018",
@@ -15699,7 +15888,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "similarity-10dq-2019",
@@ -15810,7 +16000,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The tests are read from the authors' notebooks for Figs. 2 to 6, which call the MnO spectrum a measured XAS spectrum.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cu-oxide-clusters-cnn-2019",
@@ -15906,7 +16097,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cnn-coordination-oxides-2019",
@@ -16013,7 +16205,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "dnn-li3feo35-2019",
@@ -16101,7 +16294,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-exafs-bimetallic-2018",
@@ -16227,7 +16421,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "core-loss-properties-nn-2019",
@@ -16317,7 +16512,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-spectroscopy-fe2o3-2020",
@@ -16391,7 +16587,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nanoparticle-structure-benchmark-2020",
@@ -16464,7 +16661,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cpo27ni-co2-2019",
@@ -16541,7 +16739,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-xanes-pdau-2020",
@@ -16662,7 +16861,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-xanes-silver-clusters-2018",
@@ -16764,7 +16964,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pyfitit-2020",
@@ -16925,7 +17126,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Listed works that use it or its code base: descriptors for XANES (Guda 2021), Cu descriptors (Martini 2021), Ru complexes (Kozyr 2021), EXAFS fitting (Martini 2021), Co mixtures (Algasov 2021).",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "xanes-to-rdf-ann-2020",
@@ -16999,7 +17201,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "rf-coordination-environments-2020",
@@ -17250,7 +17453,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sparse-exafs-metals-2020",
@@ -17333,7 +17537,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "trixs-random-forest-2020",
@@ -17478,7 +17683,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "bayesian-sparse-yohy-2021",
@@ -17558,7 +17764,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-xmcd-ni-2021",
@@ -17633,7 +17840,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-three-body-nn-2021",
@@ -17732,7 +17940,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ru-complexes-descriptors-2021",
@@ -17826,7 +18035,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-ai-2021",
@@ -17995,7 +18205,8 @@
       "related": [
         "neo-genetic-algorithms-2022"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-preedge-ligand-field-2021",
@@ -18071,7 +18282,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Leave-one-out is recorded as split \"random\". Related: the conference abstract Pre-edge XANES of Fe:SiO₄ (abstract) (held in data/deferred.json).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "latent-space-xanes-2021",
@@ -18162,7 +18374,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-fit-ml-2021",
@@ -18287,7 +18500,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "l-edge-ann-2021",
@@ -18403,7 +18617,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pca-descriptors-xanes-fit-2021",
@@ -18494,7 +18709,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sparse-exafs-two-body-2021",
@@ -18598,7 +18814,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-descriptors-2021",
@@ -18706,7 +18923,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "bayesian-xanes-deconvolution-2022",
@@ -18788,7 +19006,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "eca-2021",
@@ -18900,7 +19119,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pd-hydride-carbide-information-2022",
@@ -18977,7 +19197,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "arsenic-lasso-xanes-2022",
@@ -19055,7 +19276,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "core-loss-organic-properties-2021",
@@ -19133,7 +19355,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "neo-genetic-algorithms-2022",
@@ -19236,7 +19459,8 @@
       "related": [
         "exafs-ai-2021"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "au-pt-coordination-nn-2022",
@@ -19335,7 +19559,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "sac-cobalt-nn-xanes-2022",
@@ -19429,7 +19654,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "topology-from-xanes-2022",
@@ -19580,16 +19806,35 @@
           "role": "preprint"
         }
       ],
-      "artifact_links": [],
-      "artifact_note": "Data and code from the authors on request.",
-      "licenses": {},
-      "repo_status": null,
+      "artifact_links": [
+        {
+          "label": "ninarina12/XAS_Topo",
+          "url": "https://github.com/ninarina12/XAS_Topo",
+          "role": "code"
+        }
+      ],
+      "artifact_note": "The paper offers data and code on request; the first author's repository, whose README cites the paper, holds the data-assembly scripts and the classifier notebook (MIT).",
+      "licenses": {
+        "code": "MIT"
+      },
+      "repo_status": {
+        "url": "https://github.com/ninarina12/XAS_Topo",
+        "archived": false,
+        "pushed_at": "2022-05-31",
+        "latest_release": null
+      },
       "source_access": "full_text",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": true,
+      "group_work": {
+        "members": [
+          "N. Andrejevic"
+        ],
+        "note": "Work of Nina Andrejevic before she joined the group; measured at the APS 4-ID-D beamline."
+      }
     },
     {
       "id": "tree-spectrum-structure-2021",
@@ -19668,7 +19913,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-glass-redox-fo2-2023",
@@ -19743,7 +19989,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ground-state-pdos-2023",
@@ -19861,7 +20108,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mnedgenet-2023",
@@ -19981,7 +20229,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The paper counts its X-ray spectra as 15 in one place and 13 in another.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "rankaae-2023",
@@ -20121,7 +20370,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The conclusion counts about 57,000 spectra; the appendix gives about forty thousand unique sites.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "o-k-xanes-rdf-ofm-2023",
@@ -20208,7 +20458,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The split is by Materials Project compound (all sites of a compound on one side).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-to-bond-lengths-2023",
@@ -20311,7 +20562,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Accepted manuscript read from the Newcastle repository. Uses the XANESNET code.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xafs-oxide-valence-2024",
@@ -20538,7 +20790,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "basis-selection-exafs-2021",
@@ -20634,7 +20887,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Table II of the preprint prints the FEFF value as 0.0992±0.011 Å while the text gives 0.092±0.011 Å.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-figure-of-merit-exafs-2024",
@@ -20742,7 +20996,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Preprint has four authors; the version of record adds Ying Liu and Conor Rankine.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cu-oxidation-rf-2024",
@@ -20881,7 +21136,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "eca-pytorch-2023",
@@ -20984,7 +21240,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The method itself was introduced earlier (ref. 12 of the paper) and is applied to XES as well.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "encoder-decoder-xray-2024",
@@ -21068,7 +21325,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-featurization-2024",
@@ -21202,7 +21460,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "si-dos-from-core-loss-2024",
@@ -21301,7 +21560,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "zno-nn-exafs-2024",
@@ -21377,7 +21637,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-exafs-repository",
@@ -21556,7 +21817,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. The account is that of a co-author of First-shell EXAFS analysis by neural networks, whose repository holds the same example data.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nn-exafs-multimodal-2024",
@@ -21672,7 +21934,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "onne-uf4-2024",
@@ -21778,7 +22041,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "eca-triglycine-2023",
@@ -21897,7 +22161,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "poisson-xanes-bayes-2024",
@@ -21994,7 +22259,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-diffusion-carbon-2024",
@@ -22123,7 +22389,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "chemical-motifs-ensembles-2024",
@@ -22252,7 +22519,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bridged-metal-xanes-fit-2024",
@@ -22361,7 +22629,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Uses PyFitIt and FDMNES.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "axes-actinide-cnn-2025",
@@ -22455,7 +22724,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Edges in the database: L3, M4, M5 and less common ones; the abstract does not say which element has which.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-information-content-bayes-2025",
@@ -22525,7 +22795,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-deep-rl-2025",
@@ -22635,7 +22906,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "first-shell-nn-exafs-2025",
@@ -22823,7 +23095,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The README says the convolutional variant is still in testing.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "gandalf-coordination-2025",
@@ -22938,7 +23211,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-fingerprint-library-2025",
@@ -23056,7 +23330,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-xmcd-moments-2025",
@@ -23127,7 +23402,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "onne-naf-zrf4-2025",
@@ -23242,7 +23518,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Same six authors and measured spectra as the ONNE robustness and transferability study, a different text with a different Zr–F distance.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ml4oxi",
@@ -23360,7 +23637,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The method is section 17 of the hackathon proceedings, \"Mixed Oxidation State Characterization from XAS/EELS using Machine Learning\", by E. Montufar-Morales, J. Huang and P. Omprakash; the proceedings have a much longer author list.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fuel-cell-multimodal-2025",
@@ -23459,7 +23737,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-pdf-multimodal-2025",
@@ -23588,7 +23867,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "activestructopt-2026",
@@ -23693,7 +23973,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cu-autoencoder-transformer-2026",
@@ -23829,7 +24110,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-xanes-tuning-2026",
@@ -23929,7 +24211,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "co2rr-xas-agent-2026",
@@ -24008,7 +24291,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found. \"Agent\" here is a workflow web app; no language-model agent was seen in what was read. ISAAC-DOE/XAS_agent is a related repository, also without a licence.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "concord-2026",
@@ -24097,7 +24381,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found; 0 stars. Its headline \"over 99.5 % agreement\" rests on two bond or lattice lengths.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exafs-coordination-numbers-2026",
@@ -24180,7 +24465,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Scope as stated: fourth-period transition metals; vanadium is the only one named in the abstract.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "deepfit-2026",
@@ -24370,7 +24656,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The code's README lists the supported K edges: Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Zr, Nb, Mo, Ru, Rh, Pd, Ag.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "diffusion-sio-structures-2026",
@@ -24479,7 +24766,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "glass-generative-2026",
@@ -24703,7 +24991,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Measured applications (amorphous Si, liquid sulfur, amorphous ice) are steered by pair distribution functions, so they are not listed as tests on XAS.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fe-xas-ml-thesis-2026",
@@ -24802,7 +25091,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Defended 2026-03-16, NNT 2026GRALY013; supervisors P. Glatzel, P. Bruno, M. Retegan. Used in online analysis at ESRF ID26.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nmc-multimodal-spectroscopy-2026",
@@ -24916,7 +25206,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "multiobjective-xas-fit-2026",
@@ -24984,7 +25275,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "onne-robustness-2026",
@@ -25099,7 +25391,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Same six authors and measured spectra as ML-EXAFS for NaF-ZrF₄ molten salt, a 2025 preprint with a different text and a different Zr–F distance.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "graphene-dopant-xanes-2026",
@@ -25200,7 +25493,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "spectra-scope-2026",
@@ -25296,7 +25590,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "spectral-domain-mapping-2025",
@@ -25396,7 +25691,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Online 29 December 2025, issue dated May 2026.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xmcd-spin-orbital-nn-2026",
@@ -25496,7 +25792,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "spt-2026",
@@ -25733,7 +26030,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "siox-xanes-dnn-2026",
@@ -25819,7 +26117,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-molecule-generation-2026",
@@ -25962,7 +26261,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-oxstate",
@@ -26070,7 +26370,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-pxrd-framework-2026",
@@ -26368,7 +26669,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Edge list gives the metals tested on measured spectra; training covers K edges of transition metals generally, with an extension to L2,3 edges of heavier metals.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-tabpfn-benchmark",
@@ -26489,7 +26791,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanes-cn-predictions-pt",
@@ -26630,7 +26933,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "no paper found. README in Russian. It re-examines Timoshenko et al. 2017 (10.1021/acs.jpclett.7b02364); its statement that random splits inflate scores is the repository's own, not reviewed.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesgeonn-2026",
@@ -26729,7 +27033,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas-3d-reconstruction-2026",
@@ -26818,7 +27123,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. All absorbers at the K edge; 88 elements.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xafs-database-survey-2018",
@@ -26868,7 +27174,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Table 1 lists databases with address, format and record count, among them Lytle (19307 records, 74 elements), CARS/XASLIB (171 records, 13 elements), SPring-8 BL14 (725 records), ESRF ID21 sulfur, and Hokkaido ICAT (209 records, 24 elements). Many counts and addresses have since changed; the 2026 review of XAS databases and repositories is the current survey.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "timoshenko-perspective-2019",
@@ -26954,7 +27261,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Database matching and supervised classification; neural networks that turn XANES into coordination numbers and EXAFS into radial distribution functions; PCA, blind source separation and MCR-ALS; clustering for XANES imaging; outlook on active learning and real-time analysis for catalysts. References run to 2019. The text describes public databases and the EvAX code. Open access: publisher version closed; accepted manuscript free at OSTI.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "guda-cattoday-2019",
@@ -27148,7 +27456,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Mostly XANES simulation and quantitative fitting, with catalysis examples (Cr/SiO₂, TS-1, Pd hydride and carbide, Cu-CHA by MCR-ALS); the ML part uses tree ensembles and ridge regression to locate CO, CO₂ and NO on Ni sites in CPO-27-Ni. References run to 2018. Table 1 lists XANES simulation codes (FEFF, FDMNES, MXAN, OCEAN, ORCA, Quanty, CTM4XAS and others). Open access: publisher version closed; accepted manuscript free at the University of Turin.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mizoguchi-microscopy-2020",
@@ -27197,7 +27506,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract, an overview of the authors' own methods: hierarchical clustering plus a decision tree to interpret and predict ELNES/XANES, and a feedforward network that reads material properties from the spectrum, with noise augmentation (six properties from noisy spectra). References run 1984 to 2019. Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mizoguchi-chapter-2020",
@@ -27246,7 +27556,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract, the same material as the authors' 2020 Microscopy review: hierarchical clustering, decision tree and feedforward network for ELNES/XANES, noise augmentation, six properties from noisy spectra. References run 1984 to 2019. Pages 424 to 449.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "martini-mcr-review-2020",
@@ -27344,7 +27655,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Covers principal components, multivariate curve resolution and transformation-matrix methods for splitting XAS series into pure spectra and concentrations, with examples from catalysis; mentions the program PyFitIt.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "timoshenko-chemrev-2021",
@@ -27395,7 +27707,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Review of in situ and operando XAS of electrocatalysts; section 4.4 covers machine learning for XANES and section 4.6 is \"Machine-Learning Based EXAFS Analysis\".",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "chen-review-2021",
@@ -27468,7 +27781,13 @@
       "links_checked_at": "2026-12-25",
       "notes": "ML for neutron and X-ray scattering, X-ray absorption and photoemission, and its place in the experimental workflow. XAS takes about two pages (Section III.1) and Figure 7: coordination environment from simulated K-edge XANES of oxides, forward networks for the Fe K edge and for molecules, operando Cr K-edge analysis. References run to 2021. Open access: yes, CC BY 4.0; also on arXiv.",
       "related": [],
-      "start_here": false
+      "start_here": true,
+      "group_work": {
+        "members": [
+          "N. Andrejevic"
+        ],
+        "note": "Work of Nina Andrejevic before she joined the group."
+      }
     },
     {
       "id": "rankine-perspective-2021",
@@ -27539,7 +27858,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Mostly electronic-structure theory for core-excited states (TDDFT, coupled cluster, ADC, multireference) and excited-state dynamics. One section is on ML, centred on forward mapping: the Fe K-edge network trained and tested on 9,040 structure/spectrum pairs, and the message-passing network for molecular N and O K edges. Open access: publisher version closed; the accepted manuscript is free to read at Newcastle University's repository (in copyright, no open licence).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nsls2-ai-report-2022",
@@ -27603,7 +27923,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Covers XAFS quality checks, fluorescence imaging, scattering, photon correlation and autonomous scattering.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "rana-perspective-2022",
@@ -27678,7 +27999,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "How catalysis papers combine EXAFS with DFT models, and what would improve it. Section 5 covers ML (neural networks, unsupervised methods) with reverse Monte Carlo; Section 6 covers scalable tools (Larch, Artemis, EvAX, QuantEXAFS) and FAIR data. Table 1 is the authors' survey of EXAFS fitting practice, not a list of ML datasets. Open access: publisher version closed; accepted manuscript free at OSTI, preprint on ChemRxiv.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ueno-iwasawa-review-2022",
@@ -27728,7 +28050,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: ML for spectral analysis and for spectral measurement in X-ray absorption and photoemission. Short (pages 3 to 8, 27 references); the cited titles include Gaussian-process adaptive sampling of XMCD spectra and an automated stopping criterion. Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nmf-2dxas-review-ja-2022",
@@ -27808,7 +28131,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Tutorial by the method's authors, in Japanese: orthogonal non-negative matrix factorisation splits a 2D-XAS image series of a lithium-ion battery cathode (LiCoO₂; 550 x 1,530 pixels, 100 energies from 7,700 to 7,740 eV) into spectral components and their maps, then Bayesian spectroscopy turns the components into peak parameters. One material, one technique; not a survey of the field. The one table is a correlation matrix, not a list of datasets or codes. Open access: free to read on J-STAGE; no open licence seen.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "unruh-mrs-2022",
@@ -27860,7 +28184,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: interpreting microscopy and spectroscopy data with theory, with AI/ML, and with both. Its XAS references include the computed K-edge and L-edge databases, random-forest coordination models and L-edge networks. Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "bayesian-exafs-chapter-2023",
@@ -27912,7 +28237,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "International Tables for Crystallography chapter, pp. 702-704. Covers the Bayesian solution of the EXAFS equation.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "wang-catal-viewpoint-2023",
@@ -27964,7 +28290,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: vibrational and X-ray absorption spectra as descriptors for catalyst structure and properties, interpretable models, transfer learning and imperfect data. Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "filippov-review-2023",
@@ -28020,7 +28347,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: the main ML methods, PCA and MCR-ALS, and examples on infrared and X-ray absorption spectra in catalysis. Short (35 references, the latest from 2021). Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "anker-perspective-2023",
@@ -28079,7 +28407,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Supervised and unsupervised ML for powder diffraction, pair distribution function, small-angle scattering, inelastic neutron scattering and XAS. The XAS section covers the computed XASdb and ELSIE matching (it quotes ELSIE's top-5 rates, 69.2% on 13 spectra and 33.3% on six others), forward models, descriptors, and matrix factorisation. References run to 2023. Open access: yes, CC BY-NC 3.0 (PMC10718081).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "routh-perspective-2023",
@@ -28136,7 +28465,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "How to separate coexisting species in an ensemble-averaged spectrum: differences between and within nanoparticles, single-atom catalysts, PCA and MCR-ALS, multi-label classification, and learned latent spaces (UMAP, t-SNE, variational autoencoder), with a section on the limits of ML models trained on theory. Examples include dilute Pd in Au and Cu-Pd clusters. Open access: publisher version closed; accepted manuscript free at OSTI.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "penfold-review-2024",
@@ -28369,7 +28699,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Covers representations of the absorbing site (radial distribution curve, wACSF, SOAP, many-body tensor, partial density of states, graphs) and of the spectrum, forward and reverse mapping, autoencoder-GAN and delta-learning models, building training sets, interpretability, uncertainty, disorder and time-resolved cases; XAS mainly, also X-ray emission and photoemission. References run to 2024. Tables 1 to 4 are the authors' own XANESNET benchmarks on 250 held-out simulated (FDMNES) spectra, not a catalogue of datasets or codes. Open access: yes, CC BY 4.0.",
       "related": [],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "westermayr-review-2025",
@@ -28426,7 +28757,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Optical, X-ray, NMR and mass spectrometry, from theory and from experiment. The X-ray part covers the XANESNET line, L-edge networks (Lüder), descriptor work (Guda), nanoparticle structure from XANES (Timoshenko), unsupervised classification (Tetef), ELSIE matching and photoemission. References run to 2025. The article states no software or data of its own. Open access: yes, CC BY 3.0 (PMC12590498).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xiang-bimetallic-2025",
@@ -28476,7 +28808,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: why XAFS struggles to see the surface species that matter in bimetallic catalysts, and ML-assisted XAFS analysis meant to overcome this. References run 1982 to 2025. Open access: no (closed).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "du-ssc-2025",
@@ -28529,7 +28862,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract (Chinese): ML-accelerated molecular dynamics, then ML models that speed up computed vibrational, NMR and X-ray absorption spectra, with an outlook on multimodal spectroscopy models. References run to 2025. Open access: free to read at the publisher by OpenAlex (bronze).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mizoguchi-microscopy-2025",
@@ -28682,7 +29016,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Reviews one group's work on simulated near-edge spectra (CASTEP): predicting O K-edge spectra from the partial density of states (1,171 spectra, 188 silicon oxides) and C K-edge spectra from SMILES strings (22,007 molecules); radial distribution functions from O K-edge spectra, also tried on one measured alpha-quartz ELNES; twelve molecular properties from C K-edge spectra (22,155 molecules); sensitivity analysis. References run 1992 to 2025. Open access: yes, CC BY 4.0 (PMC13069900).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "kong-review-2026",
@@ -28743,7 +29078,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: ML descriptors, common models, workflows, and applications to XRD, XPS and XAS, with reliability, generalisation and operando deployment as the open constraints. The reference list (317) runs to 2026. Open access: yes (diamond, CC BY-NC-ND).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mizoguchi-jpcm-2026",
@@ -28807,7 +29143,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Reviews the group's work on predicting the ground-state partial density of states from C K-edge spectra of molecules and Si K-edge spectra of solids (with coordination number), against template matching and under Poisson noise, and on a conditional diffusion model that generates 3D atomic coordinates from a spectrum. A measured Si K-edge ELNES is tested; disagreement near the Fermi level remains. References run to 2026. Data on request. Open access: yes, CC BY 4.0.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "mcr-best-practices-2026",
@@ -29056,7 +29393,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Tutorial on unmixing series of XAS spectra by multivariate curve resolution, with rules for ranks, constraints and ambiguity. Mentions pyMCR and PyFitIt.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "wang-cssc-2026",
@@ -29110,7 +29448,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Review of multimodal learning for electrocatalytic CO₂ reduction; the characterisation section covers learned XAS analysis (Kiyohara, Mizoguchi, Martini, Rüscher).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "tegegne-review-2026",
@@ -29167,7 +29506,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "By its abstract: supervised and unsupervised classification and clustering, graph networks for structure to spectrum, diffusion models for generation and structure prediction, feature engineering, the inverse problem, the gap between simulated and measured spectra, explainability, uncertainty, active learning and autonomous experiments. Its 185 references reach 2026. Open access: yes, CC BY 4.0 (gold).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xas-databases-review-2026",
@@ -29225,7 +29565,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Survey of measured XAS databases, in text rather than a table: IXAS XAFS data library (277 spectra, 20 elements), XASLIB, the Canadian Light Source XASDB, SSHADE/FAME (740 spectra), RefXAS (95 datasets), the NIMS MDR XAFS database (2,264 works, January 2026) and the International XAFS Database Portal (7 databases, 4,054 spectra, 65 elements, 121 edges, January 2026), with access, licence and metadata. It does not cover computed databases and is not about ML. Open access: yes, CC BY.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "vasp-core-hole",
@@ -29290,7 +29631,8 @@
         "bn-umap-2025",
         "graphene-dopant-xanes-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "demeter",
@@ -29355,7 +29697,8 @@
         "exafs-fit-ml-2021",
         "nn-exafs-repository"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "castep-core-loss",
@@ -29436,7 +29779,8 @@
         "diffusion-sio-structures-2026",
         "xanes-molecule-generation-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "fdmnes",
@@ -29696,7 +30040,8 @@
         "guda-cattoday-2019",
         "multiobjective-xas-fit-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "quantum-espresso",
@@ -29791,7 +30136,8 @@
         "bn-xas-2025",
         "xanes-diffusion-carbon-2024"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xspectra",
@@ -29927,7 +30273,8 @@
       "related": [
         "ti-o-multicode-2023"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "feff9",
@@ -30018,7 +30365,8 @@
         "xanes-oxstate",
         "xanes-tabpfn-benchmark"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "nwchem",
@@ -30085,7 +30433,8 @@
         "sulforganic-unsupervised-2021",
         "organophosphorus-uvc-2022"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ocean",
@@ -30329,7 +30678,8 @@
         "dnn-li3feo35-2019",
         "nbox-ok-ocean-2021"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "quanty",
@@ -30449,7 +30799,8 @@
         "l-edge-ann-2021",
         "xmcd-spin-orbital-nn-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "txm-wizard-2012",
@@ -30550,7 +30901,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Used by: CANet (3D reconstruction and XANES analysis) and CANet protocol.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "larch",
@@ -30618,7 +30970,8 @@
         "exafs-information-content-bayes-2025",
         "exafs-deep-rl-2025"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "pymatgen",
@@ -30677,7 +31030,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "Used by: ensemble-learned spectrum matching (arXiv 1711.02227); local environment classification (10.1103/PhysRevMaterials.3.033604); 10.1016/j.patter.2020.100013; uncertainty-aware molecular XAS networks (arXiv 2210.00336); Lightshow input generator (10.21105/joss.05182); S K-edge lithium thiophosphate database (10.1038/s41597-023-02262-4); OmniXAS (10.1103/physrevmaterials.9.043803); 10.1038/s41524-025-01589-3; CuXASNet (arXiv 2412.02916); Materials Project K-edge database (10.1038/sdata.2018.151); Materials Project L-edge database (10.1038/s41597-021-00936-5).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "exciting",
@@ -30845,7 +31199,8 @@
       "related": [
         "ti-o-multicode-2023"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "cp2k-2020",
@@ -31074,7 +31429,8 @@
         "encoder-decoder-xray-2024",
         "zncl2-mlip-exafs-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "crescendo",
@@ -31126,7 +31482,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "No paper found. Used by: Carbone et al., chemical motif classification with uncertainty (10.1021/acs.jpca.3c06910, arXiv 2306.16349).",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "orca",
@@ -31193,7 +31550,8 @@
         "delta-learning-xas-2023",
         "xasnet-xai-2023"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "feff10",
@@ -31353,7 +31711,8 @@
         "spt-2026",
         "xanes-pxrd-framework-2026"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "lightshow-2022",
@@ -31434,7 +31793,8 @@
       "related": [
         "omnixas-2024"
       ],
-      "start_here": true
+      "start_here": true,
+      "group_work": null
     },
     {
       "id": "ixdb-portal-2025",
@@ -31498,7 +31858,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xasdaml-2025",
@@ -31643,7 +32004,8 @@
       "links_checked_at": "2026-12-25",
       "notes": null,
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "ipsbrain-2026",
@@ -31741,7 +32103,8 @@
       "links_checked_at": "2026-12-25",
       "notes": "The source names IPS as \"Intelligent Photon Source Brain\"; \"Advanced Photon Source\" in the title is not the Argonne facility: the work is from the Institute of High Energy Physics, Beijing.",
       "related": [],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     },
     {
       "id": "xanesnet-software-2026",
@@ -31846,7 +32209,8 @@
         "field-aware-mpnn-2026",
         "xanes-to-bond-lengths-2023"
       ],
-      "start_here": false
+      "start_here": false,
+      "group_work": null
     }
   ]
 }

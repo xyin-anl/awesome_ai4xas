@@ -183,7 +183,7 @@
     "resource": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "title", "authors", "category", "scope_relation", "tags", "modality", "region", "absorber_edges", "absorber_note", "year", "first_appeared", "venue", "inputs_target", "task", "method", "training_data", "data_origin", "evaluations", "reported_result", "limitations", "size", "format", "paper_links", "artifact_links", "artifact_note", "licenses", "repo_status", "source_access", "verified_at", "links_checked_at", "notes", "related", "start_here"],
+      "required": ["id", "name", "title", "authors", "category", "scope_relation", "tags", "modality", "region", "absorber_edges", "absorber_note", "year", "first_appeared", "venue", "inputs_target", "task", "method", "training_data", "data_origin", "evaluations", "reported_result", "limitations", "size", "format", "paper_links", "artifact_links", "artifact_note", "licenses", "repo_status", "source_access", "verified_at", "links_checked_at", "notes", "related", "start_here", "group_work"],
       "properties": {
         "id": {
           "type": "string",
@@ -372,7 +372,38 @@
           "description": "Ids of listed works that share a code base or series; for software, the listed works that use it"
         },
         "start_here": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "A pick for the questions a newcomer asks first; the maintainers' group's own work is picked wherever it fits"
+        },
+        "group_work": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["members", "note"],
+              "properties": {
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "Authors of this work who are in the maintainers' group, written exactly as in `authors`"
+                },
+                "note": {
+                  "type": ["string", "null"],
+                  "minLength": 1,
+                  "description": "What a reader should know about the group's part, such as work done before joining"
+                }
+              }
+            }
+          ],
+          "description": "Set for work by members of the maintainers' group; such work is featured in the README and on the board"
         }
       },
       "allOf": [

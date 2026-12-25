@@ -355,6 +355,12 @@ def _rule_errors(item: dict[str, Any], updated: date | None, ids: set[str]) -> l
     for other in item.get("related") or []:
         if other == item.get("id") or other not in ids:
             errors.append(f"related names {other!r}, which is not another entry")
+    group = item.get("group_work")
+    if isinstance(group, dict):
+        authors = item.get("authors") or []
+        for member in group.get("members") or []:
+            if member not in authors:
+                errors.append(f"group_work names {member!r}, who is not among the authors as written")
     if "custom" in (item.get("licenses") or {}).values() and not item.get("artifact_note"):
         errors.append("a `custom` licence needs its terms quoted in artifact_note")
     for path, text in _strings(item):
@@ -410,6 +416,11 @@ def render_blocks(catalog: dict[str, Any]) -> dict[str, str]:
     )
     blocks["review"] = _table("Title | Year | Venue | Covers | Link", _review_row, resources, "review")
     blocks["start-here"] = "\n".join(_start_here_line(item) for item in resources if item["start_here"])
+    group = sorted(
+        (item for item in resources if item["group_work"]),
+        key=lambda item: (-int(item["year"] or 0), list(CATEGORIES).index(item["category"]), item["name"].casefold()),
+    )
+    blocks["group"] = "\n".join(_group_line(item) for item in group)
     counts = Counter(item["category"] for item in resources)
     blocks["counts"] = f"**{len(resources)} entries:** " + " · ".join(
         f"{label} {counts[name]}" for name, label in CATEGORIES.items()
@@ -506,6 +517,30 @@ def _start_here_line(item: dict[str, Any]) -> str:
     if item["category"] in METHOD_CATEGORIES:
         line += f" Tested on: {_text(tested_on_label(item))}."
     return f"{line} {_links(item['paper_links'] or item['artifact_links'])}"
+
+
+LINK_ROLES = {"code": "Code", "model": "Model", "data": "Data", "inference": "Inference", "tool": "Tool", "docs": "Docs"}
+
+
+def _group_line(item: dict[str, Any]) -> str:
+    """A featured entry: what it does, what it found, who in the group made it, and every public link by kind."""
+    what = item["notes"] if item["category"] == "review" and item["notes"] else item["task"]
+    parts = [f"- **{_text(item['name'])}** ({_text(item['year'])}, {CATEGORIES[item['category']]}). {_text(what)}"]
+    parts[0] = parts[0].rstrip(".") + "."
+    if item["reported_result"]:
+        parts.append(_text(item["reported_result"]))
+    if item["category"] in METHOD_CATEGORIES:
+        parts.append(f"Tested on: {_text(tested_on_label(item))}.")
+    group = item["group_work"]
+    parts.append(f"Group members: {_text(', '.join(group['members']))}.")
+    if group["note"]:
+        parts.append(_text(group["note"]))
+    links = [f"Paper: {_links(item['paper_links'])}"] if item["paper_links"] else []
+    for role, label in LINK_ROLES.items():
+        chosen = [link for link in item["artifact_links"] if link["role"] == role]
+        if chosen:
+            links.append(f"{label}: {_links(chosen)}")
+    return " ".join(parts) + (" " + " · ".join(links) if links else "")
 
 
 def _absorbers(item: dict[str, Any]) -> str:

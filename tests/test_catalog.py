@@ -106,6 +106,15 @@ class CatalogTests(unittest.TestCase):
             name = catalog["resources"][0]["id"]
             self.assertTrue(any(e.startswith(name) and "where" in e for e in c.check_catalog(catalog)), missing)
 
+    def test_group_work_must_name_an_author(self) -> None:
+        """Failure caught: someone else's paper featured as the group's because a member's name was set on it."""
+        catalog = self.two_entries()
+        item = catalog["resources"][0]
+        item["group_work"] = {"members": ["Xiangyu Yin"], "note": None}
+        self.assertTrue(any(e.startswith(item["id"]) and "group_work" in e for e in c.check_catalog(catalog)))
+        item["group_work"]["members"] = [item["authors"][0]]
+        self.assertFalse([e for e in c.check_catalog(catalog) if "group_work" in e])
+
 
 if __name__ == "__main__":
     unittest.main()

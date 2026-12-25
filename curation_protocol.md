@@ -52,8 +52,11 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
 - **Licences** are SPDX identifiers where the source gives one; otherwise "none stated", or "custom" with the terms
   quoted in the entry.
 - **Results are the authors' own**, quoted with their locator, and not comparable across entries.
-- **Start here** holds the works picked when the list was planned, for the questions a newcomer asks first; the
-  maintainers' group's own work is never among them.
+- **Start here** holds the works picked for the questions a newcomer asks first, balanced across tasks; the
+  maintainers' group's own work is picked wherever it answers such a question.
+- **The group's own work** (`group_work`, naming the group members among the authors exactly as written there) is
+  featured under "From our group" in the README and at the top of the board, with its paper, code, model and data
+  where public. It is read and checked on the same rules as every other entry: its facts are the source's.
 
 ## Scope rulings
 
@@ -191,6 +194,14 @@ Each ruling below was made while reading and applies to every entry it covers.
    works are deferred, 210 ruled out and 6 folded into another entry. 111 measured tests in 76 entries are scored; of
    the 147 methods tested on measured spectra, 64 report a score against a reference, 55 report none, and for 28 only
    the abstract could be read.
+9. **The group's work featured (25 Dec 2026).** At the maintainers' request the group's own work is featured and
+   picked, not kept out: five entries with group members among the authors are marked in `group_work` and shown
+   under "From our group", and all five join Start here (XASpector; knowledge-injected Bayesian optimization, run
+   live at the APS; FeffDB; spectral indicators of topology and the 2021 scattering-and-spectroscopy review, both
+   from before Nina Andrejevic joined the group). ML4Oxi stays a plain entry: its section's authors are outside the
+   group, and it was tested on simulated spectra only. Public code found while doing this is now linked: the
+   authors' autobl scripts for the four tests of the Bayesian optimization paper and the later adaptive-xanes
+   package (neither states a licence), and the topology paper's repository (MIT), whose README cites the paper.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (305 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
