@@ -380,6 +380,206 @@
       "deferred_at": "2026-12-25"
     },
     {
+      "id": "tektites-xanes-ml-2021",
+      "name": "XANES of tektites by machine learning (abstract)",
+      "links": [
+        {
+          "label": "Acta Crystallographica Section A Foundations and Advances",
+          "url": "https://doi.org/10.1107/s0108767321090930",
+          "role": "paper"
+        }
+      ],
+      "reason": "Conference abstract with no paper found; no evaluation numbers visible.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "fe-sio4-preedge-2021",
+      "name": "Pre-edge XANES of Fe:SiO4 (abstract)",
+      "links": [
+        {
+          "label": "Acta Crystallographica Section A Foundations and Advances",
+          "url": "https://doi.org/10.1107/s0108767321092096",
+          "role": "paper"
+        }
+      ],
+      "reason": "Conference abstract with no paper found; no evaluation numbers visible.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "pd-operando-abstract-2021",
+      "name": "Operando XANES of Pd nanocatalysts by machine learning (abstract)",
+      "links": [
+        {
+          "label": "Acta Crystallographica Section A Foundations and Advances",
+          "url": "https://doi.org/10.1107/s0108767321090905",
+          "role": "paper"
+        }
+      ],
+      "reason": "Conference abstract with no paper found; no evaluation numbers visible.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "fe-valence-eels-2022",
+      "name": "Fe valence and coordination from EELS (abstract)",
+      "links": [
+        {
+          "label": "Microscopy and Microanalysis",
+          "url": "https://doi.org/10.1017/s1431927622011503",
+          "role": "paper"
+        }
+      ],
+      "reason": "EELS meeting abstract; only a sentence could be read, so whether it tests on XAS could not be settled. The full-length successor of this group is listed separately.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "3d-metal-valence-eels-2023",
+      "name": "Charge state of 3d metals from EELS (abstract)",
+      "links": [
+        {
+          "label": "Microscopy and Microanalysis",
+          "url": "https://doi.org/10.1093/micmic/ozad067.993",
+          "role": "paper"
+        }
+      ],
+      "reason": "Meeting abstract. It does test on XAS (its Cu model is applied to measured Cu oxide spectra from the literature), but the full Cu paper already covers that; Ti and Fe have no paper found.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "pinn-exafs-2025",
+      "name": "PINNmodel_EXAFS-Prediction",
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.16826935",
+          "role": "record"
+        },
+        {
+          "label": "10.5281/zenodo.16826935",
+          "url": "https://doi.org/10.5281/zenodo.16826935",
+          "role": "code"
+        }
+      ],
+      "reason": "No evaluation beyond one figure comparing a CdS prediction with a Larch fit, no metric; no paper found.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "ryugu-xanes-2026",
+      "name": "XANES of Ryugu samples by machine learning (abstract)",
+      "links": [
+        {
+          "label": "Goldschmidt 2026 abstracts",
+          "url": "https://doi.org/10.46427/gold2026.37692",
+          "role": "paper"
+        }
+      ],
+      "reason": "Conference abstract; only title and authors could be read and no paper was found.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xanes-coordination-thesis-2026",
+      "name": "Machine learning-assisted XANES of coordination environments (thesis)",
+      "links": [
+        {
+          "label": "ScholarBank@NUS",
+          "url": "https://scholarbank.nus.edu.sg/handle/10635/319073",
+          "role": "thesis"
+        }
+      ],
+      "reason": "Thesis record with no readable abstract; its results could not be seen.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "exafs-inverse-jax",
+      "name": "exafs_inverse",
+      "links": [
+        {
+          "label": "jkshenton/exafs_inverse",
+          "url": "https://github.com/jkshenton/exafs_inverse",
+          "role": "code"
+        }
+      ],
+      "reason": "The README calls it a prototype, asks not to cite it, and shows no evaluation.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "bayesian-nexafs-pipeline",
+      "name": "Bayesian NEXAFS Analysis Pipeline",
+      "links": [
+        {
+          "label": "RitAreaSciencePark/bayesian-inference-nexafs",
+          "url": "https://github.com/RitAreaSciencePark/bayesian-inference-nexafs",
+          "role": "code"
+        }
+      ],
+      "reason": "Placeholder: the README says the code will be made available; no evaluation.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "ptco-classification-2026",
+      "name": "ptco-classification",
+      "links": [
+        {
+          "label": "lwong8010/ptco-classification",
+          "url": "https://github.com/lwong8010/ptco-classification",
+          "role": "code"
+        }
+      ],
+      "reason": "Code and simulated datasets are public, but no result is reported and the paper DOI is left blank.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "artemis-xafs-fit-skill",
+      "name": "artemis-xafs-fit-skill",
+      "links": [
+        {
+          "label": "catdaog/artemis-xafs-fit-skill",
+          "url": "https://github.com/catdaog/artemis-xafs-fit-skill",
+          "role": "code"
+        }
+      ],
+      "reason": "An agent skill for Artemis fits with no evaluation of its fits.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "demeter-mcp",
+      "name": "demeter-mcp",
+      "links": [
+        {
+          "label": "Bocchi-Labs/demeter-mcp",
+          "url": "https://github.com/Bocchi-Labs/demeter-mcp",
+          "role": "code"
+        }
+      ],
+      "reason": "An agent interface to Demeter with no evaluation.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "physics-informed-xas-pipeline-talk-2026",
+      "name": "Physics-informed AI pipeline for XAS (talk)",
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.22759828",
+          "role": "record"
+        }
+      ],
+      "reason": "Talk abstract with no paper.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "battery-xas-mining-2026",
+      "name": "Literature-mined battery XAS set",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2607.23886",
+          "role": "preprint"
+        }
+      ],
+      "reason": "The 13,740 mined spectra are not released yet; listed when the data are public.",
+      "deferred_at": "2026-12-25"
+    },
+    {
       "id": "fdmnes-mcp-2026",
       "name": "fdmnes-mcp",
       "links": [

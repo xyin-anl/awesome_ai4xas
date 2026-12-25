@@ -44,7 +44,8 @@
           "$ref": "#/$defs/element"
         },
         "edge": {
-          "enum": ["K", "L1", "L2", "L3", "L2,3", "M1", "M2", "M3", "M4", "M5", "M4,5", "M2,3", "N", "various"]
+          "enum": ["K", "L1", "L2", "L3", "L2,3", "M1", "M2", "M3", "M4", "M5", "M4,5", "M2,3", "N", "L", "M", "various", null],
+          "description": "L or M when the source names only the shell; null when it names no edge"
         }
       }
     },
@@ -109,7 +110,7 @@
     "evaluation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["test_set", "origin", "simulation_code", "absorber_edge", "size", "split", "metric", "result", "where"],
+      "required": ["test_set", "origin", "technique", "simulation_code", "absorber_edge", "size", "split", "metric", "result", "where"],
       "properties": {
         "test_set": {
           "type": "string",
@@ -117,6 +118,10 @@
         },
         "origin": {
           "enum": ["measured", "simulated", "perturbed_simulation", "mixed", "not_stated"]
+        },
+        "technique": {
+          "enum": ["XAS", "EELS", "XES", "PDF", "other"],
+          "description": "Only XAS evaluations count toward what a resource was tested on"
         },
         "simulation_code": {
           "type": ["string", "null"],
@@ -174,7 +179,7 @@
     "resource": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "title", "authors", "category", "scope_relation", "tags", "modality", "region", "absorber_edges", "year", "first_appeared", "venue", "inputs_target", "task", "method", "training_data", "evaluations", "reported_result", "limitations", "size", "format", "paper_links", "artifact_links", "artifact_note", "licenses", "repo_status", "source_access", "verified_at", "links_checked_at", "notes", "related", "start_here"],
+      "required": ["id", "name", "title", "authors", "category", "scope_relation", "tags", "modality", "region", "absorber_edges", "absorber_note", "year", "first_appeared", "venue", "inputs_target", "task", "method", "training_data", "data_origin", "evaluations", "reported_result", "limitations", "size", "format", "paper_links", "artifact_links", "artifact_note", "licenses", "repo_status", "source_access", "verified_at", "links_checked_at", "notes", "related", "start_here"],
       "properties": {
         "id": {
           "type": "string",
@@ -232,8 +237,9 @@
           "description": "Coverage that cannot be listed as pairs, such as \"many K; many L3\" for a database"
         },
         "year": {
-          "type": "string",
-          "pattern": "^\\d{4}$"
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}$",
+          "description": "Null only for a dataset or software with no release date"
         },
         "first_appeared": {
           "type": ["string", "null"],
@@ -264,6 +270,10 @@
               "$ref": "#/$defs/training_data"
             }
           ]
+        },
+        "data_origin": {
+          "enum": ["measured", "simulated", "mixed", "not_stated", null],
+          "description": "What a dataset's spectra are; null for every other category"
         },
         "evaluations": {
           "type": "array",
@@ -311,17 +321,17 @@
             "code": {
               "type": ["string", "null"],
               "pattern": "^([A-Za-z0-9.+-]+|none stated)$",
-              "description": "SPDX identifier, \"none stated\", or null; remarks go to artifact_note"
+              "description": "SPDX identifier, \"none stated\", \"custom\" (terms quoted in artifact_note), or null"
             },
             "data": {
               "type": ["string", "null"],
               "pattern": "^([A-Za-z0-9.+-]+|none stated)$",
-              "description": "SPDX identifier, \"none stated\", or null; remarks go to artifact_note"
+              "description": "SPDX identifier, \"none stated\", \"custom\" (terms quoted in artifact_note), or null"
             },
             "model": {
               "type": ["string", "null"],
               "pattern": "^([A-Za-z0-9.+-]+|none stated)$",
-              "description": "SPDX identifier, \"none stated\", or null; remarks go to artifact_note"
+              "description": "SPDX identifier, \"none stated\", \"custom\" (terms quoted in artifact_note), or null"
             }
           }
         },
@@ -354,7 +364,8 @@
             "type": "string",
             "pattern": "^[a-z0-9][a-z0-9-]*$"
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "Ids of listed works that share a code base or series; for software, the listed works that use it"
         },
         "start_here": {
           "type": "boolean"
@@ -382,6 +393,54 @@
               "reported_result": {
                 "type": "string",
                 "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": ["predict", "read", "analyze", "plan", "review"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "year": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": ["dataset"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_origin": {
+                "enum": ["measured", "simulated", "mixed", "not_stated"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": ["predict", "read", "analyze", "plan", "software", "review"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_origin": {
+                "type": "null"
               }
             }
           }
