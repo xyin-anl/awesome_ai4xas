@@ -161,9 +161,9 @@ Each ruling below was made while reading and applies to every entry it covers.
    - Edges were set where the source fixes them (Fe K for tensor completion and MANTiS's ceramics, Mg K for FEFF10's
      MgO, Pd K for the ESRF Pd set), the ML-EXAFS preprint and the ONNE study are cross-linked, and two rows marked
      abstract only were in fact read in full.
-   The list then holds 306 entries: 200 on the full text, 75 on the abstract, 31 on a repository with no paper; 63
+   The list then holds 306 entries: 201 on the full text, 74 on the abstract, 31 on a repository with no paper; 63
    works are deferred, 210 ruled out and 6 folded into another entry. 108 measured tests in 73 entries are scored; of
-   the 148 methods tested on measured spectra, 62 report a score against a reference, 54 report none, and for 32 only
+   the 148 methods tested on measured spectra, 62 report a score against a reference, 55 report none, and for 31 only
    the abstract could be read.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
