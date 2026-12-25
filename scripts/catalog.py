@@ -142,9 +142,10 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
             edges[symbol].append(edge)
     for symbol, found in edges.items():
         for a, b, both in (("L2", "L3", "L2,3"), ("M4", "M5", "M4,5")):
-            if a in found and b in found:
+            if a in found and b in found and both not in found:
                 found[found.index(a)] = both
-                found.remove(b)
+            if both in found:  # the joint edge covers each of its parts
+                found[:] = [edge for edge in found if edge not in (a, b)]
         if len(found) > 1 and None in found:
             found.remove(None)
     by_edge: dict[str | None, list[str]] = {}

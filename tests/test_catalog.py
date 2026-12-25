@@ -68,6 +68,11 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(c.mentions_symbol(text, "Co"), text)
         self.assertEqual(c.parse_absorber_edge("C, N, O K; W L3"), [("C", "K"), ("N", "K"), ("O", "K"), ("W", "L3")])
 
+    def test_joint_edge_is_not_printed_twice(self) -> None:
+        """Failure caught: "Sm, Sm M4,5-edges" when an entry lists M4, M5 and the joint M4,5 edge."""
+        self.assertEqual(c.format_edges([("Sm", "M4"), ("Sm", "M5"), ("Sm", "M4,5")]), "Sm M4,5-edge")
+        self.assertEqual(c.format_edges([("Ni", "L2,3"), ("Ni", "L3"), ("Co", "L2,3")]), "Ni, Co L2,3-edges")
+
     def test_same_paper_in_two_entries_is_rejected(self) -> None:
         """Failure caught: one paper listed twice because its DOI was written in two ways."""
         catalog = self.two_entries()

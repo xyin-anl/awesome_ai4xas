@@ -3829,7 +3829,7 @@
           "role": "code"
         }
       ],
-      "artifact_note": "both links are code only; the README says trained weights and the clinical data are not included Licence (code): CC-BY-4.0 (Zenodo archive; none in the GitHub repository).",
+      "artifact_note": "Both links are code only; the README says trained weights and the clinical data are not included. Licence (code): CC-BY-4.0 (Zenodo archive; none in the GitHub repository).",
       "licenses": {
         "code": "CC-BY-4.0"
       },
@@ -5872,7 +5872,7 @@
           "role": "code"
         }
       ],
-      "artifact_note": "Site answered HTTP 429 on every try; the Zenodo community \"xrayatlas\" is open.",
+      "artifact_note": "The data are also in the Zenodo community \"xrayatlas\".",
       "licenses": {
         "code": "MIT",
         "data": "CC-BY-4.0"
@@ -6939,10 +6939,6 @@
         {
           "element": "Sm",
           "edge": "M5"
-        },
-        {
-          "element": "Sm",
-          "edge": "M4,5"
         }
       ],
       "absorber_note": null,
@@ -6986,7 +6982,7 @@
         }
       ],
       "reported_result": "On one measured SmCo₅ spectrum thinned afterwards, about 50 of 216 points gave a converged orbital moment.",
-      "limitations": "Retrospective: the scan was not driven live. One spectrum. The npj full text could not be reached for this list; numbers come from the authors' Japanese article on the same work.",
+      "limitations": "Retrospective: the scan was not driven live. One spectrum. The numbers come from the authors' Japanese article on the same work.",
       "size": null,
       "format": null,
       "paper_links": [
@@ -7522,10 +7518,6 @@
         {
           "element": "Ni",
           "edge": "L3"
-        },
-        {
-          "element": "Ni",
-          "edge": "L2,3"
         }
       ],
       "absorber_note": null,
@@ -8159,7 +8151,7 @@
           "size": "22 spectra",
           "split": "none",
           "metric": null,
-          "result": "number not copied in this reading",
+          "result": "not recorded here; see Sec. 2.1.3",
           "where": "Sec. 2.1.3",
           "technique": "XAS"
         },
@@ -10717,7 +10709,7 @@
           "role": "data"
         }
       ],
-      "artifact_note": "The URL printed for the code (gitlab.com/team-xnet/xanesnet-keras) returns \"404 Project Not Found\" from the GitLab API; the live names are xanesnet_keras (Keras) and xanesnet (PyTorch). The training sets include Rh-deltadata.zip.",
+      "artifact_note": "The URL printed for the code (gitlab.com/team-xnet/xanesnet-keras) no longer exists; the live names are xanesnet_keras (Keras) and xanesnet (PyTorch). The training sets include Rh-deltadata.zip.",
       "licenses": {
         "code": "GPL-3.0-or-later"
       },
@@ -10806,7 +10798,7 @@
       "source_access": "abstract_only",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
-      "notes": "Evaluation not recorded: the publisher's open-access full text refused automated access, and the abstract reports the method only.",
+      "notes": "No evaluation is recorded: the entry rests on the abstract, which reports the method only, as the publisher refused automated access.",
       "related": [],
       "start_here": false
     },
@@ -11629,10 +11621,6 @@
         {
           "element": "Cu",
           "edge": "L3"
-        },
-        {
-          "element": "Cu",
-          "edge": "L2,3"
         }
       ],
       "absorber_note": null,
@@ -15880,7 +15868,7 @@
       "source_access": "abstract_only",
       "verified_at": "2026-12-25",
       "links_checked_at": "2026-12-25",
-      "notes": "The article is open access, but its server was unavailable (503) on every try. Worth another look.",
+      "notes": "The tests are read from the authors' notebooks for Figs. 2 to 6; the article's server did not answer.",
       "related": [],
       "start_here": false
     },
@@ -31698,7 +31686,7 @@
       "data_origin": null,
       "evaluations": [],
       "reported_result": null,
-      "limitations": "The preprint's full text refused automated access (HTTP 403); the abstract says its use is demonstrated on X-ray absorption, without numbers.",
+      "limitations": "The entry rests on the abstract, as the publisher refused automated access; it says its use is demonstrated on X-ray absorption, without numbers.",
       "size": null,
       "format": null,
       "paper_links": [
