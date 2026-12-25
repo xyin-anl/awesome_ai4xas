@@ -39,11 +39,11 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
   without being fitted to it, or the full scan for a method that measures less. Agreement by eye or in words, an
   application with no independent answer, self-consistency (before against after, neighbouring slices, robustness to
   added noise), the residual of fitting the very spectrum being judged, a fitted value with its uncertainty alone, and
-  time or points saved alone are *not scored*. A number counts only if it was read in the source, in its text, a
-  table or a plot that names the statistic (the result then says *read from a plot*); a number computed for this list
-  is never a score. Each test is marked by hand in `evaluations[].scored`; the entry's label is computed
-  from the marks, a scored Ni test never makes an unscored Fe test of the same entry scored, and an unscored entry read
-  from its abstract alone shows *no score in the abstract*.
+  time or points saved alone are *not scored*. The number behind the mark is one the source reports, in its text, a
+  table or a plot that names the statistic (the result then says *read from a plot*), not one computed for this list.
+  Each test carries its own mark in `evaluations[].scored`, set by hand; the entry's label is computed from the marks,
+  so a scored Ni test does not make an unscored Fe test of the same entry scored, and an unscored entry read from its
+  abstract alone shows *no score in the abstract*.
 - **Year** is the citation year of the version of record (Crossref's print date, else its online date);
   `first_appeared` is the earliest public version (preprint, online-first article or repository).
 - **Categories.** *Predict spectra*: structure to spectrum. *Interpret spectra*: spectrum to structure or chemistry,
@@ -76,9 +76,10 @@ The catalog records each resource's relationship to XAS:
 - **Supporting**: a simulation code or database that a listed work names and uses (FEFF, FDMNES, OCEAN, Larch and
   the like); it is not itself an AI method.
 
-Out of scope: single-system applications of standard principal component analysis, linear-combination fitting or
-off-the-shelf regression that bring no new method, tool or dataset; ab initio XAS with no learned component unless a
-listed work uses it; XES, RIXS, EELS and XPS work that never evaluates on XAS. Repositories with no evaluation and
+Out of scope, as the plan for the list set it: single-system applications of standard PCA, linear-combination
+fitting or off-the-shelf regression that bring no new method, tool or dataset, and ab initio XAS without a learned
+component. Simulation codes enter as supporting when a listed work uses them, and XES, RIXS, EELS and XPS work enters
+when it also evaluates XAS, marked multimodal. Repositories with no evaluation and
 talks with no paper are held in `data/deferred.json` and rechecked every week. Each boundary
 call is logged below.
 
@@ -93,35 +94,38 @@ noise, splits and metrics differ from paper to paper. The list never ranks entri
 
 ## Scope rulings
 
-Each ruling below was made while reading and applies to every entry it covers.
+The boundary calls made while reading the candidates of the 25 Dec 2026 build, logged as the plan for the list
+asks.
 
 - **Bayesian and evolutionary fitting** (25 Dec 2026). Bayesian inference, Bayesian optimization, Gaussian
-  processes and evolutionary or other global-search fitting of XAS are in, as data-driven fitting (*Interpret
+  processes and evolutionary or other global-search fitting of XAS were taken in, as data-driven fitting (*Interpret
   spectra*, or *Plan experiments* when they choose measurements). Plain least-squares fitting and reverse Monte Carlo
-  without a learned or Bayesian component are out, as is an exhaustive grid of least-squares fits.
-- **Sparse regression and compressed sensing** are in under the same rule; automated least-squares fitting with
-  nothing learned is out. Unsupervised learning (self-organizing maps, t-SNE, clustering) is in when evaluated.
-  Sparse and low-rank imaging is in when the recovery of spectra or chemical states is tested, out when only image
-  quality is.
-- **A repository with an evaluation but no paper** is in, with `source_access: repository_only` and a note; a
-  repository with no evaluation is deferred.
-- **One code base behind several papers**: each paper keeps its own entry and links the shared code; the code base is
-  a software entry only when it has its own release or documentation.
-- **A repository that extends a listed work's code on the same data** is out; it brings no new method or dataset.
-- **A dataset** is in without a listed work that uses it, and with no licence stated (the entry says so); supporting
-  simulation codes need a listed work that uses them.
+  without a learned or Bayesian component were left out, as was an exhaustive grid of least-squares fits.
+- **Sparse regression and compressed sensing** were taken in on the same call, and automated least-squares fitting
+  with nothing learned was left out. Unsupervised learning (self-organizing maps, t-SNE, clustering) was taken in
+  where it was evaluated. Sparse and low-rank imaging was taken in where the recovery of spectra or chemical states
+  was tested, and left out where image quality alone was.
+- **A repository with an evaluation but no paper** was taken in, with `source_access: repository_only` and a note; a
+  repository with no evaluation was deferred, as the plan sets.
+- **One code base behind several papers**: each paper kept its own entry and links the shared code; a code base got a
+  software entry of its own where it has its own release or documentation.
+- **A repository that extends a listed work's code on the same data** was left out; it brings no new method or
+  dataset.
+- **A dataset** was taken in without a listed work that uses it, and with no licence stated (the entry says so);
+  supporting simulation codes, as the plan sets, came in with a listed work that uses them.
 - **The maintainers' own work** enters once it is public, on the same rules as anyone else's, and is featured under
   "From our group" (step 9).
-- **Learned interatomic potentials and structure generators** (25 Dec 2026) are in, under *Predict spectra* with the
-  tag *learned potential*, when their structures are checked against measured XAS through spectra from a
-  conventional code; the spectra themselves are not learned. A potential that only supplies structures for computed
-  spectra is out.
+- **Learned interatomic potentials and structure generators** (25 Dec 2026) were taken in, under *Predict spectra*
+  with the tag *learned potential*, where their structures are checked against measured XAS through spectra from a
+  conventional code; the spectra themselves are not learned. A potential that supplies structures for computed
+  spectra alone was left out.
 - **A method whose result could not be read** (the publisher refuses automated access and the abstract reports the
-  method only), or whose authors call their only comparison diagnostic before the paper appears, is deferred and
-  rechecked weekly.
-- **An energy-loss spectrum is not an X-ray absorption test**, also when a paper frames its spectra as "ELNES/XANES":
-  a measured spectrum that the source or the group's own later work names as ELNES is recorded as EELS, and one whose
-  technique the source never names is recorded as `other`.
+  method alone), or whose authors call their single comparison diagnostic before the paper appears, was deferred and
+  is rechecked weekly.
+- **Energy-loss spectra were not counted as X-ray absorption tests**, also where a paper frames its spectra as
+  "ELNES/XANES" (the plan counts EELS work when it also evaluates XAS): a measured spectrum that the source or the
+  group's own later work names as ELNES was recorded as EELS, and one whose technique the source does not name as
+  `other`.
 
 ## December 25 2026 initial build
 
@@ -165,7 +169,7 @@ Each ruling below was made while reading and applies to every entry it covers.
 6. **Read as a whole, then corrected.** The README and the board were read by Codex and by Opus 5.6 (Claude) as a
    specialist would, against the field's standard. The corrections:
    - Two measured silica tests were not X-ray absorption: the spectrum in Radial distribution from XANES is an
-     energy-loss (ELNES) spectrum, and Equivariant diffusion from near-edge spectra to 3D structure never names the
+     energy-loss (ELNES) spectrum, and Equivariant diffusion from near-edge spectra to 3D structure does not name the
      technique of its measured spectrum; both now show no measured X-ray absorption test.
    - Eleven measured entries named only a simulated score in their reported result. Each now says what the measured
      test showed, and XANESNET's limitations no longer deny its measured errors.
@@ -185,7 +189,7 @@ Each ruling below was made while reading and applies to every entry it covers.
    questioned were reread at the source by three further Claude readers, each quoting the passage that decides it:
    - Nine tests lost the mark: internal consistency of image alignment (CANet and its protocol), a robustness check,
      the fit residual of the spectrum judged, an error computed for this list (XanesGeoNN), and agreement in words or
-     by eye only (EXAFS Neo on Tc, an oxidation shift, a comparison of simulation codes).
+     by eye alone (EXAFS Neo on Tc, an oxidation shift, a comparison of simulation codes).
    - Sixteen tests gained it, as their sources give paired values or right answers against a reference, in a table, the
      supplement, a labelled plot or the authors' repository: among them NN-XANES for PdAu, NN-EXAFS for bimetallic
      particles, the Ru descriptors, bridged Cu distances, the Ni cathode mixture, XASDAML's Cu foil, DeepFit, the Pt
@@ -196,7 +200,7 @@ Each ruling below was made while reading and applies to every entry it covers.
      measured spectrum. One caption value that disagrees with its own figure (31 mÅ, deep EXAFS) is no longer quoted.
    - Fingerprint spectra of carbon materials (Part I) is out: its learned potential only supplies structures for
      computed spectra. ChemGraph-XANES's measured anatase check was dropped as a check of the calculation, not of the
-     agent, and a review's comparison stated in words and never shown was dropped.
+     agent, and a review's comparison stated in words but not shown was dropped.
    - Edges were set where the source fixes them (Fe K for tensor completion and MANTiS's ceramics, Mg K for FEFF10's
      MgO, Pd K for the ESRF Pd set), the ML-EXAFS preprint and the ONNE study are cross-linked, and two rows marked
      abstract only were in fact read in full.
