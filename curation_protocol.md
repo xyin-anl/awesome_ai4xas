@@ -237,7 +237,11 @@ Each ruling below was made while reading and applies to every entry it covers.
    doing this is now linked: autobl's sampling and analysis examples covering the four materials of the Bayesian
    optimization paper and the later adaptive-xanes package (neither states a licence), and the topology paper's
    repository with its two saved classifiers (MIT), whose README cites the paper. XASpector's result now says that
-   its 19 to 22% EXAFS gain needs the scattering paths (Table 1) and names the model behind the measured XANES result.
+   its 19 to 22% EXAFS gain needs the scattering paths (Table 1), names the model behind the measured XANES result and
+   adds its finding that most of the gain comes from the potentials' architecture. A fresh reader then found the third
+   part of the computational XAS course on nodeology.ai missing; it is added under Reviews (306 entries). The featured
+   lines name each work's authors as well as its group members. The XANESNN tutorial notebook (Andrejevic) is deferred:
+   its evaluation cell is empty and no paper was found.
 
-Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (305 resources);
+Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.

@@ -506,11 +506,16 @@ def _review_row(item: dict[str, Any]) -> list[str]:
         _text(item["year"]),
         _text(item["venue"]),
         _text(item["notes"] or item["task"]),
-        _links(item["paper_links"]),
+        _links(item["paper_links"] + item["artifact_links"]),
     ]
 
 
-LINK_ROLES = {"code": "Code", "model": "Model", "data": "Data", "inference": "Inference", "tool": "Tool", "docs": "Docs"}
+def short_authors(authors: list[str], most: int = 6) -> str:
+    """Every author up to `most`; beyond that the first five and "et al."."""
+    return ", ".join(authors) if len(authors) <= most else ", ".join(authors[:5]) + " et al."
+
+
+LINK_ROLES = {"code": "Code", "model": "Model", "data": "Data", "inference": "Inference", "tool": "Tool", "docs": "Page"}
 
 
 def _group_line(item: dict[str, Any]) -> str:
@@ -521,9 +526,11 @@ def _group_line(item: dict[str, Any]) -> str:
         parts.append(_text(item["reported_result"]))
     if item["category"] in METHOD_CATEGORIES:
         parts.append(f"Tested on: {_text(tested_on_label(item))}.")
+    parts.append(f"Authors: {_text(short_authors(item['authors']))}".rstrip(".") + ".")
     group = item["group_work"]
-    # The note, such as "Earlier work by ...", names the members itself.
-    parts.append(_text(group["note"]) if group["note"] else f"Group members: {_text(', '.join(group['members']))}.")
+    note = f" ({group['note']})" if group["note"] else ""
+    if set(item["authors"]) - set(group["members"]) or note:
+        parts.append(f"Group members: {_text(', '.join(group['members']) + note)}.")
     links = []
     for role, label in {"paper": "Paper", "preprint": "Preprint", **LINK_ROLES}.items():
         chosen = [link for link in item["paper_links"] + item["artifact_links"] if link["role"] == role]

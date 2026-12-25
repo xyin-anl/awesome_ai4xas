@@ -861,6 +861,19 @@
       ],
       "reason": "The abstract never names XAS and the text could not be opened; decide after someone reads the article",
       "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "xanesnn-tutorial-2024",
+      "name": "XANESNN tutorial (E(3)-equivariant networks for Ni K-edge XANES)",
+      "links": [
+        {
+          "label": "ninarina12/XANESNN",
+          "url": "https://github.com/ninarina12/XANESNN",
+          "role": "code"
+        }
+      ],
+      "reason": "A notebook that trains an equivariant network on Ni K-edge XANES (Colab link, data in the repository); its evaluation cell is empty and no paper was found, so it has no evaluation to list.",
+      "deferred_at": "2026-12-25"
     }
   ]
 }

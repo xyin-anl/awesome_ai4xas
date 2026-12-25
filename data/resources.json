@@ -14512,7 +14512,7 @@
           "scored": true
         }
       ],
-      "reported_result": "On held-out FEFF spectra, frozen potential features with the absorber's radial distribution lower the error of a graph network trained from scratch by 10 to 15% on XANES; with multiple-scattering paths added they lower it by 19 to 22% on EXAFS. On 63 measured standards absent from training, the calibrated SevenNet-Omni model with the radial distribution has 19% lower XANES error than the element's average measured spectrum; on measured EXAFS no learned model improves measurably on that average, while FEFF on each structure lowers the error by 33%.",
+      "reported_result": "On held-out FEFF spectra, frozen potential features with the absorber's radial distribution lower the error of a graph network trained from scratch by 10 to 15% on XANES; with multiple-scattering paths added they lower it by 19 to 22% on EXAFS. On 63 measured standards absent from training, the calibrated SevenNet-Omni model with the radial distribution has 19% lower XANES error than the element's average measured spectrum; on measured EXAFS no learned model improves measurably on that average, while FEFF on each structure lowers the error by 33%. Most of what the features add comes from the potentials' architecture, with pretraining adding a smaller gain.",
       "limitations": "Preprint; trained on simulated spectra without thermal disorder; measured comparison uses a few calibration parameters fitted on other standards and covers five metals.",
       "size": null,
       "format": null,
@@ -19648,7 +19648,7 @@
         "members": [
           "N. Andrejevic"
         ],
-        "note": "Earlier work by Nina Andrejevic."
+        "note": "earlier work"
       }
     },
     {
@@ -27532,7 +27532,7 @@
         "members": [
           "N. Andrejevic"
         ],
-        "note": "Earlier work by Nina Andrejevic."
+        "note": "earlier work"
       }
     },
     {
@@ -31912,6 +31912,59 @@
         "xanes-to-bond-lengths-2023"
       ],
       "group_work": null
+    },
+    {
+      "id": "computational-xas-course-2026",
+      "name": "Computational XAS III: learning and autonomy (course)",
+      "title": "Computational XAS III: learning and autonomy",
+      "authors": [
+        "Xiangyu Yin"
+      ],
+      "category": "review",
+      "scope_relation": "direct_xas",
+      "tags": [],
+      "modality": [
+        "XANES",
+        "EXAFS"
+      ],
+      "region": "both",
+      "absorber_edges": [],
+      "absorber_note": null,
+      "year": "2026",
+      "first_appeared": "2026",
+      "venue": "nodeology.ai",
+      "inputs_target": null,
+      "task": "Course on machine learning for XAS: spectral libraries, surrogates of simulations, inversion with uncertainty and autonomous measurement.",
+      "method": null,
+      "training_data": null,
+      "data_origin": null,
+      "evaluations": [],
+      "reported_result": null,
+      "limitations": null,
+      "size": null,
+      "format": null,
+      "paper_links": [],
+      "artifact_links": [
+        {
+          "label": "nodeology.ai course, Part III",
+          "url": "https://nodeology.ai/courses/computational-xas/part-3",
+          "role": "docs"
+        }
+      ],
+      "artifact_note": null,
+      "licenses": {},
+      "repo_status": null,
+      "source_access": "full_text",
+      "verified_at": "2026-12-25",
+      "links_checked_at": "2026-12-25",
+      "notes": "Third part of a free three-part web course on computational XAS (Parts I and II cover simulation). Chapters: spectral libraries built by workflow engines; surrogates that learn the forward map, where they fail, and inversion with uncertainty; autonomous measurement and closing the evidence chain with measured spectra. On nodeology.ai, which Xiangyu Yin maintains.",
+      "related": [],
+      "group_work": {
+        "members": [
+          "Xiangyu Yin"
+        ],
+        "note": null
+      }
     }
   ]
 }
