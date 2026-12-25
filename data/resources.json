@@ -27751,7 +27751,7 @@
       "first_appeared": "2021-02",
       "venue": "Chemical Physics Reviews",
       "inputs_target": null,
-      "task": "Review of ML on neutron and X-ray scattering and spectroscopies",
+      "task": "Broad review of machine learning in scattering and spectroscopy, with about two pages on X-ray absorption.",
       "method": null,
       "training_data": null,
       "data_origin": null,
