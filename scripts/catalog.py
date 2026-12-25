@@ -127,18 +127,6 @@ def measured_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
     return _pairs(_xas_evaluations(resource, MEASURED))
 
 
-def scored_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
-    """Absorber-edge pairs of the measured X-ray absorption tests that are scored against a reference.
-
-    A scored Ni test does not make an unscored Fe test of the same entry scored.
-    """
-    return _pairs([test for test in _xas_evaluations(resource, MEASURED) if test["scored"]])
-
-
-def is_scored(resource: dict[str, Any]) -> bool:
-    return any(test["scored"] for test in _xas_evaluations(resource, MEASURED))
-
-
 def _pairs(tests: list[dict[str, Any]]) -> list[tuple[str, str | None]]:
     pairs = dict.fromkeys(pair for test in tests for pair in parse_absorber_edge(test["absorber_edge"]))
     with_edge = {symbol for symbol, edge in pairs if edge}
@@ -184,12 +172,7 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
 
 
 def tested_on_label(resource: dict[str, Any]) -> str:
-    """The "Tested on" text: `measured (Fe, Ni K-edges), scored`, `mixed (Cu K-edge)`, `simulated only` or `not stated`.
-
-    A measured entry says whether a measured test was scored against a reference: `scored`, `not scored`,
-    `scored on Ni K-edge` when only some of its measured absorbers were, or `no score in the abstract` when only the
-    abstract could be read, which cannot show that the paper has no score.
-    """
+    """The "Tested on" text: `measured (Fe, Ni K-edges)`, `mixed (Cu K-edge)`, `simulated only` or `not stated`."""
     kind = tested_on(resource)
     if kind not in ("measured", "mixed"):
         return kind
@@ -206,14 +189,7 @@ def tested_on_label(resource: dict[str, Any]) -> str:
             while re.search(r"\([^()]*\)", text):  # innermost first: "Fe (a (b))" -> "Fe (a, b)" -> "Fe, a, b"
                 text = re.sub(r"\s*\(([^()]*)\)", r", \1", text)
             parts.append(text)
-    label = f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
-    if kind != "measured":
-        return label
-    if not is_scored(resource):
-        return f"{label}, no score in the abstract" if resource["source_access"] == "abstract_only" else f"{label}, not scored"
-    scored = scored_on(resource)
-    some = scored and not set(pairs) <= set(scored)
-    return f"{label}, scored on {format_edges(scored)}" if some else f"{label}, scored"
+    return f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
 
 
 def has_code(resource: dict[str, Any]) -> bool:
@@ -342,10 +318,6 @@ def _rule_errors(item: dict[str, Any], updated: date | None, ids: set[str]) -> l
             errors.append("a method needs at least one evaluation")
     elif category in ("dataset", "software") and not item.get("artifact_links"):
         errors.append(f"a {category} needs an artifact link")
-    for index, test in enumerate(item.get("evaluations") or []):
-        measured_xas = test.get("technique") == "XAS" and test.get("origin") == "measured"
-        if measured_xas != isinstance(test.get("scored"), bool):
-            errors.append(f"evaluations.{index}.scored must be true or false for a measured XAS test and null otherwise")
     for field in ("verified_at", "links_checked_at"):
         day = _parse_date(item.get(field))
         if day is None:
