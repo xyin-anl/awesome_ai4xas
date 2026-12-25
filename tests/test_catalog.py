@@ -31,15 +31,16 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(errors, f"{len(errors)} catalog failures:\n" + "\n".join(errors))
 
     def test_measured_ni_does_not_make_simulated_fe_measured(self) -> None:
-        """Failure caught: a reader looking for Fe is told that a method was tested on measured Fe."""
+        """Failure caught: a reader looking for Fe is told that a method was tested, or scored, on measured Fe."""
         catalog = self.two_entries()
         item = catalog["resources"][0]
         template = item["evaluations"][0]
 
-        def tested(*tests: tuple[str, str, str]) -> str:
+        def tested(*tests: tuple) -> str:
             item["evaluations"] = [
-                {**template, "origin": origin, "absorber_edge": edge, "technique": technique}
-                for origin, edge, technique in tests
+                {**template, "origin": test[0], "absorber_edge": test[1], "technique": test[2],
+                 "scored": (test[3] if len(test) > 3 else False) if test[:3:2] == ("measured", "XAS") else None}
+                for test in tests
             ]
             row = next(line for line in c.render_blocks(catalog)["read"].splitlines() if f"**{item['name']}**" in line)
             return row.split(" | ")[5]
@@ -47,14 +48,18 @@ class CatalogTests(unittest.TestCase):
         item["name"] = "Fe and Ni model"
         item["absorber_edges"] = [{"element": "Fe", "edge": "K"}, {"element": "Ni", "edge": "K"}]
         simulated_fe = ("simulated", "Fe K", "XAS")
-        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K-edge)")
+        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K-edge), not scored")
         self.assertEqual(c.measured_on(item), [("Ni", "K")])
         # Synthetic mixtures of measured spectra are not a test on measured spectra.
         self.assertEqual(tested(simulated_fe, ("mixed", "Fe K", "XAS")), "mixed (Fe K-edge)")
         self.assertEqual(c.measured_on(item), [])
         # A measured test that names no absorber must not borrow the entry's own list.
-        self.assertEqual(tested(simulated_fe, ("measured", "several K", "XAS")), "measured (several K)")
+        self.assertEqual(tested(simulated_fe, ("measured", "several K", "XAS")), "measured (several K), not scored")
         self.assertEqual(c.measured_on(item), [])
+        # A scored Ni test does not make an unscored Fe test scored.
+        self.assertEqual(tested(("measured", "Fe K", "XAS", False), ("measured", "Ni K", "XAS", True)),
+                         "measured (Fe, Ni K-edges), scored on Ni K-edge")
+        self.assertEqual(c.scored_on(item), [("Ni", "K")])
         self.assertEqual(tested(simulated_fe, ("perturbed_simulation", "Fe K", "XAS")), "simulated only")
         # Nor does a measured test on another technique count as measured X-ray absorption.
         self.assertEqual(tested(simulated_fe, ("measured", "Fe K", "EELS")), "simulated only")
@@ -73,6 +78,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(c.format_edges([("Sm", "M4"), ("Sm", "M5"), ("Sm", "M4,5")]), "Sm M4,5-edge")
         self.assertEqual(c.format_edges([("Ni", "L2,3"), ("Ni", "L3"), ("Co", "L2,3")]), "Ni, Co L2,3-edges")
         self.assertEqual(c.format_edges([("Co", "L2"), ("Co", "L3"), ("Co", "L")]), "Co L2,3-edge")
+        self.assertEqual(c.format_edges([("U", "M2"), ("U", "M3"), ("U", "M2,3")]), "U M2,3-edge")
 
     def test_same_paper_in_two_entries_is_rejected(self) -> None:
         """Failure caught: one paper listed twice because its DOI was written in two ways."""

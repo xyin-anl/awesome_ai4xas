@@ -124,16 +124,35 @@ def measured_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
     Never filled in from the entry's own `absorber_edges`: a model trained on Fe and Ni but measured on Ni only is
     measured on Ni only. The edge is None where the source names the element but not the edge.
     """
-    tests = _xas_evaluations(resource, MEASURED)
+    return _pairs(_xas_evaluations(resource, MEASURED))
+
+
+def scored_on(resource: dict[str, Any]) -> list[tuple[str, str | None]]:
+    """Absorber-edge pairs of the measured X-ray absorption tests that are scored against a reference.
+
+    A scored Ni test does not make an unscored Fe test of the same entry scored.
+    """
+    return _pairs([test for test in _xas_evaluations(resource, MEASURED) if test["scored"]])
+
+
+def is_scored(resource: dict[str, Any]) -> bool:
+    return any(test["scored"] for test in _xas_evaluations(resource, MEASURED))
+
+
+def _pairs(tests: list[dict[str, Any]]) -> list[tuple[str, str | None]]:
     pairs = dict.fromkeys(pair for test in tests for pair in parse_absorber_edge(test["absorber_edge"]))
     with_edge = {symbol for symbol, edge in pairs if edge}
     return [pair for pair in pairs if pair[1] or pair[0] not in with_edge]
 
 
+JOINT_EDGES = (("L2", "L3", "L2,3"), ("M2", "M3", "M2,3"), ("M4", "M5", "M4,5"))
+
+
 def format_edges(pairs: list[tuple[str, str | None]]) -> str:
     """Absorber-edge pairs grouped by edge, in the field's wording: "Ti, Fe K-edges; Pt L3-edge; Sm M4,5-edge".
 
-    An element with both L2 and L3 (or M4 and M5) is shown once at L2,3 (M4,5). Pairs without an edge come last.
+    An element with both L2 and L3 (M2 and M3, M4 and M5) is shown once at L2,3 (M2,3, M4,5). Pairs without an edge
+    come last.
     """
     edges: dict[str, list[str | None]] = {}
     for symbol, edge in pairs:
@@ -141,7 +160,7 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
         if edge not in edges[symbol]:
             edges[symbol].append(edge)
     for symbol, found in edges.items():
-        for a, b, both in (("L2", "L3", "L2,3"), ("M4", "M5", "M4,5")):
+        for a, b, both in JOINT_EDGES:
             if a in found and b in found and both not in found:
                 found[found.index(a)] = both
             if both in found:  # the joint edge covers each of its parts
@@ -165,7 +184,11 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
 
 
 def tested_on_label(resource: dict[str, Any]) -> str:
-    """The "Tested on" text: `measured (Fe, Ni K-edges)`, `mixed (Cu K-edge)`, `simulated only` or `not stated`."""
+    """The "Tested on" text: `measured (Fe, Ni K-edges), scored`, `mixed (Cu K-edge)`, `simulated only` or `not stated`.
+
+    A measured entry says whether a measured test was scored against a reference: `scored`, `not scored`, or
+    `scored on Ni K-edge` when only some of its measured absorbers were.
+    """
     kind = tested_on(resource)
     if kind not in ("measured", "mixed"):
         return kind
@@ -179,8 +202,17 @@ def tested_on_label(resource: dict[str, Any]) -> str:
         text = test["absorber_edge"]
         found = parse_absorber_edge(text)
         if text and text != "not_stated" and (not found or any(edge is None for _, edge in found)):
-            parts.append(re.sub(r"\s*\(([^()]*)\)", r", \1", text))  # "Fe (edge not stated)" -> "Fe, edge not stated"
-    return f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
+            while re.search(r"\([^()]*\)", text):  # innermost first: "Fe (a (b))" -> "Fe (a, b)" -> "Fe, a, b"
+                text = re.sub(r"\s*\(([^()]*)\)", r", \1", text)
+            parts.append(text)
+    label = f"{kind} ({'; '.join(dict.fromkeys(parts)) or 'absorber not stated'})"
+    if kind != "measured":
+        return label
+    if not is_scored(resource):
+        return f"{label}, not scored"
+    scored = scored_on(resource)
+    some = scored and not set(pairs) <= set(scored)
+    return f"{label}, scored on {format_edges(scored)}" if some else f"{label}, scored"
 
 
 def has_code(resource: dict[str, Any]) -> bool:
@@ -305,10 +337,14 @@ def _rule_errors(item: dict[str, Any], updated: date | None, ids: set[str]) -> l
             errors.append(
                 "a method needs a paper link, or source_access `repository_only` with notes saying no paper was found"
             )
-        if not item.get("evaluations") and "evaluat" not in notes.lower():
-            errors.append("a method needs at least one evaluation, or notes saying why there is no evaluation")
+        if not item.get("evaluations"):
+            errors.append("a method needs at least one evaluation")
     elif category in ("dataset", "software") and not item.get("artifact_links"):
         errors.append(f"a {category} needs an artifact link")
+    for index, test in enumerate(item.get("evaluations") or []):
+        measured_xas = test.get("technique") == "XAS" and test.get("origin") == "measured"
+        if measured_xas != isinstance(test.get("scored"), bool):
+            errors.append(f"evaluations.{index}.scored must be true or false for a measured XAS test and null otherwise")
     for field in ("verified_at", "links_checked_at"):
         day = _parse_date(item.get(field))
         if day is None:
@@ -419,9 +455,14 @@ def _method_row(item: dict[str, Any]) -> list[str]:
         _text(item["method"]),
         _text(tested_on_label(item)),
         _text(item["reported_result"]),
-        _links(item["paper_links"]) or "no paper found",
+        _paper(item),
         _links_and_note(item),
     ]
+
+
+def _paper(item: dict[str, Any]) -> str:
+    links = _links(item["paper_links"]) or "no paper found"
+    return f"{links} (abstract only)" if item["source_access"] == "abstract_only" else links
 
 
 def _dataset_row(item: dict[str, Any]) -> list[str]:

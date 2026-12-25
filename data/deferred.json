@@ -40,6 +40,24 @@
       "deferred_at": "2026-12-25"
     },
     {
+      "id": "xanes-ai-2026",
+      "name": "XANES_AI",
+      "links": [
+        {
+          "label": "ytamenori/XANES_AI",
+          "url": "https://github.com/ytamenori/XANES_AI",
+          "role": "code"
+        },
+        {
+          "label": "Zenodo 23003980 (archive)",
+          "url": "https://doi.org/10.5281/zenodo.23003980",
+          "role": "code"
+        }
+      ],
+      "reason": "Repository only: the article is submitted, and the released comparison on six measured S K-edge spectra is called diagnostic by its authors, not an estimate of accuracy.",
+      "deferred_at": "2026-12-25"
+    },
+    {
       "id": "xascribe-2025",
       "name": "XAScribe",
       "links": [
@@ -676,6 +694,19 @@
       "deferred_at": "2026-12-25"
     },
     {
+      "id": "dipole-mpnn-2024",
+      "name": "Dipole-direction message-passing network",
+      "links": [
+        {
+          "label": "Digital Discovery",
+          "url": "https://doi.org/10.1039/d4dd00021h",
+          "role": "paper"
+        }
+      ],
+      "reason": "No result could be read: the publisher refuses automated access, and the abstract and data record show only simulated C K-edge core-loss tests.",
+      "deferred_at": "2026-12-25"
+    },
+    {
       "id": "mlmd-exafs-software",
       "name": "MLMD-EXAFS",
       "links": [
@@ -764,6 +795,19 @@
         }
       ],
       "reason": "Doctoral thesis that uses supervised and unsupervised learning on operando Cu XAS; the file did not open, so whether it brings a method beyond its published papers is not known.",
+      "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "descriptor-analytical-relations-2021",
+      "name": "Analytical relations between XANES descriptors and structure",
+      "links": [
+        {
+          "label": "Journal of Surface Investigation: X-ray, Synchrotron and Neutron Techniques",
+          "url": "https://doi.org/10.1134/s1027451021050050",
+          "role": "paper"
+        }
+      ],
+      "reason": "The abstract reports formulas and no test of its own; the same group's evaluated method is listed as XANES descriptors. Held until a test can be read.",
       "deferred_at": "2026-12-25"
     },
     {

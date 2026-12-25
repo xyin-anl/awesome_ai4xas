@@ -30,7 +30,10 @@ best primary source you know.
    - `technique` is `XAS` unless the test spectra are something else (`EELS`, `XES`, `PDF`, `other`). Only `XAS` tests
      count toward "tested on": a measured energy-loss spectrum is not a test on measured X-ray absorption.
    - `where` is required: the table, figure or section you read the result from.
-   - A method without an evaluation needs `notes` saying why there is no evaluation.
+   - A method needs at least one evaluation; one without goes to `data/deferred.json`.
+   - `scored` is `true` or `false` for a measured `XAS` test and `null` for every other test: `true` only when the
+     source gives a number that sets the method's output on measured spectra against a reference (see "How to read
+     tested on" in the README).
 6. Quote results as the source gives them, with the test set and metric. If a method was tested on simulated spectra
    only, say so in `limitations`.
 7. For a dataset, `data_origin` says whether its spectra are measured, simulated or mixed. For software, `related` lists

@@ -30,6 +30,12 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
   test set of measured X-ray absorption spectra; a test set mixing measured and synthetic spectra is *mixed*, not
   measured; a measured test on electron energy-loss or another technique is recorded but does not count. The measured
   elements and edges are those of the measured test sets, never the entry's own coverage.
+- **Scored** marks a measured X-ray absorption test whose source gives a number that sets the method's output on
+  measured spectra against a reference: a known or independently measured answer, the measured spectrum itself for a
+  model that predicts spectra, or a full measurement for a method that measures less. A comparison by eye, an
+  application with no independent answer, the method's own fit quality and time saved without an accuracy check are
+  *not scored*. Each test is marked by hand in `evaluations[].scored`; the entry's label is computed from the marks,
+  and a scored Ni test never makes an unscored Fe test of the same entry scored.
 - **Year** is the citation year of the version of record (Crossref's print date, else its online date);
   `first_appeared` is the earliest public version (preprint, online-first article or repository).
 - **Categories.** *Predict spectra*: structure to spectrum. *Interpret spectra*: spectrum to structure or chemistry,
@@ -61,6 +67,15 @@ Each ruling below was made while reading and applies to every entry it covers.
 - **A dataset** is in without a listed work that uses it, and with no licence stated (the entry says so); supporting
   simulation codes need a listed work that uses them.
 - **The maintainers' own work** is listed on the same rules as anyone else's, once it is public, with no badge.
+- **Learned interatomic potentials and structure generators** (25 Dec 2026) are in, under *Predict spectra* with the
+  tag *learned potential*, when their structures are checked against XAS through spectra from a conventional code;
+  the spectra themselves are not learned.
+- **A method whose result could not be read** (the publisher refuses automated access and the abstract reports the
+  method only), or whose authors call their only comparison diagnostic before the paper appears, is deferred and
+  rechecked weekly.
+- **An energy-loss spectrum is not an X-ray absorption test**, also when a paper frames its spectra as "ELNES/XANES":
+  a measured spectrum that the source or the group's own later work names as ELNES is recorded as EELS, and one whose
+  technique the source never names is recorded as `other`.
 
 ## December 25 2026 initial build
 
@@ -70,12 +85,13 @@ Each ruling below was made while reading and applies to every entry it covers.
    Crossref, OpenAlex, GitHub, Hugging Face, Zenodo and the open web, from 2010 to 25 Dec 2026, gave 692 distinct
    candidates; earlier work came in through reference lists. Two checks for missed work followed: the works citing the twenty landmark entries (2,372 citing records
    from OpenAlex; of the 186 that name both XAS and machine learning, 166 were already found) and the reference lists
-   of the reviews (33 cited works not yet found). Every candidate that was in or near scope was read: 602 works.
+   of the reviews (33 cited works not yet found). Every candidate that was in or near scope was read: 585 works.
 2. **First reading.** Each work was read from its own source, the full text where it could be reached, and each
    field recorded with where it came from. Of the 311 entries listed, 199 rest on the full text, 79 on the
    abstract only (the publisher refused automated access, or the paper is closed) and 33 on a repository with no
    paper. 60 works are held in `data/deferred.json` (no evaluation yet, data not yet released, or a source that
-   could not be read), and 209 were ruled out of scope.
+   could not be read), 209 were ruled out of scope, and 5 were folded into the entry of the work they belong to
+   (a test set, a web app or a repository of a listed paper; `merges.json` in the build records each).
 3. **Second reading, blind.** Codex (OpenAI) read all 311 entries from their names, titles and links alone, without
    the first reading: first the twenty landmark entries, to test the field definitions, then the rest. The two
    readings were compared on what each method was tested on, the measured elements and edges, the category and the
@@ -100,5 +116,26 @@ Each ruling below was made while reading and applies to every entry it covers.
    reviewed by Codex, which found that synthetic mixtures of measured spectra were counted as measured; the rule now
    shows such tests as *mixed*. Screenshots of the board were read by a second Claude reader.
 
-Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (311 resources);
+6. **Read as a whole, then corrected.** The README and the board were read by Codex and by Opus 5.6 (Claude) as a
+   specialist would, against the field's standard. The corrections, each with its reason in the build's
+   `gate_fixes.json`:
+   - Two measured silica spectra were energy-loss, not X-ray absorption (Radial distribution from XANES, and
+     Equivariant diffusion from near-edge spectra to 3D structure); both now show no measured X-ray absorption test.
+   - Eleven measured entries named only a simulated score in their reported result. Each now says what the measured
+     test showed, and XANESNET's limitations no longer deny its measured errors.
+   - The *scored* mark was added: 101 measured tests in 65 entries are scored. Of the 149 methods tested on measured
+     spectra, 55 report a score against a reference.
+   - Two methods with no readable result were deferred (Dipole-direction message-passing network, XANES_AI). BO-XAS
+     was folded into Bayesian tuning of FEFF and FDMNES, its paper, which moved to *Interpret spectra*. XANES to
+     EXAFS with DeepONets moved to *Analyze data*, beside the other truncated-spectrum work.
+   - Coverage fixes: ELSIE's library is "many elements, K-edges", not its eight test elements. The XANESNET
+     training sets are mixed, with 22 measured Fe spectra. LISA's edges were read from its XDI headers.
+   - Used-by fixes: Larch, CASTEP and FEFF10 now list the entries that name them. NWChem and VASP have their method
+     papers. EvAX is named on EA-EXAFS, and PyXAS is linked from the paper it ships.
+   - Curator's notes were rewritten in the reader's terms; abstract-only rows are marked in the README, and a list
+     of terms was added.
+   The list then holds 308 entries: 199 on the full text, 78 on the abstract only, 31 on a repository with no paper;
+   62 works are deferred and 6 folded into another entry.
+
+Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (308 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
