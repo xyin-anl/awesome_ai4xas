@@ -10,8 +10,8 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
    origin, one evaluation record per test set (technique, origin, absorbing element and edge, size, split, metric,
    result and the table, figure or section it comes from), the reported result, limitations, links and licences.
    `source_access` records whether the entry rests on the full text, the abstract only or the repository only.
-2. **Read again, blind.** A second reader of another model family (Codex, OpenAI) is given only each entry's name,
-   title and links, and fills the same fields without seeing the first reading. The two readings are compared field
+2. **Read again, blind.** A second reader of another model family (Codex, OpenAI) is given each entry's name, title,
+   links and the source text the first reader fetched, never the first reading itself, and fills the same fields. The two readings are compared field
    by field on what matters most to a reader: what the method was tested on, the measured elements and edges, the
    category and the year.
 3. **Settle disagreements at the source.** A contradiction (measured against simulated only, or a test the other
@@ -241,6 +241,21 @@ Each ruling below was made while reading and applies to every entry it covers.
    A fresh reader then found the third part of the computational XAS course on nodeology.ai missing; it is added
    under Reviews (306 entries). The XANESNN tutorial notebook (Andrejevic) is deferred:
    its evaluation cell is empty and no paper was found.
+10. **Both readings completed for every entry (25 Dec 2026).** A check of each entry's two readings found three gaps:
+   the course had no second reading; five entries had a second reading of the abstract alone where the first had the
+   full text; and 25 had a first reading of the abstract or the repository alone where an open full text might exist.
+   The second reader was given the fetched texts of the six and read them; the first reader looked for an open full
+   text of the 25 and found one for ten, which were reread and corrected. The other 15 still rest on what their
+   entries say: their publishers' pages refuse scripted access or no open copy exists. The second reader then checked
+   every changed scored mark blind from the same texts. Changes: the ZnCl₂ graph network's measured test is scored
+   (Supporting Information Table S2: RMSE 0.057 to 0.068 against the measured spectra); the vanadium oxybarometer's
+   leave-one-out error on 28 measured glasses is 0.87 log units (0.33 is the model's own error), with the natural
+   glasses and microprobe standards as separate tests; the five measured tests of the first-shell EXAFS networks are
+   scored (network values read from a plot against standard fits) and each network learned from 30,000 spectra; the
+   1999 principal component analysis of EXAFS is at the U L3 edge and scored; the nanoparticle benchmark is simulated
+   only and names no absorber; the coordination-number work first appeared in April 2025; the 1997 principal component
+   analysis has no simulated test; pyXAS, amorphous silicon, iron redox by lasso and pymatgen have fuller records.
+   pyXAS's clustered regions are not scored: both sets of fractions come from the same reference fit.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
