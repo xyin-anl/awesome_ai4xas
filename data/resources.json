@@ -6939,6 +6939,10 @@
         {
           "element": "Sm",
           "edge": "M5"
+        },
+        {
+          "element": "Sm",
+          "edge": "M4,5"
         }
       ],
       "absorber_note": null,
@@ -7052,6 +7056,18 @@
         {
           "element": "Ni",
           "edge": "L3"
+        },
+        {
+          "element": "Co",
+          "edge": "L"
+        },
+        {
+          "element": "Mn",
+          "edge": "L"
+        },
+        {
+          "element": "Ni",
+          "edge": "L"
         }
       ],
       "absorber_note": null,
@@ -7506,6 +7522,10 @@
         {
           "element": "Ni",
           "edge": "L3"
+        },
+        {
+          "element": "Ni",
+          "edge": "L2,3"
         }
       ],
       "absorber_note": null,
@@ -10915,7 +10935,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "S K",
-          "size": "4",
+          "size": "4 spectra",
           "split": "external",
           "metric": "shifted line shapes",
           "result": "good agreement by eye after a 66 eV shift; no score",
@@ -10927,7 +10947,7 @@
           "origin": "simulated",
           "simulation_code": "ORCA REW-TDDFT",
           "absorber_edge": "S K",
-          "size": "4",
+          "size": "4 spectra",
           "split": "external",
           "metric": "line shapes",
           "result": "Compared after 66 eV shift",
@@ -11609,6 +11629,10 @@
         {
           "element": "Cu",
           "edge": "L3"
+        },
+        {
+          "element": "Cu",
+          "edge": "L2,3"
         }
       ],
       "absorber_note": null,
@@ -12211,7 +12235,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Fe K",
-          "size": "1",
+          "size": "1 spectrum",
           "split": "none",
           "metric": "fit comparison",
           "result": null,
@@ -16895,6 +16919,10 @@
         {
           "element": "Ce",
           "edge": "L3"
+        },
+        {
+          "element": "Pd",
+          "edge": "K"
         }
       ],
       "absorber_note": null,
@@ -24297,7 +24325,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Ni K",
-          "size": "1",
+          "size": "1 spectrum",
           "split": "external",
           "metric": "spectrum",
           "result": "agreement after optimization",
@@ -24836,6 +24864,10 @@
         {
           "element": "Co",
           "edge": "L2,3"
+        },
+        {
+          "element": "Ni",
+          "edge": "L3"
         }
       ],
       "absorber_note": null,
@@ -26076,6 +26108,14 @@
         {
           "element": "Co",
           "edge": "K"
+        },
+        {
+          "element": "Zn",
+          "edge": "K"
+        },
+        {
+          "element": "Cu",
+          "edge": "K"
         }
       ],
       "absorber_note": null,
@@ -26109,7 +26149,7 @@
           "test_set": "held-out compounds, crystal system",
           "origin": "simulated",
           "simulation_code": "FEFF",
-          "absorber_edge": "as above",
+          "absorber_edge": "transition-metal K (also alkaline-earth K)",
           "size": null,
           "split": "not_stated",
           "metric": "accuracy",
@@ -26121,7 +26161,7 @@
           "test_set": "held-out compounds, formula and crystal system",
           "origin": "simulated",
           "simulation_code": "FEFF",
-          "absorber_edge": "as above",
+          "absorber_edge": "transition-metal K (also alkaline-earth K)",
           "size": null,
           "split": "not_stated",
           "metric": "top-1 accuracy",
@@ -26182,7 +26222,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Ti K, Fe K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.72; correct; correct",
@@ -26194,7 +26234,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Mn K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "1.27; correct; correct",
@@ -26206,7 +26246,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Zn K, Fe K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.64; correct; correct",
@@ -26218,7 +26258,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Co K, Fe K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.50; correct; correct",
@@ -26230,7 +26270,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "V K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.52; correct; correct",
@@ -26242,7 +26282,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Co K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.39; correct; correct",
@@ -26254,7 +26294,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Co K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "band gap absolute error (eV); valence/CN; crystal system",
           "result": "0.42; incorrect; correct",
@@ -26266,7 +26306,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cu K, Ti K",
-          "size": "1",
+          "size": "1 compound",
           "split": "external",
           "metric": "predicted band gap",
           "result": "3.67 eV",
@@ -28897,7 +28937,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cu K",
-          "size": "521",
+          "size": "521 spectra",
           "split": "none",
           "metric": "species",
           "result": "three",
@@ -28909,7 +28949,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Zn K",
-          "size": "1057",
+          "size": "1057 spectra",
           "split": "none",
           "metric": "joint MCR components",
           "result": "four",
@@ -28921,7 +28961,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Zn K",
-          "size": "929",
+          "size": "929 spectra",
           "split": "none",
           "metric": "joint MCR components",
           "result": "four",
@@ -28933,7 +28973,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cu K",
-          "size": "600",
+          "size": "600 spectra",
           "split": "none",
           "metric": "rank",
           "result": "3",
@@ -28945,7 +28985,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cu K",
-          "size": "30",
+          "size": "30 spectra",
           "split": "none",
           "metric": "rank",
           "result": "3",
@@ -28957,7 +28997,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Cu K",
-          "size": "10",
+          "size": "10 spectra",
           "split": "none",
           "metric": "rank",
           "result": "3",
@@ -28969,7 +29009,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Ru K",
-          "size": "155",
+          "size": "155 spectra",
           "split": "none",
           "metric": "species",
           "result": "three",
@@ -28981,7 +29021,7 @@
           "origin": "measured",
           "simulation_code": null,
           "absorber_edge": "Ru K",
-          "size": "26",
+          "size": "26 spectra",
           "split": "none",
           "metric": "intermediate spectrum",
           "result": "compared with 155 spectra",
