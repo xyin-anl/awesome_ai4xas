@@ -30,12 +30,18 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
   test set of measured X-ray absorption spectra; a test set mixing measured and synthetic spectra is *mixed*, not
   measured; a measured test on electron energy-loss or another technique is recorded but does not count. The measured
   elements and edges are those of the measured test sets, never the entry's own coverage.
-- **Scored** marks a measured X-ray absorption test whose source gives a number that sets the method's output on
-  measured spectra against a reference: a known or independently measured answer, the measured spectrum itself for a
-  model that predicts spectra, or a full measurement for a method that measures less. A comparison by eye, an
-  application with no independent answer, the method's own fit quality and time saved without an accuracy check are
-  *not scored*. Each test is marked by hand in `evaluations[].scored`; the entry's label is computed from the marks,
-  and a scored Ni test never makes an unscored Fe test of the same entry scored.
+- **Scored** marks a measured X-ray absorption test whose source reports, for the method's output on measured
+  spectra, a numerical error or agreement statistic, paired values of the method and a named reference, or right and
+  wrong answers against a named reference. The reference can be a known property, another measurement or technique, a
+  conventional analysis such as a standard EXAFS fit, the measured spectrum itself for a model that predicts spectra
+  without being fitted to it, or the full scan for a method that measures less. Agreement by eye or in words, an
+  application with no independent answer, self-consistency (before against after, neighbouring slices, robustness to
+  added noise), the residual of fitting the very spectrum being judged, a fitted value with its uncertainty alone, and
+  time or points saved alone are *not scored*. A number counts only if it was read in the source, in its text, a
+  table or a plot that names the statistic (the result then says *read from a plot*); a number computed for this list
+  is never a score. Each test is marked by hand in `evaluations[].scored`; the entry's label is computed
+  from the marks, a scored Ni test never makes an unscored Fe test of the same entry scored, and an unscored entry read
+  from its abstract alone shows *no score in the abstract*.
 - **Year** is the citation year of the version of record (Crossref's print date, else its online date);
   `first_appeared` is the earliest public version (preprint, online-first article or repository).
 - **Categories.** *Predict spectra*: structure to spectrum. *Interpret spectra*: spectrum to structure or chemistry,
@@ -68,8 +74,9 @@ Each ruling below was made while reading and applies to every entry it covers.
   simulation codes need a listed work that uses them.
 - **The maintainers' own work** is listed on the same rules as anyone else's, once it is public, with no badge.
 - **Learned interatomic potentials and structure generators** (25 Dec 2026) are in, under *Predict spectra* with the
-  tag *learned potential*, when their structures are checked against XAS through spectra from a conventional code;
-  the spectra themselves are not learned.
+  tag *learned potential*, when their structures are checked against measured XAS through spectra from a
+  conventional code; the spectra themselves are not learned. A potential that only supplies structures for computed
+  spectra is out.
 - **A method whose result could not be read** (the publisher refuses automated access and the abstract reports the
   method only), or whose authors call their only comparison diagnostic before the paper appears, is deferred and
   rechecked weekly.
@@ -91,7 +98,7 @@ Each ruling below was made while reading and applies to every entry it covers.
    abstract only (the publisher refused automated access, or the paper is closed) and 33 on a repository with no
    paper. 60 works are held in `data/deferred.json` (no evaluation yet, data not yet released, or a source that
    could not be read), 209 were ruled out of scope, and 5 were folded into the entry of the work they belong to
-   (a test set, a web app or a repository of a listed paper; `merges.json` in the build records each).
+   (a test set, a web app or a repository of a listed paper).
 3. **Second reading, blind.** Codex (OpenAI) read all 311 entries from their names, titles and links alone, without
    the first reading: first the twenty landmark entries, to test the field definitions, then the rest. The two
    readings were compared on what each method was tested on, the measured elements and edges, the category and the
@@ -117,15 +124,15 @@ Each ruling below was made while reading and applies to every entry it covers.
    shows such tests as *mixed*. Screenshots of the board were read by a second Claude reader.
 
 6. **Read as a whole, then corrected.** The README and the board were read by Codex and by Opus 5.6 (Claude) as a
-   specialist would, against the field's standard. The corrections, each with its reason in the build's
-   `gate_fixes.json`:
-   - Two measured silica spectra were energy-loss, not X-ray absorption (Radial distribution from XANES, and
-     Equivariant diffusion from near-edge spectra to 3D structure); both now show no measured X-ray absorption test.
+   specialist would, against the field's standard. The corrections:
+   - Two measured silica tests were not X-ray absorption: the spectrum in Radial distribution from XANES is an
+     energy-loss (ELNES) spectrum, and Equivariant diffusion from near-edge spectra to 3D structure never names the
+     technique of its measured spectrum; both now show no measured X-ray absorption test.
    - Eleven measured entries named only a simulated score in their reported result. Each now says what the measured
      test showed, and XANESNET's limitations no longer deny its measured errors.
-   - The *scored* mark was added: 101 measured tests in 65 entries are scored. Of the 149 methods tested on measured
-     spectra, 55 report a score against a reference.
-   - Two methods with no readable result were deferred (Dipole-direction message-passing network, XANES_AI). BO-XAS
+   - The *scored* mark was added to every measured X-ray absorption test (rule under Fields above).
+   - Three methods with no result of their own that could be read were deferred (Dipole-direction message-passing
+     network, XANES_AI, Analytical relations between XANES descriptors and structure). BO-XAS
      was folded into Bayesian tuning of FEFF and FDMNES, its paper, which moved to *Interpret spectra*. XANES to
      EXAFS with DeepONets moved to *Analyze data*, beside the other truncated-spectrum work.
    - Coverage fixes: ELSIE's library is "many elements, K-edges", not its eight test elements. The XANESNET
@@ -134,8 +141,30 @@ Each ruling below was made while reading and applies to every entry it covers.
      papers. EvAX is named on EA-EXAFS, and PyXAS is linked from the paper it ships.
    - Curator's notes were rewritten in the reader's terms; abstract-only rows are marked in the README, and a list
      of terms was added.
-   The list then holds 308 entries: 199 on the full text, 78 on the abstract only, 31 on a repository with no paper;
-   62 works are deferred and 6 folded into another entry.
+7. **Read again, then checked at the source.** A second read of the corrected list by the same two readers found the
+   *scored* mark unevenly applied. The rule was sharpened to its present wording, and the 60 tests and facts they
+   questioned were reread at the source by three further Claude readers, each quoting the passage that decides it:
+   - Nine tests lost the mark: internal consistency of image alignment (CANet and its protocol), a robustness check,
+     the fit residual of the spectrum judged, an error computed for this list (XanesGeoNN), and agreement in words or
+     by eye only (EXAFS Neo on Tc, an oxidation shift, a comparison of simulation codes).
+   - Sixteen tests gained it, as their sources give paired values or right answers against a reference, in a table, the
+     supplement, a labelled plot or the authors' repository: among them NN-XANES for PdAu, NN-EXAFS for bimetallic
+     particles, the Ru descriptors, bridged Cu distances, the Ni cathode mixture, XASDAML's Cu foil, DeepFit, the Pt
+     foil fitted by reinforcement learning, two beam-time series, MnEdgeNet's five absorption spectra and exciting on
+     CaO.
+   - The results of 40 entries were rewritten to print the numbers behind each mark, with the reference named, and
+     say *read from a plot* where so; among them XASpector's, whose measured baseline is the element's average
+     measured spectrum. One caption value that disagrees with its own figure (31 mÅ, deep EXAFS) is no longer quoted.
+   - Fingerprint spectra of carbon materials (Part I) is out: its learned potential only supplies structures for
+     computed spectra. ChemGraph-XANES's measured anatase check was dropped as a check of the calculation, not of the
+     agent, and a review's comparison stated in words and never shown was dropped.
+   - Edges were set where the source fixes them (Fe K for tensor completion and MANTiS's ceramics, Mg K for FEFF10's
+     MgO, Pd K for the ESRF Pd set), the ML-EXAFS preprint and the ONNE study are cross-linked, and two rows marked
+     abstract only were in fact read in full.
+   The list then holds 306 entries: 200 on the full text, 75 on the abstract, 31 on a repository with no paper; 63
+   works are deferred, 210 ruled out and 6 folded into another entry. 108 measured tests in 73 entries are scored; of
+   the 148 methods tested on measured spectra, 62 report a score against a reference, 54 report none, and for 32 only
+   the abstract could be read.
 
-Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (308 resources);
+Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.

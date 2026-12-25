@@ -26,14 +26,16 @@ best primary source you know.
      broadening), `mixed` (measured spectra combined with synthetic ones, such as synthetic mixtures of measured
      references; never counted as measured) or `not_stated`. Never write `measured` for a test on simulated spectra.
    - `absorber_edge` says which absorber and edge that test set had, not what the method covers. Write pairs such as
-     `Fe K`, `Mn, Co, Ni K` or `Pd K; Au L3`. Text in any other form is shown as written and matches no element search.
+     `Fe K`, `Mn, Co, Ni K` or `Pd K; Au L3`, or the element alone (`Zr`) when the source gives no edge; an element
+     alone still matches a search for it. Text in any other form is shown as written and matches no element search.
    - `technique` is `XAS` unless the test spectra are something else (`EELS`, `XES`, `PDF`, `other`). Only `XAS` tests
      count toward "tested on": a measured energy-loss spectrum is not a test on measured X-ray absorption.
    - `where` is required: the table, figure or section you read the result from.
    - A method needs at least one evaluation; one without goes to `data/deferred.json`.
    - `scored` is `true` or `false` for a measured `XAS` test and `null` for every other test: `true` only when the
-     source gives a number that sets the method's output on measured spectra against a reference (see "How to read
-     tested on" in the README).
+     source reports a number or right and wrong answers that set the method's output on measured spectra against a
+     named reference; a fit residual, self-consistency or time saved alone is not a score (see "How to read tested
+     on" in the README). Quote the number in `result`.
 6. Quote results as the source gives them, with the test set and metric. If a method was tested on simulated spectra
    only, say so in `limitations`.
 7. For a dataset, `data_origin` says whether its spectra are measured, simulated or mixed. For software, `related` lists

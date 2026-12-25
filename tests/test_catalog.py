@@ -31,7 +31,8 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(errors, f"{len(errors)} catalog failures:\n" + "\n".join(errors))
 
     def test_measured_ni_does_not_make_simulated_fe_measured(self) -> None:
-        """Failure caught: a reader looking for Fe is told that a method was tested, or scored, on measured Fe."""
+        """Failure caught: a reader looking for Fe is told that a method was tested, or scored, on measured Fe, or an
+        abstract-only entry reads as if its paper had no score."""
         catalog = self.two_entries()
         item = catalog["resources"][0]
         template = item["evaluations"][0]
@@ -48,7 +49,12 @@ class CatalogTests(unittest.TestCase):
         item["name"] = "Fe and Ni model"
         item["absorber_edges"] = [{"element": "Fe", "edge": "K"}, {"element": "Ni", "edge": "K"}]
         simulated_fe = ("simulated", "Fe K", "XAS")
+        item["source_access"] = "full_text"
         self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K-edge), not scored")
+        # An abstract cannot show that the paper has no score.
+        item["source_access"] = "abstract_only"
+        self.assertEqual(tested(simulated_fe, ("measured", "Ni K", "XAS")), "measured (Ni K-edge), no score in the abstract")
+        item["source_access"] = "full_text"
         self.assertEqual(c.measured_on(item), [("Ni", "K")])
         # Synthetic mixtures of measured spectra are not a test on measured spectra.
         self.assertEqual(tested(simulated_fe, ("mixed", "Fe K", "XAS")), "mixed (Fe K-edge)")

@@ -186,8 +186,9 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
 def tested_on_label(resource: dict[str, Any]) -> str:
     """The "Tested on" text: `measured (Fe, Ni K-edges), scored`, `mixed (Cu K-edge)`, `simulated only` or `not stated`.
 
-    A measured entry says whether a measured test was scored against a reference: `scored`, `not scored`, or
-    `scored on Ni K-edge` when only some of its measured absorbers were.
+    A measured entry says whether a measured test was scored against a reference: `scored`, `not scored`,
+    `scored on Ni K-edge` when only some of its measured absorbers were, or `no score in the abstract` when only the
+    abstract could be read, which cannot show that the paper has no score.
     """
     kind = tested_on(resource)
     if kind not in ("measured", "mixed"):
@@ -209,7 +210,7 @@ def tested_on_label(resource: dict[str, Any]) -> str:
     if kind != "measured":
         return label
     if not is_scored(resource):
-        return f"{label}, not scored"
+        return f"{label}, no score in the abstract" if resource["source_access"] == "abstract_only" else f"{label}, not scored"
     scored = scored_on(resource)
     some = scored and not set(pairs) <= set(scored)
     return f"{label}, scored on {format_edges(scored)}" if some else f"{label}, scored"
@@ -452,7 +453,7 @@ def _method_row(item: dict[str, Any]) -> list[str]:
         _text(item["year"]),
         _absorbers(item),
         _text(item["inputs_target"]),
-        _text(item["method"]),
+        ("*Learned potential.* " if "learned_potential" in item["tags"] else "") + _text(item["method"]),
         _text(tested_on_label(item)),
         _text(item["reported_result"]),
         _paper(item),
