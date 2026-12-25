@@ -31,7 +31,7 @@ in scope with it. That covers XANES and NEXAFS, EXAFS, K, L and M edges, hard an
 Learned models, Bayesian inference and optimization, Gaussian processes, evolutionary and other global search, sparse
 regression and unsupervised learning all count; plain least-squares fitting and reverse Monte Carlo without a learned
 or Bayesian component do not. Learned interatomic potentials and structure generators are in when their structures
-are checked against XAS through spectra computed with a conventional code; they are tagged *learned potential*.
+are checked against measured XAS through spectra computed with a conventional code; they are tagged *learned potential*.
 
 The catalog records each resource's relationship to XAS:
 
