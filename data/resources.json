@@ -7052,18 +7052,6 @@
         {
           "element": "Ni",
           "edge": "L3"
-        },
-        {
-          "element": "Co",
-          "edge": "L"
-        },
-        {
-          "element": "Mn",
-          "edge": "L"
-        },
-        {
-          "element": "Ni",
-          "edge": "L"
         }
       ],
       "absorber_note": null,

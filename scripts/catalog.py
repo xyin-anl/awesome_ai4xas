@@ -146,6 +146,9 @@ def format_edges(pairs: list[tuple[str, str | None]]) -> str:
                 found[found.index(a)] = both
             if both in found:  # the joint edge covers each of its parts
                 found[:] = [edge for edge in found if edge not in (a, b)]
+        for family in ("L", "M"):  # a bare "L" is covered by any named L edge of the same element
+            if family in found and any(edge and edge != family and edge.startswith(family) for edge in found):
+                found.remove(family)
         if len(found) > 1 and None in found:
             found.remove(None)
     by_edge: dict[str | None, list[str]] = {}

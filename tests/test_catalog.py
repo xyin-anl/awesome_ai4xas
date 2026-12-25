@@ -72,6 +72,7 @@ class CatalogTests(unittest.TestCase):
         """Failure caught: "Sm, Sm M4,5-edges" when an entry lists M4, M5 and the joint M4,5 edge."""
         self.assertEqual(c.format_edges([("Sm", "M4"), ("Sm", "M5"), ("Sm", "M4,5")]), "Sm M4,5-edge")
         self.assertEqual(c.format_edges([("Ni", "L2,3"), ("Ni", "L3"), ("Co", "L2,3")]), "Ni, Co L2,3-edges")
+        self.assertEqual(c.format_edges([("Co", "L2"), ("Co", "L3"), ("Co", "L")]), "Co L2,3-edge")
 
     def test_same_paper_in_two_entries_is_rejected(self) -> None:
         """Failure caught: one paper listed twice because its DOI was written in two ways."""
