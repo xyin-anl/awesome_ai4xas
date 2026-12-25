@@ -52,11 +52,42 @@ The catalog itself is [`data/resources.json`](data/resources.json); the README t
 - **Licences** are SPDX identifiers where the source gives one; otherwise "none stated", or "custom" with the terms
   quoted in the entry.
 - **Results are the authors' own**, quoted with their locator, and not comparable across entries.
-- **Start here** holds the works picked for the questions a newcomer asks first, balanced across tasks; the
-  maintainers' group's own work is picked wherever it answers such a question.
 - **The group's own work** (`group_work`, naming the group members among the authors exactly as written there) is
   featured under "From our group" in the README and at the top of the board, with its paper, code, model and data
   where public. It is read and checked on the same rules as every other entry: its facts are the source's.
+
+## Scope
+
+A resource is in scope when machine learning or AI predicts, reads, analyses or plans the measurement of an X-ray
+absorption spectrum, and the work reports an evaluation; the datasets, databases and codes such work is built on are
+in scope with it. That covers XANES and NEXAFS, EXAFS, K, L and M edges, hard and soft X-rays, HERFD-XAS and XMCD.
+Learned models, Bayesian inference and optimization, Gaussian processes, evolutionary and other global search, sparse
+regression and unsupervised learning all count; plain least-squares fitting and reverse Monte Carlo without a learned
+or Bayesian component do not. Learned interatomic potentials and structure generators are in when their structures
+are checked against measured XAS through spectra computed with a conventional code; they are tagged *learned potential*.
+
+The catalog records each resource's relationship to XAS:
+
+- **Direct XAS**: the work trains on, predicts or analyses X-ray absorption spectra.
+- **Multimodal with XAS**: the work also covers X-ray emission (XES), resonant inelastic scattering (RIXS),
+  electron energy-loss (EELS), photoemission (XPS) or diffraction, and evaluates on XAS.
+- **Supporting**: a simulation code or database that a listed work names and uses (FEFF, FDMNES, OCEAN, Larch and
+  the like); it is not itself an AI method.
+
+Out of scope: single-system applications of standard principal component analysis, linear-combination fitting or
+off-the-shelf regression that bring no new method, tool or dataset; ab initio XAS with no learned component unless a
+listed work uses it; XES, RIXS, EELS and XPS work that never evaluates on XAS. Repositories with no evaluation and
+talks with no paper are held in `data/deferred.json` and rechecked every week. Each boundary
+call is logged below.
+
+Seven categories: **Predict spectra** (structure or another description of the material → spectrum), **Interpret spectra** (spectrum → coordination, oxidation
+state, distances, structure; ML-assisted fitting), **Analyze data** (denoising, unmixing, clustering, XANES imaging,
+operando series), **Plan experiments** (adaptive sampling, closed loops, beamline agents), **Datasets**,
+**Software** and **Reviews**. Imaging, time-resolved work, operando studies and agents are tags, since they cut
+across tasks.
+
+Reported results are the authors' own and **not directly comparable**: absorbing elements, edges, simulation codes,
+noise, splits and metrics differ from paper to paper. The list never ranks entries by reported accuracy.
 
 ## Scope rulings
 
@@ -77,7 +108,8 @@ Each ruling below was made while reading and applies to every entry it covers.
 - **A repository that extends a listed work's code on the same data** is out; it brings no new method or dataset.
 - **A dataset** is in without a listed work that uses it, and with no licence stated (the entry says so); supporting
   simulation codes need a listed work that uses them.
-- **The maintainers' own work** is listed on the same rules as anyone else's, once it is public, with no badge.
+- **The maintainers' own work** enters once it is public, on the same rules as anyone else's, and is featured under
+  "From our group" (step 9).
 - **Learned interatomic potentials and structure generators** (25 Dec 2026) are in, under *Predict spectra* with the
   tag *learned potential*, when their structures are checked against measured XAS through spectra from a
   conventional code; the spectra themselves are not learned. A potential that only supplies structures for computed
@@ -173,8 +205,7 @@ Each ruling below was made while reading and applies to every entry it covers.
 8. **Read by a fresh reader, then corrected.** A Claude reader that had made none of the list checked it against its
    sources and the board in use, and found nothing that changes what the list claims. Its corrections:
    - The README names every entry with members of the maintainers' group among its authors. The knowledge-injected
-     Bayesian optimization paper, added to Start here in step 7, was taken back out: Start here keeps the picks made
-     when the list was planned.
+     Bayesian optimization paper, added to Start here in step 7, was taken back out (superseded by step 9).
    - The NSLS-II scan classifier no longer lists absorbers: the paper names none, and the 36 elements had been
      inferred from scan energies, some of which sit near two possible edges.
    - Oxide-state recognition from XAFS is deferred: the only account of its tests is a later review by other authors.
@@ -194,14 +225,17 @@ Each ruling below was made while reading and applies to every entry it covers.
    works are deferred, 210 ruled out and 6 folded into another entry. 111 measured tests in 76 entries are scored; of
    the 147 methods tested on measured spectra, 64 report a score against a reference, 55 report none, and for 28 only
    the abstract could be read.
-9. **The group's work featured (25 Dec 2026).** At the maintainers' request the group's own work is featured and
-   picked, not kept out: five entries with group members among the authors are marked in `group_work` and shown
-   under "From our group", and all five join Start here (XASpector; knowledge-injected Bayesian optimization, run
-   live at the APS; FeffDB; spectral indicators of topology and the 2021 scattering-and-spectroscopy review, both
-   from before Nina Andrejevic joined the group). ML4Oxi stays a plain entry: its section's authors are outside the
-   group, and it was tested on simulated spectra only. Public code found while doing this is now linked: the
-   authors' autobl scripts for the four tests of the Bayesian optimization paper and the later adaptive-xanes
-   package (neither states a licence), and the topology paper's repository (MIT), whose README cites the paper.
+9. **The group's work featured, Start here removed (25 Dec 2026).** At the maintainers' request the group's own work
+   is featured: five entries with group members among the authors are marked in `group_work` and shown under "From
+   our group" at the top of the README and the board (XASpector; knowledge-injected Bayesian optimization, run live
+   at the APS; FeffDB; and two earlier works by Nina Andrejevic, spectral indicators of topology and the 2021
+   scattering-and-spectroscopy review). ML4Oxi stays a plain entry: its section's authors are outside the group. The
+   Start here picks, the README's guide to reading "tested on" (its rules are above) and its scope section (now
+   "Scope" above) were removed as unnecessary; a one-line key to the labels stays at the top. Public code found while
+   doing this is now linked: autobl's sampling and analysis examples covering the four materials of the Bayesian
+   optimization paper and the later adaptive-xanes package (neither states a licence), and the topology paper's
+   repository with its two saved classifiers (MIT), whose README cites the paper. XASpector's result now says that
+   its 19 to 22% EXAFS gain needs the scattering paths (Table 1) and names the model behind the measured XANES result.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (305 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.

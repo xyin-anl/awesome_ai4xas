@@ -7,7 +7,7 @@ best primary source you know.
 
 1. Edit `data/resources.json`; `data/resources.schema.json` lists every field and its allowed values. Never edit between
    the `GENERATED` markers in the README.
-2. Check the scope (README, Scope and taxonomy, and the rulings in `curation_protocol.md`): machine learning or AI
+2. Check the scope (`curation_protocol.md`, Scope and Scope rulings): machine learning or AI
    that predicts, reads, analyzes or plans the measurement of X-ray absorption spectra and has been evaluated, or a
    dataset, tool or review for such work. Work on XES, RIXS, EELS or XPS counts only if it is also evaluated on X-ray
    absorption spectra (`multimodal_xas`). A repository without any evaluation goes to `data/deferred.json` with the
@@ -43,8 +43,8 @@ best primary source you know.
    `artifact_note`.
 8. Write for the list's reader: no workflow words, and name other entries by their names, not their ids.
 9. `group_work` is `null` unless members of the maintainers' group are among the authors; then it lists them,
-   written exactly as in `authors`, and the entry is featured under "From our group". `start_here` marks a pick for
-   the questions a newcomer asks first, the group's own work included.
+   written exactly as in `authors`, and the entry is featured under "From our group". A hosted demo goes in
+   `artifact_links` with role `tool`, an inference example with role `inference`.
 10. Set `verified_at` to the day you reread the claims against the source, `links_checked_at` to the day you opened the
    links, and the catalog's `last_updated`.
 
