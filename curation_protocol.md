@@ -263,3 +263,65 @@ asks.
 
 Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (306 resources);
 `python3 -m unittest discover -s tests -v`; `git diff --check`.
+
+## Weekly refreshes
+
+Each refresh searches for work that appeared since the list's last update, rechecks the deferred works, rereads the
+entries verified longest ago and checks every link. Each run is recorded here with its elapsed time.
+
+### 25 December 2026
+
+1. **Search.** Work dated from 15 December 2026 on, ten days before the last update to allow for indexing delays,
+   was sought on arXiv (the 150 newest records for each of XANES, EXAFS, NEXAFS, XAFS, "X-ray absorption", HERFD,
+   XMCD and "core-level spectroscopy"), Crossref with ChemRxiv (nine queries pairing machine learning, neural
+   networks, deep learning, Bayesian or data-driven analysis with X-ray absorption terms, by record creation date),
+   GitHub (repositories created since 15 December for nine terms), Hugging Face (models, datasets and spaces for six
+   terms) and Zenodo (eight terms, the 50 newest records each). OpenAlex refused every request, its daily allowance
+   being spent, so Semantic Scholar took its place for the keyword search and for the works citing the reviews and
+   group entries. It answered seven of eight keyword queries ("machine learning X-ray absorption" was refused for rate
+   on every try) and gave the citing works of 31 of the 32 reviews and group entries that have a DOI or arXiv
+   identifier (those of the International Tables chapter on Bayesian techniques were refused): 18 citing records
+   since 15 December, none on X-ray absorption and machine learning. Of 1,094 distinct records, 5 were already known;
+   the others were screened by title and abstract, and the eight that could be in scope were read at the source.
+2. **Added.** The 93 measured SSRF spectra released as an optional pack with the NovaXAFS desktop app (Datasets),
+   read from the pack's own index and data terms: edges, measurement conditions and sample identities are not stated,
+   and the terms allow no further redistribution.
+3. **Deferred.** X-Tributary, a desktop XAFS analysis app with an optional machine-learning check of scan quality:
+   the trained model is not released and no evaluation is reported.
+4. **Ruled out.** The NovaXAFS app itself and XAFS-Go (processing and fitting with nothing learned; the only AI
+   NovaXAFS mentions is the user's own chat assistant); non-negative matrix factorization of W L3 RIXS maps in
+   WO3-x films (the method acts on RIXS, and X-ray absorption only supplies the valences it is compared with);
+   optical constants from resonant soft X-ray scattering with a fitted basis (least-squares fitting of scattering
+   data); a ligand-field criterion for single-atom catalysts (the machine learning screens sites, and EXAFS only
+   supports one structure); dense-plasma screening models discriminated by X-ray absorption (only the title and a
+   Crossref record with no abstract could be read, and neither names a learned or Bayesian method; to be reopened if
+   its abstract shows one); a restricted Zenodo record of Mn L-edge NEXAFS reference spectra (no public files);
+   Larixite, a structure package for X-ray absorption inputs that no listed work uses; reverse Monte Carlo examples
+   for SnSe EXAFS; and a teaching course and language-model repositories that only borrow X-ray absorption words.
+5. **Deferred works rechecked.** None of the 65 changed since its deferral: no repository was pushed to, no arXiv
+   record gained a version or a journal reference, and the three publisher copies tried again still refuse scripted
+   access.
+6. **Entries reread.** All 306 entries were read from their sources, read again blind and verified on 25 December
+   2026, earlier the same day, and no source contradicted any of them this week, so no entry was reread; from the
+   next refresh on, the 30 entries verified longest ago are reread. The metadata script compared every entry with
+   Crossref, arXiv, DataCite, GitHub and Hugging Face again and opened all 647 links with a fresh cache; the only new
+   flags were links added after the build's metadata check (open copies on OSTI, the course's third part, an English
+   translation on ChinaXiv whose author order differs from the version of record), each opened and confirmed by
+   hand, and the RefXAS database address, whose host name did not resolve on the evening of 25 December. RefXAS is
+   left unchanged until next week's check shows whether the address is gone.
+7. **Second reading.** Codex (OpenAI) and Opus 5.6 (Claude) read the fetched source texts of the eight candidates
+   blind, in two parts. All three readings agreed on four (WO3-x RIXS, the scattering basis, the ligand-field
+   criterion and XAFS-Go, all ruled out). Four disagreements were settled at the source. X-Tributary: Codex would
+   list it from a code comment giving a cross-validated F1 of 0.10 on 13 positive cases for one stage of the
+   quality check; its work plan states that accuracy cannot be checked without labels, the comment explains why
+   that stage's output is hidden, and the model is not released, so it stays deferred, with the comment quoted. Dense-plasma screening: both second readers would
+   defer it as unreadable; nothing readable places it in scope (above), so it is ruled out with a note to reopen it.
+   The NovaXAFS app: Codex would defer it as chat-assisted processing with no evaluation; its README configures the
+   user's own chat assistant and the app ships no learned component, so it is ruled out, as Opus 5.6 read it.
+   The SSRF pack, which Codex singled out in the first part and read in the second: both second readers found it in
+   scope by the dataset ruling (a dataset enters without a listed work that uses it); the first reading had leaned to
+   deferring it for its unlabelled samples, and it was taken in with those limits stated.
+8. **Elapsed time.** About 85 minutes.
+
+Validation: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (307 resources);
+`python3 -m unittest discover -s tests -v`; `git diff --check`.

@@ -7142,6 +7142,140 @@
       "group_work": null
     },
     {
+      "id": "novaxafs-ssrf-spectra-2026",
+      "name": "NovaXAFS SSRF spectra",
+      "title": "Optional SSRF spectra (NovaXAFS 1.0.1)",
+      "authors": [
+        "Jun Ma"
+      ],
+      "category": "dataset",
+      "scope_relation": "direct_xas",
+      "tags": [],
+      "modality": [
+        "EXAFS",
+        "XANES"
+      ],
+      "region": "both",
+      "absorber_edges": [
+        {
+          "element": "Fe",
+          "edge": null
+        },
+        {
+          "element": "Co",
+          "edge": null
+        },
+        {
+          "element": "Ni",
+          "edge": null
+        },
+        {
+          "element": "Cu",
+          "edge": null
+        },
+        {
+          "element": "Zn",
+          "edge": null
+        },
+        {
+          "element": "Ga",
+          "edge": null
+        },
+        {
+          "element": "Zr",
+          "edge": null
+        },
+        {
+          "element": "Mo",
+          "edge": null
+        },
+        {
+          "element": "Ru",
+          "edge": null
+        },
+        {
+          "element": "Rh",
+          "edge": null
+        },
+        {
+          "element": "Pd",
+          "edge": null
+        },
+        {
+          "element": "In",
+          "edge": null
+        },
+        {
+          "element": "Sn",
+          "edge": null
+        },
+        {
+          "element": "Ce",
+          "edge": null
+        },
+        {
+          "element": "Ir",
+          "edge": null
+        },
+        {
+          "element": "Pt",
+          "edge": null
+        },
+        {
+          "element": "Au",
+          "edge": null
+        }
+      ],
+      "absorber_note": null,
+      "year": "2026",
+      "first_appeared": "2026-12",
+      "venue": "GitHub",
+      "inputs_target": null,
+      "task": "Measured X-ray absorption spectra from two beamlines of the Shanghai Synchrotron Radiation Facility, released as an optional pack for the NovaXAFS desktop app.",
+      "method": "Raw scans with their measured channels and labels kept and the original headers removed, listed in a JSON index by name, beamline and element; no learned model.",
+      "training_data": null,
+      "data_origin": "measured",
+      "evaluations": [],
+      "reported_result": null,
+      "limitations": "Edges, measurement conditions and sample identities are not stated: the original headers were removed, and the terms say the file names are retrieval hints only and that some records are research samples (by name, for example NiCa-H2, NiAl-O2, CuX1 to CuX3, \"temp\" and \"R\"). The files come in several column layouts, and some scans are short or stop near the edge (\"temp\" has 26 points). No machine-learning use is reported.",
+      "size": "93 spectra; 17 elements (Mo 23; Ni, Pt 9; Cu 7; Rh, Ru, Zr 5; Co, Fe, In, Pd, Sn 4; Au, Ga 3; Zn 2; Ce, Ir 1); 51 from BL14W1 and 42 from BL11B (index read 2026-12-25)",
+      "format": "text columns of energy and detector channels, with a JSON index",
+      "paper_links": [],
+      "artifact_links": [
+        {
+          "label": "NovaXAFS-1.0.1-SSRF.zip",
+          "url": "https://github.com/novaiumjun/NovaXAFS/releases/download/v1.0.1/NovaXAFS-1.0.1-SSRF.zip",
+          "role": "data"
+        },
+        {
+          "label": "Data terms",
+          "url": "https://github.com/novaiumjun/NovaXAFS/blob/v1.0.1/DATA_LICENSE.md",
+          "role": "docs"
+        },
+        {
+          "label": "novaiumjun/NovaXAFS",
+          "url": "https://github.com/novaiumjun/NovaXAFS",
+          "role": "tool"
+        }
+      ],
+      "artifact_note": "Licence (data): custom. \"These data are separate from the Apache-2.0 software license. No blanket license for further redistribution or relicensing is granted here.\" The terms ask users to cite the source, beamline and entry name, and to ask the maintainer before redistributing.",
+      "licenses": {
+        "data": "custom"
+      },
+      "repo_status": {
+        "url": "https://github.com/novaiumjun/NovaXAFS",
+        "archived": false,
+        "pushed_at": "2026-12-15",
+        "latest_release": "v1.0.1"
+      },
+      "source_access": "repository_only",
+      "verified_at": "2026-12-25",
+      "links_checked_at": "2026-12-25",
+      "notes": "No paper found. Jun Ma (Dalian Institute of Chemical Physics) develops the NovaXAFS app (Apache-2.0) and maintains the release; the people who measured the spectra are not named.",
+      "related": [],
+      "group_work": null
+    },
+    {
       "id": "ueno-xmcd-adaptive-2018",
       "name": "Adaptive design of XMCD experiment with Gaussian process modelling",
       "title": "Adaptive design of an X-ray magnetic circular dichroism spectroscopy experiment with Gaussian process modelling",

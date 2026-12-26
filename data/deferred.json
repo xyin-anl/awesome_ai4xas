@@ -874,6 +874,19 @@
       ],
       "reason": "A notebook that trains an equivariant network on Ni K-edge XANES (Colab link, data in the repository); its evaluation cell is empty and no paper was found, so it has no evaluation to list.",
       "deferred_at": "2026-12-25"
+    },
+    {
+      "id": "x-tributary-2026",
+      "name": "X-Tributary",
+      "links": [
+        {
+          "label": "xafshwang/Xtributor",
+          "url": "https://github.com/xafshwang/Xtributor",
+          "role": "code"
+        }
+      ],
+      "reason": "Desktop XAFS analysis app built on Larch with an optional machine-learning check of scan quality (unmeasured scans, noise, background anomalies, glitches, foreign edges). The trained model is not in the repository, and the repository reports no evaluation: its work plan says accuracy cannot be checked without labels, and a code comment cites a cross-validated F1 of 0.10 on 13 positive cases for one stage, given as the reason that stage's hints are hidden. Include it once the model and an evaluation are published.",
+      "deferred_at": "2026-12-25"
     }
   ]
 }
